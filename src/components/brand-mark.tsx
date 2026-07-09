@@ -1,4 +1,4 @@
-import sealAsset from "@/assets/naphsiec-seal.asset.json";
+import sealUrl from "@/assets/naphsiec-seal.png";
 
 interface Props {
   size?: number;
@@ -10,7 +10,7 @@ export function BrandMark({ size = 40, showText = true, className = "" }: Props)
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       <img
-        src={sealAsset.url}
+        src={sealUrl}
         alt="NAPHSIEC seal"
         width={size}
         height={size}
