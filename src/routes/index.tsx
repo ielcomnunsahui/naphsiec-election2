@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ShieldCheck, Vote, BarChart3, Lock, ArrowRight, Clock, Trophy } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
-import sealAsset from "@/assets/naphsiec-seal.asset.json";
+import sealUrl from "@/assets/naphsiec-seal.png";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
@@ -19,9 +19,9 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "NAPHSIEC E-Voting Platform" },
       { property: "og:description", content: "Secure. Transparent. Credible Elections." },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: sealAsset.url },
+      { property: "og:image", content: sealUrl },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: sealAsset.url },
+      { name: "twitter:image", content: sealUrl },
     ],
   }),
   component: Landing,
@@ -135,7 +135,7 @@ function Landing() {
             <div className="relative">
               <div className="absolute inset-0 -m-8 rounded-full bg-gradient-to-br from-brand/20 via-transparent to-gold/20 blur-3xl" />
               <img
-                src={sealAsset.url}
+                src={sealUrl}
                 alt="NAPHSIEC seal"
                 className="relative w-80 rounded-full shadow-2xl md:w-96"
               />
