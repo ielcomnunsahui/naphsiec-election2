@@ -1,11 +1,11 @@
 {
-  "asset_id": "112180d7-59ed-493a-a0cf-80ebfd139645",
-  "content_type": "image/jpeg",
-  "created_at": "2026-07-07T11:13:51Z",
+  "version": 1,
+  "asset_id": "a57c81bb-1b47-43c7-8128-741db1c439c7",
+  "project_id": "567ef4df-7112-45f0-a24d-ce1c86a6f7f7",
+  "url": "/__l5e/assets-v1/a57c81bb-1b47-43c7-8128-741db1c439c7/naphsiec-seal.jpg",
+  "r2_key": "a/v1/567ef4df-7112-45f0-a24d-ce1c86a6f7f7/a57c81bb-1b47-43c7-8128-741db1c439c7/naphsiec-seal.jpg",
   "original_filename": "naphsiec-seal.jpg",
-  "project_id": "2c2c23a6-dfa4-41b8-b9d3-c152aa7bc911",
-  "r2_key": "a/v1/2c2c23a6-dfa4-41b8-b9d3-c152aa7bc911/112180d7-59ed-493a-a0cf-80ebfd139645/naphsiec-seal.jpg",
   "size": 1566112,
-  "url": "/__l5e/assets-v1/112180d7-59ed-493a-a0cf-80ebfd139645/naphsiec-seal.jpg",
-  "version": 1
+  "content_type": "image/jpeg",
+  "created_at": "2026-07-09T10:51:47Z"
 }
