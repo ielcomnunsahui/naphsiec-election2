@@ -26,20 +26,81 @@ function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [seedError, setSeedError] = useState<string | null>(null);
+  const [errorDetail, setErrorDetail] = useState<{ title: string; hint?: string } | null>(null);
 
   useEffect(() => {
-    // Seed default admin on first load (idempotent)
-    ensure().catch(() => undefined);
+    // Seed default admin on first load (idempotent). Surface server config problems.
+    ensure()
+      .then((res: unknown) => {
+        const r = res as { ok?: boolean; error?: string } | undefined;
+        if (r && r.ok === false && r.error) setSeedError(r.error);
+      })
+      .catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        setSeedError(msg);
+      });
   }, [ensure]);
+
+  function friendlyError(raw: string): { title: string; hint?: string } {
+    const m = raw.toLowerCase();
+    if (m.includes("service_role") || m.includes("service role") || m.includes("supabase_service_role_key")) {
+      return {
+        title: "Server misconfigured: SUPABASE_SERVICE_ROLE_KEY missing.",
+        hint: "Add SUPABASE_SERVICE_ROLE_KEY in Vercel → Project → Settings → Environment Variables (Production + Preview) and redeploy.",
+      };
+    }
+    if (m.includes("supabase_url")) {
+      return {
+        title: "Server misconfigured: SUPABASE_URL missing.",
+        hint: "Add SUPABASE_URL to Vercel env vars and redeploy.",
+      };
+    }
+    if (m.includes("fetch failed") || m.includes("network") || m.includes("enotfound")) {
+      return {
+        title: "Cannot reach Supabase from the server.",
+        hint: "Check SUPABASE_URL is correct and that the Supabase project isn't paused.",
+      };
+    }
+    if (m.includes("invalid login") || m.includes("invalid credentials") || m.includes("invalid_grant")) {
+      return {
+        title: "Invalid email or password.",
+        hint: "Default admin: naphsiecalhikmah@gmail.com / Naphs@2026 (change after first login).",
+      };
+    }
+    if (m.includes("email not confirmed")) {
+      return { title: "Admin email is not confirmed in Supabase Auth." };
+    }
+    if (m.includes("rate limit") || m.includes("too many")) {
+      return { title: "Too many attempts. Wait a minute and try again." };
+    }
+    return { title: raw || "Sign-in failed." };
+  }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
+    setErrorDetail(null);
     try {
       const trimmed = email.trim().toLowerCase();
-      const { isAdmin } = await checkAdmin({ data: { email: trimmed } });
+      let isAdmin = false;
+      try {
+        const res = await checkAdmin({ data: { email: trimmed } });
+        isAdmin = !!res.isAdmin;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        const f = friendlyError(msg);
+        setErrorDetail(f);
+        toast.error(f.title);
+        return;
+      }
       if (!isAdmin) {
-        toast.error("Access denied.");
+        const f = {
+          title: "This email is not an administrator.",
+          hint: "Only accounts with the admin role can sign in here. Voters must use /auth.",
+        };
+        setErrorDetail(f);
+        toast.error(f.title);
         return;
       }
       const { error } = await supabase.auth.signInWithPassword({
@@ -47,12 +108,19 @@ function AdminLoginPage() {
         password,
       });
       if (error) {
-        toast.error("Invalid credentials.");
+        const f = friendlyError(error.message);
+        setErrorDetail(f);
+        toast.error(f.title);
         return;
       }
       await logAudit("admin_login", { email: trimmed });
       toast.success("Welcome, administrator.");
       navigate({ to: "/admin" });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      const f = friendlyError(msg);
+      setErrorDetail(f);
+      toast.error(f.title);
     } finally {
       setLoading(false);
     }
@@ -76,6 +144,21 @@ function AdminLoginPage() {
           </a>{" "}
           instead.
         </p>
+        {seedError && (
+          <div className="rounded-md border border-amber-400/40 bg-amber-400/10 p-3 text-xs text-amber-100">
+            <div className="font-semibold">Admin seed warning</div>
+            <div className="mt-1 opacity-90">{friendlyError(seedError).title}</div>
+            {friendlyError(seedError).hint && (
+              <div className="mt-1 opacity-75">{friendlyError(seedError).hint}</div>
+            )}
+          </div>
+        )}
+        {errorDetail && (
+          <div className="rounded-md border border-red-400/40 bg-red-500/10 p-3 text-xs text-red-100">
+            <div className="font-semibold">{errorDetail.title}</div>
+            {errorDetail.hint && <div className="mt-1 opacity-80">{errorDetail.hint}</div>}
+          </div>
+        )}
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium">Email</span>
           <input
