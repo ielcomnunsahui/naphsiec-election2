@@ -1,7 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Trophy, UserRound } from "lucide-react";
+import { Trophy, UserRound, Radio } from "lucide-react";
 import { candidatePhotoUrl } from "@/lib/candidate-photo";
 
 export const Route = createFileRoute("/_authenticated/results")({
@@ -19,13 +20,29 @@ interface Tally {
 }
 
 function ResultsPage() {
-  const { data: election } = useQuery({
+  const { user } = Route.useRouteContext();
+  const queryClient = useQueryClient();
+
+  const { data: isAdmin, isLoading: adminLoading } = useQuery({
+    queryKey: ["is-admin", user.id],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      return !!data;
+    },
+  });
+
+  const { data: election, isLoading: electionLoading } = useQuery({
     queryKey: ["result-election"],
     queryFn: async () => {
       const { data } = await supabase
         .from("elections")
         .select("*")
-        .in("status", ["active", "closed"])
+        .in("status", ["active", "closed", "archived"])
         .order("start_at", { ascending: false })
         .limit(1)
         .maybeSingle();
@@ -35,13 +52,55 @@ function ResultsPage() {
 
   const { data: tallies } = useQuery({
     queryKey: ["tallies", election?.id],
-    enabled: !!election?.id,
-    refetchInterval: 10_000,
+    enabled: !!election?.id && !!isAdmin,
+    refetchInterval: 15_000,
     queryFn: async () => {
       const { data } = await supabase.rpc("vote_tallies", { _election_id: election!.id });
       return (data ?? []) as Tally[];
     },
   });
+
+  // Realtime: refetch tallies the instant a new vote lands (admins only — RLS gates it)
+  useEffect(() => {
+    if (!isAdmin || !election?.id) return;
+    const channel = supabase
+      .channel(`votes-live-${election.id}`)
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "votes", filter: `election_id=eq.${election.id}` },
+        () => {
+          queryClient.invalidateQueries({ queryKey: ["tallies", election.id] });
+        },
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [isAdmin, election?.id, queryClient]);
+
+  if (adminLoading || electionLoading) {
+    return (
+      <div className="rounded-2xl border bg-card p-12 text-center text-muted-foreground">
+        Loading…
+      </div>
+    );
+  }
+
+  // Voters: only see results after admin publishes them → redirect to the public results page
+  if (!isAdmin) {
+    if (election?.results_published) {
+      return <Navigate to="/public-results/$electionId" params={{ electionId: election.id }} replace />;
+    }
+    return (
+      <div className="rounded-2xl border bg-card p-12 text-center">
+        <h1 className="font-display text-2xl font-semibold">Results not yet published</h1>
+        <p className="mt-2 text-muted-foreground">
+          Live tallies are restricted to the electoral committee. Final results will appear here once
+          the election concludes and the committee publishes them.
+        </p>
+      </div>
+    );
+  }
 
   if (!election) {
     return (
@@ -61,11 +120,16 @@ function ResultsPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="font-display text-3xl font-semibold">Live results</h1>
-        <p className="mt-1 text-muted-foreground">
-          {election.title} · updates every 10 seconds
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="font-display text-3xl font-semibold">Live results</h1>
+          <p className="mt-1 text-muted-foreground">
+            {election.title} · admin-only view
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+          <Radio className="h-3 w-3 animate-pulse" /> Live
+        </span>
       </div>
 
       {[...grouped.entries()].map(([pid, group]) => {
