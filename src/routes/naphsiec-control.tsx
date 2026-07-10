@@ -9,6 +9,7 @@ import { logAudit } from "@/lib/audit";
 
 // Hidden admin login. Not linked from anywhere.
 export const Route = createFileRoute("/naphsiec-control")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "Control · NAPHSIEC" },
