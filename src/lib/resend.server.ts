@@ -4,7 +4,7 @@
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
 function fromAddress() {
-  return process.env.RESEND_FROM_EMAIL || "NAPHSIEC <onboarding@resend.dev>";
+  return process.env.RESEND_FROM_EMAIL || "NAPHSIEC <no-reply@cohssahui.org>";
 }
 
 function baseTemplate(opts: { title: string; preheader: string; bodyHtml: string }) {
