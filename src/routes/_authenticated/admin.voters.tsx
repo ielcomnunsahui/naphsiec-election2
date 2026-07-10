@@ -31,7 +31,8 @@ function VotersPage() {
       const { data } = await supabase
         .from("eligible_voters")
         .select("*")
-        .order("matric_number");
+        .order("matric_number")
+        .range(0, 49999);
       return data ?? [];
     },
   });
