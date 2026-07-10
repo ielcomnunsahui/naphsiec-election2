@@ -144,6 +144,21 @@ function AdminLoginPage() {
           </a>{" "}
           instead.
         </p>
+        {seedError && (
+          <div className="rounded-md border border-amber-400/40 bg-amber-400/10 p-3 text-xs text-amber-100">
+            <div className="font-semibold">Admin seed warning</div>
+            <div className="mt-1 opacity-90">{friendlyError(seedError).title}</div>
+            {friendlyError(seedError).hint && (
+              <div className="mt-1 opacity-75">{friendlyError(seedError).hint}</div>
+            )}
+          </div>
+        )}
+        {errorDetail && (
+          <div className="rounded-md border border-red-400/40 bg-red-500/10 p-3 text-xs text-red-100">
+            <div className="font-semibold">{errorDetail.title}</div>
+            {errorDetail.hint && <div className="mt-1 opacity-80">{errorDetail.hint}</div>}
+          </div>
+        )}
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium">Email</span>
           <input
