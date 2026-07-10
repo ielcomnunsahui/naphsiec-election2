@@ -11,7 +11,7 @@ function ReceiptsPage() {
     queryKey: ["receipts"],
     refetchInterval: 15_000,
     queryFn: async () => {
-      const { data } = await supabase.rpc("admin_vote_receipts");
+      const { data } = await supabase.rpc("admin_vote_receipts").range(0, 49999);
       return (data ?? []) as {
         matric_number: string;
         level: string;
