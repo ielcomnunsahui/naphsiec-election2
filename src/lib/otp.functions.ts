@@ -7,19 +7,6 @@ import { z } from "zod";
 // - request-reset-otp: sends OTP if email exists
 // - verify-reset-otp: validates OTP, updates password via admin API
 
-function generateCode() {
-  const n = Math.floor(Math.random() * 1_000_000);
-  return n.toString().padStart(6, "0");
-}
-
-async function sha256Hex(input: string) {
-  const buf = new TextEncoder().encode(input);
-  const digest = await crypto.subtle.digest("SHA-256", buf);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
 export const requestSignupOtp = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) =>
     z
@@ -34,6 +21,7 @@ export const requestSignupOtp = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { sendOtpEmail } = await import("@/lib/resend.server");
+    const { generateOtpCode, sha256Hex } = await import("@/lib/otp.server");
 
     const matric = data.matric.toUpperCase();
     const email = data.email.toLowerCase();
@@ -64,7 +52,7 @@ export const requestSignupOtp = createServerFn({ method: "POST" })
       .maybeSingle();
     if (existing) throw new Error("An account with that email already exists.");
 
-    const code = generateCode();
+    const code = generateOtpCode();
     const code_hash = await sha256Hex(code);
     const expires_at = new Date(Date.now() + 10 * 60 * 1000).toISOString();
 
@@ -101,6 +89,7 @@ export const verifySignupOtp = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { sendWelcomeEmail } = await import("@/lib/resend.server");
+    const { sha256Hex } = await import("@/lib/otp.server");
     const email = data.email.toLowerCase();
     const code_hash = await sha256Hex(data.code);
 
@@ -160,6 +149,7 @@ export const requestResetOtp = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { sendOtpEmail } = await import("@/lib/resend.server");
+    const { generateOtpCode, sha256Hex } = await import("@/lib/otp.server");
     const email = data.email.toLowerCase();
 
     // Don't reveal whether the email exists — always claim success.
@@ -170,7 +160,7 @@ export const requestResetOtp = createServerFn({ method: "POST" })
       .maybeSingle();
 
     if (profile) {
-      const code = generateCode();
+      const code = generateOtpCode();
       const code_hash = await sha256Hex(code);
       const expires_at = new Date(Date.now() + 10 * 60 * 1000).toISOString();
 
@@ -206,6 +196,7 @@ export const verifyResetOtp = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { sha256Hex } = await import("@/lib/otp.server");
     const email = data.email.toLowerCase();
     const code_hash = await sha256Hex(data.code);
 

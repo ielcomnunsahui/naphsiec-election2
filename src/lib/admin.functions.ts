@@ -1,14 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-const DEFAULT_ADMIN_EMAIL = "naphsiecalhikmah@gmail.com";
-const DEFAULT_ADMIN_PASSWORD = "Naphs@2026";
-const DEFAULT_ADMIN_MATRIC = "NAPHSIEC-ADMIN";
-
 // Ensures the default admin account exists. Idempotent, safe to call repeatedly.
 // Runs on the hidden admin login page load so the account is provisioned on first use.
 export const ensureDefaultAdmin = createServerFn({ method: "POST" }).handler(async () => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const DEFAULT_ADMIN_EMAIL = "naphsiecalhikmah@gmail.com";
+  const DEFAULT_ADMIN_PASSWORD = "Naphs@2026";
+  const DEFAULT_ADMIN_MATRIC = "NAPHSIEC-ADMIN";
 
   const { data: existingProfile } = await supabaseAdmin
     .from("profiles")
