@@ -9,9 +9,14 @@ const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiO
 // import { supabase } from "@/integrations/supabase/client";
 
 function createSupabaseClient() {
+  const browserStorage =
+    typeof globalThis === 'object' && 'localStorage' in globalThis
+      ? globalThis.localStorage
+      : undefined;
+
   return createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: {
-      storage: typeof window !== 'undefined' ? localStorage : undefined,
+      storage: browserStorage,
       persistSession: true,
       autoRefreshToken: true,
     }
