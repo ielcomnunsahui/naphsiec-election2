@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Trophy } from "lucide-react";
+import { Trophy, UserRound } from "lucide-react";
 import { candidatePhotoUrl } from "@/lib/candidate-photo";
 
 export const Route = createFileRoute("/_authenticated/results")({
@@ -79,13 +79,18 @@ function ResultsPage() {
                 const photo = candidatePhotoUrl(r.photo_url);
                 return (
                   <div key={r.candidate_id} className="flex items-center gap-3">
-                    <div className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-full bg-muted">
+                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted">
                       {photo ? (
-                        <img src={photo} alt={r.candidate_name} className="h-full w-full object-cover" />
+                        <img
+                          src={photo}
+                          alt={r.candidate_name}
+                          className="h-full w-full object-cover"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).style.display = "none";
+                          }}
+                        />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center font-display text-lg text-muted-foreground">
-                          {r.candidate_name[0]}
-                        </div>
+                        <UserRound className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
                       )}
                     </div>
                     <div className="flex-1">
