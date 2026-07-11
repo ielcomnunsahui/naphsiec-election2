@@ -138,7 +138,6 @@ export const verifySignupOtp = createServerFn({ method: "POST" })
       .update({ consumed_at: new Date().toISOString() })
       .eq("id", otp.id);
 
-    await sendWelcomeEmail({ to: email, matric: payload.matric });
     return { ok: true };
   });
 
