@@ -144,37 +144,6 @@ function Landing() {
         </div>
       </section>
 
-      <section className="border-t bg-muted/30 py-20">
-        <div className="container-page">
-          <h2 className="font-display text-3xl font-semibold">Built for election integrity</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                icon: Lock,
-                title: "Ballot secrecy",
-                text: "Admins can see who voted and when — never for whom. Enforced at the database level.",
-              },
-              {
-                icon: Vote,
-                title: "One-vote-per-position",
-                text: "Database constraints prevent duplicate votes. Every ballot is immutable once cast.",
-              },
-              {
-                icon: BarChart3,
-                title: "Live results",
-                text: "Aggregate tallies stream in real time. Publish results with one click.",
-              },
-            ].map((f) => (
-              <div key={f.title} className="rounded-xl border bg-card p-6">
-                <f.icon className="h-6 w-6 text-brand" />
-                <h3 className="mt-4 font-display text-lg font-semibold">{f.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{f.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <footer className="border-t py-10">
         <div className="container-page flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
           <BrandMark size={32} showText={false} />
@@ -253,6 +222,7 @@ function StageCta({ stage }: { stage: Stage }) {
     case "registration":
       return (
         <div className="mt-8 space-y-3">
+          <Countdown target={stage.registration_end_at} label="Registration closes in" />
           <div className="flex flex-wrap gap-3">
             <Link
               to="/auth"
@@ -268,7 +238,7 @@ function StageCta({ stage }: { stage: Stage }) {
               </span>
             )}
           </div>
-          <Countdown target={stage.registration_end_at} label="Registration closes in" />
+          
         </div>
       );
     case "voting":
