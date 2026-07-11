@@ -210,13 +210,18 @@ function Countdown({ target, label }: { target: string | null; label: string }) 
   if (!c) return null;
   const pad = (n: number) => n.toString().padStart(2, "0");
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-3 rounded-lg border bg-card p-3">
-      <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
-      <div className="flex items-center gap-2 font-mono text-lg font-semibold tabular-nums">
-        <TimeBox v={c.days} unit="d" />
-        <TimeBox v={c.hours} unit="h" pad={pad} />
-        <TimeBox v={c.mins} unit="m" pad={pad} />
-        <TimeBox v={c.secs} unit="s" pad={pad} />
+    <div className="mt-5 rounded-2xl border-2 border-brand/20 bg-gradient-to-br from-brand/5 via-card to-gold/5 p-6 shadow-lg">
+      <div className="mb-4 flex items-center gap-2">
+        <Clock className="h-4 w-4 text-brand" />
+        <span className="text-xs font-semibold uppercase tracking-widest text-brand">
+          {label}
+        </span>
+      </div>
+      <div className="grid grid-cols-4 gap-2 sm:gap-3">
+        <TimeBox v={c.days} unit="Days" />
+        <TimeBox v={c.hours} unit="Hours" pad={pad} />
+        <TimeBox v={c.mins} unit="Minutes" pad={pad} />
+        <TimeBox v={c.secs} unit="Seconds" pad={pad} />
       </div>
     </div>
   );
@@ -232,10 +237,14 @@ function TimeBox({
   pad?: (n: number) => string;
 }) {
   return (
-    <span className="rounded-md bg-primary/5 px-2 py-1 text-primary">
-      {pad ? pad(v) : v}
-      <span className="ml-0.5 text-xs font-normal text-muted-foreground">{unit}</span>
-    </span>
+    <div className="flex flex-col items-center justify-center rounded-xl bg-primary px-2 py-4 text-primary-foreground shadow-md sm:py-5">
+      <span className="font-display text-3xl font-bold tabular-nums leading-none sm:text-5xl md:text-6xl">
+        {pad ? pad(v) : v}
+      </span>
+      <span className="mt-2 text-[10px] font-medium uppercase tracking-wider text-primary-foreground/70 sm:text-xs">
+        {unit}
+      </span>
+    </div>
   );
 }
 
