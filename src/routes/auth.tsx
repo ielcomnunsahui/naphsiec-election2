@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -238,18 +238,83 @@ type EligibilityRow = {
   already_registered: boolean;
 };
 
+const REG_STORAGE_KEY = "naphsiec.register.otp";
+const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes, matches server
+
+type RegPersist = {
+  step: "matric" | "email" | "otp" | "password" | "done";
+  matric: string;
+  email: string;
+  password: string;
+  code: string;
+  elig: EligibilityRow | null;
+  expiresAt: number;
+};
+
+function loadReg(): RegPersist | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(REG_STORAGE_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw) as RegPersist;
+    if (!p.expiresAt || Date.now() > p.expiresAt) {
+      sessionStorage.removeItem(REG_STORAGE_KEY);
+      return null;
+    }
+    return p;
+  } catch {
+    return null;
+  }
+}
+
 function RegisterFlow() {
   const requestOtp = useServerFn(requestSignupOtp);
   const verifyOtp = useServerFn(verifySignupOtp);
   const { data: stage } = useStage();
-  const [step, setStep] = useState<"matric" | "email" | "otp" | "password" | "done">("matric");
+  const persisted = useRef<RegPersist | null>(loadReg()).current;
+  const [step, setStep] = useState<RegPersist["step"]>(persisted?.step ?? "matric");
   const [loading, setLoading] = useState(false);
-  const [matric, setMatric] = useState("");
-  const [elig, setElig] = useState<EligibilityRow | null>(null);
-  const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
+  const [matric, setMatric] = useState(persisted?.matric ?? "");
+  const [elig, setElig] = useState<EligibilityRow | null>(persisted?.elig ?? null);
+  const [email, setEmail] = useState(persisted?.email ?? "");
+  const [code, setCode] = useState(persisted?.code ?? "");
+  const [password, setPassword] = useState(persisted?.password ?? "");
+  const [confirm, setConfirm] = useState(persisted?.password ?? "");
+  const [expiresAt, setExpiresAt] = useState<number>(persisted?.expiresAt ?? 0);
+  const [now, setNow] = useState(() => Date.now());
+
+  // Persist state (except when done)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (step === "matric" || step === "done") {
+      sessionStorage.removeItem(REG_STORAGE_KEY);
+      return;
+    }
+    const payload: RegPersist = {
+      step,
+      matric,
+      email,
+      password,
+      code,
+      elig,
+      expiresAt: expiresAt || Date.now() + OTP_TTL_MS,
+    };
+    sessionStorage.setItem(REG_STORAGE_KEY, JSON.stringify(payload));
+  }, [step, matric, email, password, code, elig, expiresAt]);
+
+  // Countdown tick while on OTP step
+  useEffect(() => {
+    if (step !== "otp") return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [step]);
+
+  const remainingMs = Math.max(0, expiresAt - now);
+  const remainingLabel = (() => {
+    const s = Math.ceil(remainingMs / 1000);
+    return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, "0")}`;
+  })();
+
 
   const registrationClosed = stage && stage.stage !== "registration";
 
@@ -315,6 +380,8 @@ function RegisterFlow() {
         },
       });
       toast.success("Verification code sent.");
+      setExpiresAt(Date.now() + OTP_TTL_MS);
+      setCode("");
       setStep("otp");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to send code");
@@ -358,6 +425,8 @@ function RegisterFlow() {
         },
       });
       toast.success("New code sent.");
+      setExpiresAt(Date.now() + OTP_TTL_MS);
+      setCode("");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to resend");
     } finally {
@@ -388,8 +457,15 @@ function RegisterFlow() {
       <form onSubmit={onVerify} className="space-y-4">
         <Header
           title="Enter verification code"
-          subtitle={`We sent a 6-digit code to ${email}. It expires in 10 minutes.`}
+          subtitle={`We sent a 6-digit code to ${email}. Check your inbox (and spam folder).`}
         />
+        <div className="text-center text-sm text-muted-foreground">
+          {remainingMs > 0 ? (
+            <>Code expires in <span className="font-mono">{remainingLabel}</span></>
+          ) : (
+            <>Code expired — request a new one below.</>
+          )}
+        </div>
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
@@ -549,15 +625,65 @@ function EligibilityCard({
 }
 
 
+const FORGOT_STORAGE_KEY = "naphsiec.forgot.otp";
+type ForgotPersist = {
+  step: "email" | "otp" | "done";
+  email: string;
+  code: string;
+  expiresAt: number;
+};
+function loadForgot(): ForgotPersist | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(FORGOT_STORAGE_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw) as ForgotPersist;
+    if (!p.expiresAt || Date.now() > p.expiresAt) {
+      sessionStorage.removeItem(FORGOT_STORAGE_KEY);
+      return null;
+    }
+    return p;
+  } catch {
+    return null;
+  }
+}
+
 function ForgotFlow() {
   const requestReset = useServerFn(requestResetOtp);
   const verifyReset = useServerFn(verifyResetOtp);
-  const [step, setStep] = useState<"email" | "otp" | "done">("email");
+  const persisted = useRef<ForgotPersist | null>(loadForgot()).current;
+  const [step, setStep] = useState<ForgotPersist["step"]>(persisted?.step ?? "email");
   const [loading, setLoading] = useState(false);
-  const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
+  const [email, setEmail] = useState(persisted?.email ?? "");
+  const [code, setCode] = useState(persisted?.code ?? "");
   const [pwd, setPwd] = useState("");
   const [pwd2, setPwd2] = useState("");
+  const [expiresAt, setExpiresAt] = useState<number>(persisted?.expiresAt ?? 0);
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (step === "email" || step === "done") {
+      sessionStorage.removeItem(FORGOT_STORAGE_KEY);
+      return;
+    }
+    sessionStorage.setItem(
+      FORGOT_STORAGE_KEY,
+      JSON.stringify({ step, email, code, expiresAt } satisfies ForgotPersist),
+    );
+  }, [step, email, code, expiresAt]);
+
+  useEffect(() => {
+    if (step !== "otp") return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [step]);
+
+  const remainingMs = Math.max(0, expiresAt - now);
+  const remainingLabel = (() => {
+    const s = Math.ceil(remainingMs / 1000);
+    return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, "0")}`;
+  })();
 
   async function sendCode(e: React.FormEvent) {
     e.preventDefault();
@@ -565,6 +691,8 @@ function ForgotFlow() {
     try {
       await requestReset({ data: { email: email.toLowerCase() } });
       toast.success("If an account exists, a code has been sent.");
+      setExpiresAt(Date.now() + OTP_TTL_MS);
+      setCode("");
       setStep("otp");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed");
@@ -572,6 +700,7 @@ function ForgotFlow() {
       setLoading(false);
     }
   }
+
 
   async function verify(e: React.FormEvent) {
     e.preventDefault();
@@ -610,6 +739,13 @@ function ForgotFlow() {
     return (
       <form onSubmit={verify} className="space-y-4">
         <Header title="Reset your password" subtitle={`Enter the 6-digit code sent to ${email} and choose a new password.`} />
+        <div className="text-center text-sm text-muted-foreground">
+          {remainingMs > 0 ? (
+            <>Code expires in <span className="font-mono">{remainingLabel}</span></>
+          ) : (
+            <>Code expired — request a new one.</>
+          )}
+        </div>
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}

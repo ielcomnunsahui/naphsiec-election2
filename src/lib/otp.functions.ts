@@ -88,7 +88,7 @@ export const verifySignupOtp = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { sendWelcomeEmail } = await import("@/lib/resend.server");
+    
     const { sha256Hex } = await import("@/lib/otp.server");
     const email = data.email.toLowerCase();
     const code_hash = await sha256Hex(data.code);
@@ -138,7 +138,6 @@ export const verifySignupOtp = createServerFn({ method: "POST" })
       .update({ consumed_at: new Date().toISOString() })
       .eq("id", otp.id);
 
-    await sendWelcomeEmail({ to: email, matric: payload.matric });
     return { ok: true };
   });
 

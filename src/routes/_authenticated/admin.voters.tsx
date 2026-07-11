@@ -50,38 +50,134 @@ function VotersPage() {
   async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!/\.csv$/i.test(file.name)) {
+      toast.error("Please upload a .csv file", {
+        description: "Export your spreadsheet as CSV (Comma Separated Values) and try again.",
+      });
+      if (fileRef.current) fileRef.current.value = "";
+      return;
+    }
     setUploading(true);
     Papa.parse<Row>(file, {
       header: true,
       skipEmptyLines: true,
       transformHeader: (h) => h.trim().toLowerCase().replace(/\s+/g, "_"),
       complete: async (res) => {
-        const rows = (res.data as Row[])
-          .map((r) => ({
-            matric_number: String(r.matric_number || "").trim().toUpperCase(),
-            level: String(r.level || "").trim(),
-            full_name: r.full_name ? String(r.full_name).trim() : null,
-          }))
-          .filter((r) => r.matric_number && r.level);
-        if (rows.length === 0) {
-          toast.error("No valid rows. Columns: matric_number, full_name, level");
-          setUploading(false);
-          return;
-        }
-        const { error } = await supabase
-          .from("eligible_voters")
-          .upsert(rows, { onConflict: "matric_number" });
-        setUploading(false);
-        if (error) toast.error(error.message);
-        else {
-          toast.success(`Uploaded ${rows.length} voters`);
+        try {
+          const headers = (res.meta.fields ?? []).map((h) => h.toLowerCase());
+          const missing = ["matric_number", "level"].filter((c) => !headers.includes(c));
+          if (missing.length) {
+            toast.error(`Missing required column${missing.length > 1 ? "s" : ""}: ${missing.join(", ")}`, {
+              description: "Your CSV header row must include: matric_number, full_name, level. Download the template above for the correct format.",
+            });
+            return;
+          }
+
+          const invalidRows: { line: number; reason: string }[] = [];
+          const dupInFile = new Map<string, number[]>();
+          const cleaned: { matric_number: string; level: string; full_name: string | null }[] = [];
+
+          (res.data as Row[]).forEach((r, idx) => {
+            const line = idx + 2; // header = line 1
+            const matric = String(r.matric_number || "").trim().toUpperCase();
+            const level = String(r.level || "").trim();
+            const full_name = r.full_name ? String(r.full_name).trim() : "";
+            if (!matric && !level && !full_name) return; // skip blank
+            if (!matric) return invalidRows.push({ line, reason: "missing matric_number" });
+            if (!level) return invalidRows.push({ line, reason: `missing level (matric ${matric})` });
+            const lines = dupInFile.get(matric) ?? [];
+            lines.push(line);
+            dupInFile.set(matric, lines);
+            cleaned.push({ matric_number: matric, level, full_name: full_name || null });
+          });
+
+          const fileDuplicates = [...dupInFile.entries()].filter(([, v]) => v.length > 1);
+          if (fileDuplicates.length) {
+            const preview = fileDuplicates
+              .slice(0, 5)
+              .map(([m, lines]) => `• ${m} (rows ${lines.join(", ")})`)
+              .join("\n");
+            const more = fileDuplicates.length > 5 ? `\n…and ${fileDuplicates.length - 5} more` : "";
+            toast.error(`${fileDuplicates.length} duplicate matric number${fileDuplicates.length > 1 ? "s" : ""} in your CSV`, {
+              description: `Remove the extra rows and re-upload:\n${preview}${more}`,
+              duration: 12000,
+            });
+            return;
+          }
+
+          if (invalidRows.length) {
+            const preview = invalidRows.slice(0, 5).map((r) => `• Row ${r.line}: ${r.reason}`).join("\n");
+            const more = invalidRows.length > 5 ? `\n…and ${invalidRows.length - 5} more` : "";
+            toast.error(`${invalidRows.length} invalid row${invalidRows.length > 1 ? "s" : ""} in CSV`, {
+              description: `Fix these rows and re-upload:\n${preview}${more}`,
+              duration: 12000,
+            });
+            return;
+          }
+
+          if (cleaned.length === 0) {
+            toast.error("No valid rows found", {
+              description: "Your CSV appears to be empty. Add at least one voter under the header row.",
+            });
+            return;
+          }
+
+          // Detect which will be new vs updates (already in DB)
+          const matrics = cleaned.map((r) => r.matric_number);
+          const existingSet = new Set<string>();
+          // chunked lookup to avoid URL length limits
+          for (let i = 0; i < matrics.length; i += 500) {
+            const chunk = matrics.slice(i, i + 500);
+            const { data: existing } = await supabase
+              .from("eligible_voters")
+              .select("matric_number")
+              .in("matric_number", chunk);
+            existing?.forEach((e) => existingSet.add(e.matric_number));
+          }
+          const updates = cleaned.filter((r) => existingSet.has(r.matric_number)).length;
+          const inserts = cleaned.length - updates;
+
+          const { error } = await supabase
+            .from("eligible_voters")
+            .upsert(cleaned, { onConflict: "matric_number" });
+
+          if (error) {
+            const msg = error.message.toLowerCase();
+            if (msg.includes("permission") || msg.includes("rls") || msg.includes("policy")) {
+              toast.error("You don't have permission to upload voters", {
+                description: "Only admins can modify the eligible voters list. Sign in with an admin account.",
+              });
+            } else if (msg.includes("duplicate") || msg.includes("unique")) {
+              toast.error("Database rejected duplicate entries", {
+                description: "Some matric numbers already exist. This should have been handled automatically — please try again or contact support.",
+              });
+            } else {
+              toast.error("Upload failed", { description: error.message });
+            }
+            return;
+          }
+
+          toast.success(
+            `Uploaded ${cleaned.length} voter${cleaned.length > 1 ? "s" : ""}`,
+            {
+              description:
+                updates > 0
+                  ? `${inserts} added • ${updates} updated (existing matric numbers were refreshed)`
+                  : `All ${inserts} were new entries.`,
+            },
+          );
           qc.invalidateQueries({ queryKey: ["eligible-voters"] });
+        } finally {
+          setUploading(false);
+          if (fileRef.current) fileRef.current.value = "";
         }
-        if (fileRef.current) fileRef.current.value = "";
       },
       error: (err) => {
-        toast.error(err.message);
+        toast.error("Could not read CSV file", {
+          description: `${err.message}. Make sure the file is a valid CSV and not corrupted.`,
+        });
         setUploading(false);
+        if (fileRef.current) fileRef.current.value = "";
       },
     });
   }
