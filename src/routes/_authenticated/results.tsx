@@ -151,9 +151,36 @@ function ResultsPage() {
             {election.title} · admin-only view
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-          <Radio className="h-3 w-3 animate-pulse" /> Live
-        </span>
+        <div className="flex items-center gap-2">
+          {rtStatus === "live" && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+              <Radio className="h-3 w-3 animate-pulse" /> Live
+              {lastEventAt && (
+                <span className="ml-1 text-emerald-700/70 dark:text-emerald-400/70">
+                  · last vote {lastEventAt.toLocaleTimeString()}
+                </span>
+              )}
+            </span>
+          )}
+          {rtStatus === "connecting" && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-700 dark:text-amber-400">
+              <Loader2 className="h-3 w-3 animate-spin" /> Connecting…
+            </span>
+          )}
+          {rtStatus === "offline" && (
+            <>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-medium text-red-700 dark:text-red-400">
+                <WifiOff className="h-3 w-3" /> Offline — auto-retrying
+              </span>
+              <button
+                onClick={reconnect}
+                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium hover:bg-muted"
+              >
+                <RefreshCw className="h-3 w-3" /> Retry now
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
       {[...grouped.entries()].map(([pid, group]) => {
