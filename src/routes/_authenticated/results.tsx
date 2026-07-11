@@ -60,23 +60,47 @@ function ResultsPage() {
     },
   });
 
-  // Realtime: refetch tallies the instant a new vote lands (admins only — RLS gates it)
+  // Realtime status: "connecting" | "live" | "offline"
+  const [rtStatus, setRtStatus] = useState<"connecting" | "live" | "offline">("connecting");
+  const [rtAttempt, setRtAttempt] = useState(0);
+  const [lastEventAt, setLastEventAt] = useState<Date | null>(null);
+
+  const reconnect = useCallback(() => {
+    setRtAttempt((n) => n + 1);
+  }, []);
+
   useEffect(() => {
     if (!isAdmin || !election?.id) return;
+    setRtStatus("connecting");
     const channel = supabase
-      .channel(`votes-live-${election.id}`)
+      .channel(`votes-live-${election.id}-${rtAttempt}`)
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "votes", filter: `election_id=eq.${election.id}` },
         () => {
+          setLastEventAt(new Date());
           queryClient.invalidateQueries({ queryKey: ["tallies", election.id] });
         },
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") setRtStatus("live");
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED")
+          setRtStatus("offline");
+      });
+
+    // Auto-retry with backoff when offline
+    let retryTimer: ReturnType<typeof setTimeout> | null = null;
+    const backoffMs = Math.min(30_000, 2000 * Math.pow(2, Math.min(rtAttempt, 4)));
+    if (rtStatus === "offline") {
+      retryTimer = setTimeout(() => setRtAttempt((n) => n + 1), backoffMs);
+    }
+
     return () => {
+      if (retryTimer) clearTimeout(retryTimer);
       supabase.removeChannel(channel);
     };
-  }, [isAdmin, election?.id, queryClient]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAdmin, election?.id, queryClient, rtAttempt]);
 
   if (adminLoading || electionLoading) {
     return (
