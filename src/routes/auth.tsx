@@ -309,13 +309,12 @@ function LoginForm() {
         onChange={(e) => setMatric(e.target.value.trim().toUpperCase())}
         autoComplete="username"
       />
-      <Field
+      <PasswordField
         label="Password"
-        type="password"
-        required
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={setPassword}
         autoComplete="current-password"
+        required
       />
       <button
         type="submit"
