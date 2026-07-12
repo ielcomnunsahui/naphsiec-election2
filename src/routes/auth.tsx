@@ -389,6 +389,7 @@ function RegisterFlow() {
   const [confirm, setConfirm] = useState(persisted?.password ?? "");
   const [expiresAt, setExpiresAt] = useState<number>(persisted?.expiresAt ?? 0);
   const [now, setNow] = useState(() => Date.now());
+  const [ineligibleOpen, setIneligibleOpen] = useState(false);
 
   // Persist state (except when done)
   useEffect(() => {
