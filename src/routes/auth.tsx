@@ -117,6 +117,114 @@ function Field({
   );
 }
 
+function PasswordField({
+  label,
+  value,
+  onChange,
+  autoComplete,
+  required,
+  minLength,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  autoComplete?: string;
+  required?: boolean;
+  minLength?: number;
+}) {
+  const [show, setShow] = useState(false);
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-sm font-medium">{label}</span>
+      <div className="relative">
+        <input
+          type={show ? "text" : "password"}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          required={required}
+          minLength={minLength}
+          autoComplete={autoComplete}
+          className="h-11 w-full rounded-md border bg-background px-3 pr-11 text-sm outline-none ring-brand/30 transition focus:border-brand focus:ring-2"
+        />
+        <button
+          type="button"
+          onClick={() => setShow((s) => !s)}
+          aria-label={show ? "Hide password" : "Show password"}
+          className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted-foreground hover:text-foreground"
+        >
+          {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        </button>
+      </div>
+    </label>
+  );
+}
+
+const WHATSAPP_NUMBER = "2349016029114";
+function IneligibleDialog({
+  matric,
+  onClose,
+}: {
+  matric: string;
+  onClose: () => void;
+}) {
+  const message = encodeURIComponent(
+    `Hello NAPHSIEC Electoral Committee,\n\nMy matric number ${matric.toUpperCase()} is not on the approved voter list, but I believe I should be eligible to vote in the upcoming NAPHS Al-Hikmah election.\n\nPlease review my details and add me to the eligible voter list.\n\nFull name: \nLevel: \nDepartment: Public Health\n\nThank you.`,
+  );
+  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+      <div className="w-full max-w-md rounded-xl border bg-card p-6 shadow-2xl">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-500/15 text-amber-600">
+              <ShieldAlert className="h-5 w-5" />
+            </div>
+            <h3 className="font-display text-lg font-semibold">Not on the voter list</h3>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="rounded-md p-1 text-muted-foreground hover:bg-muted"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="mt-4 space-y-3 text-sm">
+          <p>
+            The matric number{" "}
+            <span className="font-mono font-semibold">{matric.toUpperCase()}</span> is not on the
+            approved voter list for this election.
+          </p>
+          <p className="text-muted-foreground">
+            If you believe this is a mistake, contact the NAPHSIEC Electoral Committee on WhatsApp
+            with your details and they'll review your eligibility.
+          </p>
+        </div>
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-[#25D366] text-sm font-medium text-white hover:bg-[#20b858]"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Message on WhatsApp
+          </a>
+          <button
+            onClick={onClose}
+            className="inline-flex h-11 items-center justify-center rounded-md border px-4 text-sm font-medium hover:bg-muted"
+          >
+            Close
+          </button>
+        </div>
+        <p className="mt-3 text-center text-xs text-muted-foreground">
+          NAPHSIEC · +234 901 602 9114
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function TabSwitch({ current }: { current: Mode }) {
   return (
     <div className="mt-6 flex justify-center gap-4 text-sm">
