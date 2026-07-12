@@ -1,14 +1,23 @@
-// Server-only: sends NAPHSIEC transactional emails via Resend.
-// Optimised for inbox delivery: clean HTML + plain text, proper headers,
-// no promotional content, single call-to-info.
+// Server-only: sends NAPHSIEC transactional OTP emails via Resend.
+//
+// Deliverability principles applied:
+// - Simple, single-purpose transactional content (no marketing language).
+// - Neutral subject line (no code, no urgency, no ALL CAPS, no emoji).
+// - Balanced HTML + plain-text alternative (multipart/alternative via Resend).
+// - Minimal inline CSS, no hidden preheader tricks, no tracking pixels.
+// - Standards-compliant headers only. Resend adds DKIM/Return-Path/List-Unsubscribe.
+// - Verified sending domain aligned with From (SPF + DKIM + DMARC on cohssahui.org).
+// - Consistent From address for reputation building.
+//
 // Never import from client bundles.
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
-// Verified sender on huinaphs.xyz. RESEND_FROM_EMAIL overrides if set to a
-// value on the same verified domain.
-const DEFAULT_FROM = "NAPHS Independent Electoral Committee <verify@huinaphs.xyz>";
-const REPLY_TO = "no-reply@huinaphs.xyz";
+// Verified sender on cohssahui.org. Keep name + local-part stable to build
+// sender reputation with Gmail/Outlook/Yahoo. RESEND_FROM_EMAIL overrides
+// only if it uses the same verified domain.
+const DEFAULT_FROM = "NAPHS Independent Electoral Committee <verify@cohssahui.org>";
+const REPLY_TO = "support@cohssahui.org";
 
 function fromAddress() {
   return process.env.RESEND_FROM_EMAIL || DEFAULT_FROM;
@@ -20,8 +29,10 @@ function escapeHtml(s: string) {
   );
 }
 
-function otpHtml(opts: { heading: string; intro: string; code: string; preheader: string }) {
-  const { heading, intro, code, preheader } = opts;
+function otpHtml(opts: { heading: string; intro: string; code: string }) {
+  const { heading, intro, code } = opts;
+  // Minimal, semantic HTML. No hidden preheader, no tracking pixels,
+  // no external images, no web fonts. Inline styles only.
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -29,45 +40,34 @@ function otpHtml(opts: { heading: string; intro: string; code: string; preheader
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>${escapeHtml(heading)}</title>
   </head>
-  <body style="margin:0;padding:0;background:#ffffff;color:#111827;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-    <span style="display:none!important;visibility:hidden;opacity:0;color:transparent;height:0;width:0;overflow:hidden;">${escapeHtml(preheader)}</span>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
-      <tr>
-        <td align="center" style="padding:32px 16px;">
-          <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;">
-            <tr><td style="padding:0 8px 24px 8px;font-size:14px;color:#374151;">NAPHSIEC</td></tr>
-            <tr>
-              <td style="padding:8px;">
-                <h1 style="margin:0 0 12px 0;font-size:20px;font-weight:600;color:#111827;">${escapeHtml(heading)}</h1>
-                <p style="margin:0 0 20px 0;font-size:15px;line-height:1.6;color:#374151;">${escapeHtml(intro)}</p>
-                <p style="margin:0 0 8px 0;font-size:14px;color:#374151;">Your verification code is:</p>
-                <p style="margin:0 0 20px 0;font-family:Menlo,Consolas,monospace;font-size:28px;font-weight:700;letter-spacing:6px;color:#111827;">${escapeHtml(code)}</p>
-                <p style="margin:0 0 12px 0;font-size:14px;line-height:1.6;color:#374151;">This code expires in 10 minutes. If you did not request this, you can ignore this email.</p>
-                <p style="margin:24px 0 0 0;font-size:13px;color:#6b7280;">NAPHS Al-Hikmah University Chapter, Ilorin, Nigeria.<br />This is an automated message. Replies are not monitored.</p>
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-    </table>
+  <body style="margin:0;padding:24px;background:#ffffff;color:#111827;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;">
+    <div style="max-width:520px;margin:0 auto;">
+      <p style="margin:0 0 16px 0;">Hello,</p>
+      <p style="margin:0 0 16px 0;">${escapeHtml(intro)}</p>
+      <p style="margin:0 0 8px 0;">Your verification code is:</p>
+      <p style="margin:0 0 16px 0;font-family:Consolas,Menlo,monospace;font-size:26px;font-weight:bold;letter-spacing:4px;color:#111827;">${escapeHtml(code)}</p>
+      <p style="margin:0 0 16px 0;">This code will expire in 10 minutes. If you did not request it, you can safely ignore this email.</p>
+      <p style="margin:24px 0 0 0;">Thank you,<br />NAPHS Independent Electoral Committee</p>
+      <p style="margin:16px 0 0 0;font-size:12px;color:#6b7280;">NAPHS Al-Hikmah University Chapter, Ilorin, Nigeria.</p>
+    </div>
   </body>
 </html>`;
 }
 
-function otpText(opts: { heading: string; intro: string; code: string }) {
+function otpText(opts: { intro: string; code: string }) {
   return [
-    opts.heading,
+    "Hello,",
     "",
     opts.intro,
     "",
     `Your verification code: ${opts.code}`,
     "",
-    "This code expires in 10 minutes.",
-    "If you did not request this, you can ignore this email.",
+    "This code will expire in 10 minutes.",
+    "If you did not request it, you can safely ignore this email.",
     "",
-    "— NAPHS Independent Electoral Committee",
+    "Thank you,",
+    "NAPHS Independent Electoral Committee",
     "NAPHS Al-Hikmah University Chapter, Ilorin, Nigeria.",
-    "This is an automated message. Replies are not monitored.",
   ].join("\n");
 }
 
@@ -95,33 +95,31 @@ export async function sendOtpEmail(opts: {
   purpose: "signup" | "password_reset";
 }) {
   const heading =
-    opts.purpose === "signup" ? "Verify your email address" : "Reset your password";
+    opts.purpose === "signup"
+      ? "Your NAPHSIEC Verification Code"
+      : "Your NAPHSIEC Password Reset Code";
   const intro =
     opts.purpose === "signup"
-      ? "You are completing voter registration with NAPHSIEC. Please use the code below to verify this email address."
-      : "You requested a password reset for your NAPHSIEC account. Use the code below to continue.";
+      ? "Please use the code below to verify your email address and complete your voter registration."
+      : "Please use the code below to reset the password on your NAPHSIEC account.";
   const subject =
     opts.purpose === "signup"
-      ? `NAPHSIEC verification code: ${opts.code}`
-      : `NAPHSIEC password reset code: ${opts.code}`;
-  const preheader = `Your code is ${opts.code}. It expires in 10 minutes.`;
+      ? "Your NAPHSIEC Verification Code"
+      : "Your NAPHSIEC Password Reset Code";
 
   await send({
     from: fromAddress(),
     to: [opts.to],
     subject,
-    html: otpHtml({ heading, intro, code: opts.code, preheader }),
-    text: otpText({ heading, intro, code: opts.code }),
+    html: otpHtml({ heading, intro, code: opts.code }),
+    text: otpText({ intro, code: opts.code }),
     reply_to: REPLY_TO,
-    headers: {
-      "X-Entity-Ref-ID": `naphsiec-${opts.purpose}-${Date.now()}`,
-      "Auto-Submitted": "auto-generated",
-    },
   });
 }
 
 // Kept as a no-op export to avoid breaking imports; we no longer send the
-// separate "account created" email to preserve Resend quota.
+// separate "account created" email to preserve Resend quota and reduce
+// email volume per user (better for sender reputation).
 export async function sendWelcomeEmail(_opts: { to: string; matric: string }) {
   return;
 }
