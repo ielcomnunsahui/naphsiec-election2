@@ -451,7 +451,7 @@ function RegisterFlow() {
       if (error) throw error;
       const row = (Array.isArray(data) ? data[0] : data) as EligibilityRow | null;
       if (!row?.is_eligible) {
-        toast.error("Matric number not on the approved voter list. Contact NAPHSIEC.");
+        setIneligibleOpen(true);
         return;
       }
       if (row.already_registered) {
