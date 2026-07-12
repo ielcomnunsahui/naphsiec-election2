@@ -610,21 +610,21 @@ function RegisterFlow() {
           subtitle="Choose a password to secure your voter account."
         />
         <EligibilityCard matric={matric} elig={elig} />
-        <Field
+        <PasswordField
           label="Password"
-          type="password"
-          required
-          minLength={8}
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <Field
-          label="Confirm password"
-          type="password"
+          onChange={setPassword}
           required
           minLength={8}
+          autoComplete="new-password"
+        />
+        <PasswordField
+          label="Confirm password"
           value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
+          onChange={setConfirm}
+          required
+          minLength={8}
+          autoComplete="new-password"
         />
         <button
           type="submit"
