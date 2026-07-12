@@ -867,8 +867,8 @@ function ForgotFlow() {
           maxLength={6}
           className="h-14 w-full rounded-md border bg-background text-center font-mono text-2xl tracking-[0.5em] outline-none focus:border-brand focus:ring-2 focus:ring-brand/30"
         />
-        <Field label="New password" type="password" required value={pwd} onChange={(e) => setPwd(e.target.value)} />
-        <Field label="Confirm new password" type="password" required value={pwd2} onChange={(e) => setPwd2(e.target.value)} />
+        <PasswordField label="New password" value={pwd} onChange={setPwd} required minLength={8} autoComplete="new-password" />
+        <PasswordField label="Confirm new password" value={pwd2} onChange={setPwd2} required minLength={8} autoComplete="new-password" />
         <button
           type="submit"
           disabled={loading}
