@@ -680,27 +680,32 @@ function RegisterFlow() {
   }
 
   return (
-    <form onSubmit={checkMatric} className="space-y-4">
-      <Header
-        title="Register to vote"
-        subtitle="Step 1 of 4 — enter your matric number to verify eligibility."
-      />
-      <Field
-        label="Matric number"
-        required
-        placeholder="22/08PUH001"
-        value={matric}
-        onChange={(e) => setMatric(e.target.value.trim().toUpperCase())}
-      />
-      <button
-        type="submit"
-        disabled={loading}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary text-sm font-medium text-primary-foreground disabled:opacity-60"
-      >
-        {loading && <Loader2 className="h-4 w-4 animate-spin" />} Verify eligibility
-      </button>
-      <TabSwitch current="register" />
-    </form>
+    <>
+      <form onSubmit={checkMatric} className="space-y-4">
+        <Header
+          title="Register to vote"
+          subtitle="Step 1 of 4 — enter your matric number to verify eligibility."
+        />
+        <Field
+          label="Matric number"
+          required
+          placeholder="22/08PUH001"
+          value={matric}
+          onChange={(e) => setMatric(e.target.value.trim().toUpperCase())}
+        />
+        <button
+          type="submit"
+          disabled={loading}
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary text-sm font-medium text-primary-foreground disabled:opacity-60"
+        >
+          {loading && <Loader2 className="h-4 w-4 animate-spin" />} Verify eligibility
+        </button>
+        <TabSwitch current="register" />
+      </form>
+      {ineligibleOpen && (
+        <IneligibleDialog matric={matric} onClose={() => setIneligibleOpen(false)} />
+      )}
+    </>
   );
 }
 
