@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
-import { Loader2, CheckCircle2, ShieldAlert } from "lucide-react";
+import { Loader2, CheckCircle2, ShieldAlert, Eye, EyeOff, MessageCircle, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveMatricEmail } from "@/lib/auth.functions";
 import {
