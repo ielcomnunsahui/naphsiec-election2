@@ -273,22 +273,30 @@ function VotePage() {
                 <button
                   type="button"
                   key={c.id}
+                  aria-pressed={selected}
                   onClick={() =>
-                    setSelections((s) => ({ ...s, [currentPos.id]: c.id }))
+                    setSelections((s) => {
+                      // Tap the selected card again to deselect (skip this position)
+                      if (s[currentPos.id] === c.id) {
+                        const { [currentPos.id]: _, ...rest } = s;
+                        return rest;
+                      }
+                      return { ...s, [currentPos.id]: c.id };
+                    })
                   }
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-background text-left transition ${
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-xl text-left transition ${
                     selected
-                      ? "border-brand ring-2 ring-brand/40"
-                      : "hover:border-brand/50 hover:shadow-md"
+                      ? "border-4 border-brand bg-brand/5 shadow-lg ring-4 ring-brand/30 scale-[1.02]"
+                      : "border-2 border-border bg-background hover:border-brand/60 hover:shadow-md"
                   }`}
                 >
                   {selected && (
-                    <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-xs font-medium text-primary-foreground shadow">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Selected
+                    <span className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-brand px-3 py-1 text-xs font-bold text-primary-foreground shadow-lg ring-2 ring-background">
+                      <CheckCircle2 className="h-4 w-4" /> SELECTED
                     </span>
                   )}
-                  {/* Uniform image size for all candidates */}
-                  <div className="aspect-[4/5] w-full overflow-hidden bg-muted">
+                  {/* Compact square photo */}
+                  <div className="aspect-square w-full overflow-hidden bg-muted">
                     {photo ? (
                       <img
                         src={photo}
@@ -301,7 +309,7 @@ function VotePage() {
                     ) : (
                       <div className="flex h-full w-full items-center justify-center">
                         <UserRound
-                          className="h-16 w-16 text-muted-foreground"
+                          className="h-12 w-12 text-muted-foreground"
                           aria-hidden="true"
                         />
                       </div>
