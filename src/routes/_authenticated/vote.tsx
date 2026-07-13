@@ -167,10 +167,7 @@ function VotePage() {
   const totalSteps = remainingPositions.length;
 
   const goNext = () => {
-    if (!selectedForCurrent) {
-      toast.error("Please select a candidate to continue.");
-      return;
-    }
+    // Voters may skip a position without selecting a candidate
     if (isLast) {
       setShowConfirm(true);
     } else {
