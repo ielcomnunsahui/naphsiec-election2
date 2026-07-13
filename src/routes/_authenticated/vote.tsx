@@ -112,11 +112,13 @@ function VotePage() {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  // Skip positions the user already voted for
+  // Skip positions the user already voted for AND positions with no candidates
   const remainingPositions = useMemo(() => {
     if (!positions) return [];
     const votedSet = new Set(myVotes ?? []);
-    return positions.filter((p) => !votedSet.has(p.id));
+    return positions.filter(
+      (p) => !votedSet.has(p.id) && (p.candidates ?? []).length > 0,
+    );
   }, [positions, myVotes]);
 
   // If everything already voted, show done screen
