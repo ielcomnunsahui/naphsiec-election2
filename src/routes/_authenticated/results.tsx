@@ -54,8 +54,13 @@ function ResultsPage() {
     queryKey: ["tallies", election?.id],
     enabled: !!election?.id && !!isAdmin,
     refetchInterval: 15_000,
+    placeholderData: keepPreviousData,
+    // Don't let transient network errors blank out the numbers
+    retry: 5,
+    retryDelay: (attempt) => Math.min(30_000, 1000 * 2 ** attempt),
     queryFn: async () => {
-      const { data } = await supabase.rpc("vote_tallies", { _election_id: election!.id });
+      const { data, error } = await supabase.rpc("vote_tallies", { _election_id: election!.id });
+      if (error) throw error;
       return (data ?? []) as Tally[];
     },
   });
