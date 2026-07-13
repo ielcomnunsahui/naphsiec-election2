@@ -434,12 +434,12 @@ function VotePage() {
                   onClick={submitAll}
                   disabled={
                     submitting ||
-                    remainingPositions.some((p) => !selections[p.id])
+                    remainingPositions.every((p) => !selections[p.id])
                   }
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-primary py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Submit all votes
+                  Submit votes
                 </button>
               </div>
             </motion.div>
