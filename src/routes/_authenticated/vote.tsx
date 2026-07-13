@@ -402,7 +402,7 @@ function VotePage() {
                         </div>
                         <div className="truncate font-medium">
                           {chosen?.full_name ?? (
-                            <span className="text-destructive">Not selected</span>
+                            <span className="text-muted-foreground italic">Skipped — no vote will be recorded</span>
                           )}
                         </div>
                       </div>
