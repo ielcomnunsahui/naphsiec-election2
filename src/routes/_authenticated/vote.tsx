@@ -180,23 +180,28 @@ function VotePage() {
   async function submitAll() {
     setSubmitting(true);
     try {
-      const rows = remainingPositions.map((p) => ({
-        voter_id: user.id,
-        position_id: p.id,
-        candidate_id: selections[p.id],
-      }));
+      // Only submit positions the voter actually selected (skips are allowed)
+      const rows = remainingPositions
+        .filter((p) => selections[p.id])
+        .map((p) => ({
+          voter_id: user.id,
+          position_id: p.id,
+          candidate_id: selections[p.id],
+        }));
+      if (rows.length === 0) {
+        toast.error("You haven't selected any candidate. Go back and pick at least one, or close the ballot.");
+        return;
+      }
       const { error } = await supabase.from("votes").insert(rows);
       if (error) {
         toast.error(error.message);
         return;
       }
       await logAudit("vote_cast", { positions: rows.map((r) => r.position_id) });
-      // Optimistically update my-votes so realtime results reflect immediately
       qc.setQueryData<string[]>(["my-votes", user.id], (prev) => [
         ...(prev ?? []),
         ...rows.map((r) => r.position_id),
       ]);
-      // Nudge tallies too
       qc.invalidateQueries({ queryKey: ["tallies"] });
       setShowConfirm(false);
       setDone(true);
