@@ -59,7 +59,9 @@ function ResultsPage() {
     retry: 5,
     retryDelay: (attempt) => Math.min(30_000, 1000 * 2 ** attempt),
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("vote_tallies", { _election_id: election!.id });
+      const { data, error } = await supabase
+        .rpc("vote_tallies", { _election_id: election!.id })
+        .range(0, 999_999); // bypass PostgREST default 1000-row limit
       if (error) throw error;
       return (data ?? []) as Tally[];
     },
