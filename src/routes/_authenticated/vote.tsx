@@ -112,11 +112,13 @@ function VotePage() {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
-  // Skip positions the user already voted for
+  // Skip positions the user already voted for AND positions with no candidates
   const remainingPositions = useMemo(() => {
     if (!positions) return [];
     const votedSet = new Set(myVotes ?? []);
-    return positions.filter((p) => !votedSet.has(p.id));
+    return positions.filter(
+      (p) => !votedSet.has(p.id) && (p.candidates ?? []).length > 0,
+    );
   }, [positions, myVotes]);
 
   // If everything already voted, show done screen
@@ -165,10 +167,7 @@ function VotePage() {
   const totalSteps = remainingPositions.length;
 
   const goNext = () => {
-    if (!selectedForCurrent) {
-      toast.error("Please select a candidate to continue.");
-      return;
-    }
+    // Voters may skip a position without selecting a candidate
     if (isLast) {
       setShowConfirm(true);
     } else {
@@ -181,23 +180,28 @@ function VotePage() {
   async function submitAll() {
     setSubmitting(true);
     try {
-      const rows = remainingPositions.map((p) => ({
-        voter_id: user.id,
-        position_id: p.id,
-        candidate_id: selections[p.id],
-      }));
+      // Only submit positions the voter actually selected (skips are allowed)
+      const rows = remainingPositions
+        .filter((p) => selections[p.id])
+        .map((p) => ({
+          voter_id: user.id,
+          position_id: p.id,
+          candidate_id: selections[p.id],
+        }));
+      if (rows.length === 0) {
+        toast.error("You haven't selected any candidate. Go back and pick at least one, or close the ballot.");
+        return;
+      }
       const { error } = await supabase.from("votes").insert(rows);
       if (error) {
         toast.error(error.message);
         return;
       }
       await logAudit("vote_cast", { positions: rows.map((r) => r.position_id) });
-      // Optimistically update my-votes so realtime results reflect immediately
       qc.setQueryData<string[]>(["my-votes", user.id], (prev) => [
         ...(prev ?? []),
         ...rows.map((r) => r.position_id),
       ]);
-      // Nudge tallies too
       qc.invalidateQueries({ queryKey: ["tallies"] });
       setShowConfirm(false);
       setDone(true);
@@ -207,13 +211,13 @@ function VotePage() {
   }
 
   const candidates = currentPos.candidates ?? [];
-  // Side-by-side layout: 1 candidate = centered; 2 = 2 cols; 3+ = 3 cols
+  // Compact, uniform card grid. Smaller photos, more candidates per row.
   const gridCols =
     candidates.length === 1
-      ? "grid-cols-1 max-w-sm mx-auto"
+      ? "grid-cols-1 max-w-xs mx-auto"
       : candidates.length === 2
-        ? "grid-cols-1 sm:grid-cols-2"
-        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+        ? "grid-cols-2 max-w-xl mx-auto"
+        : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4";
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -221,7 +225,7 @@ function VotePage() {
       <div>
         <h1 className="font-display text-2xl font-semibold sm:text-3xl">{election.title}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Step {step + 1} of {totalSteps} · Choose one candidate to continue
+          Step {step + 1} of {totalSteps} · Tap a candidate to select, or skip this position
         </p>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
           <div
@@ -269,22 +273,30 @@ function VotePage() {
                 <button
                   type="button"
                   key={c.id}
+                  aria-pressed={selected}
                   onClick={() =>
-                    setSelections((s) => ({ ...s, [currentPos.id]: c.id }))
+                    setSelections((s) => {
+                      // Tap the selected card again to deselect (skip this position)
+                      if (s[currentPos.id] === c.id) {
+                        const { [currentPos.id]: _, ...rest } = s;
+                        return rest;
+                      }
+                      return { ...s, [currentPos.id]: c.id };
+                    })
                   }
-                  className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-background text-left transition ${
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-xl text-left transition ${
                     selected
-                      ? "border-brand ring-2 ring-brand/40"
-                      : "hover:border-brand/50 hover:shadow-md"
+                      ? "border-4 border-brand bg-brand/5 shadow-lg ring-4 ring-brand/30 scale-[1.02]"
+                      : "border-2 border-border bg-background hover:border-brand/60 hover:shadow-md"
                   }`}
                 >
                   {selected && (
-                    <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-xs font-medium text-primary-foreground shadow">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Selected
+                    <span className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-full bg-brand px-3 py-1 text-xs font-bold text-primary-foreground shadow-lg ring-2 ring-background">
+                      <CheckCircle2 className="h-4 w-4" /> SELECTED
                     </span>
                   )}
-                  {/* Uniform image size for all candidates */}
-                  <div className="aspect-[4/5] w-full overflow-hidden bg-muted">
+                  {/* Compact square photo */}
+                  <div className="aspect-square w-full overflow-hidden bg-muted">
                     {photo ? (
                       <img
                         src={photo}
@@ -297,7 +309,7 @@ function VotePage() {
                     ) : (
                       <div className="flex h-full w-full items-center justify-center">
                         <UserRound
-                          className="h-16 w-16 text-muted-foreground"
+                          className="h-12 w-12 text-muted-foreground"
                           aria-hidden="true"
                         />
                       </div>
@@ -340,7 +352,7 @@ function VotePage() {
           onClick={goNext}
           className="inline-flex items-center gap-1.5 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
         >
-          {isLast ? "Review & submit" : "Next"}
+          {isLast ? "Review & submit" : selectedForCurrent ? "Next" : "Skip"}
           {!isLast && <ChevronRight className="h-4 w-4" />}
         </button>
       </div>
@@ -390,7 +402,7 @@ function VotePage() {
                         </div>
                         <div className="truncate font-medium">
                           {chosen?.full_name ?? (
-                            <span className="text-destructive">Not selected</span>
+                            <span className="text-muted-foreground italic">Skipped — no vote will be recorded</span>
                           )}
                         </div>
                       </div>
@@ -422,12 +434,12 @@ function VotePage() {
                   onClick={submitAll}
                   disabled={
                     submitting ||
-                    remainingPositions.some((p) => !selections[p.id])
+                    remainingPositions.every((p) => !selections[p.id])
                   }
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-primary py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Submit all votes
+                  Submit votes
                 </button>
               </div>
             </motion.div>

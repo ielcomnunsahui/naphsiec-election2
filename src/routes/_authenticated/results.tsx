@@ -59,7 +59,9 @@ function ResultsPage() {
     retry: 5,
     retryDelay: (attempt) => Math.min(30_000, 1000 * 2 ** attempt),
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("vote_tallies", { _election_id: election!.id });
+      const { data, error } = await supabase
+        .rpc("vote_tallies", { _election_id: election!.id })
+        .range(0, 999_999); // bypass PostgREST default 1000-row limit
       if (error) throw error;
       return (data ?? []) as Tally[];
     },
@@ -81,7 +83,9 @@ function ResultsPage() {
       .channel(`votes-live-${election.id}-${rtAttempt}`)
       .on(
         "postgres_changes",
-        { event: "INSERT", schema: "public", table: "votes", filter: `election_id=eq.${election.id}` },
+        // NOTE: votes table has no election_id column, so listen to all inserts
+        // and let the RPC re-aggregate. Filtering here silently matched nothing.
+        { event: "INSERT", schema: "public", table: "votes" },
         () => {
           setLastEventAt(new Date());
           queryClient.invalidateQueries({ queryKey: ["tallies", election.id] });
