@@ -225,7 +225,7 @@ function VotePage() {
       <div>
         <h1 className="font-display text-2xl font-semibold sm:text-3xl">{election.title}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Step {step + 1} of {totalSteps} · Choose one candidate to continue
+          Step {step + 1} of {totalSteps} · Tap a candidate to select, or skip this position
         </p>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
           <div
