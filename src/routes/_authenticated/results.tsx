@@ -83,7 +83,9 @@ function ResultsPage() {
       .channel(`votes-live-${election.id}-${rtAttempt}`)
       .on(
         "postgres_changes",
-        { event: "INSERT", schema: "public", table: "votes", filter: `election_id=eq.${election.id}` },
+        // NOTE: votes table has no election_id column, so listen to all inserts
+        // and let the RPC re-aggregate. Filtering here silently matched nothing.
+        { event: "INSERT", schema: "public", table: "votes" },
         () => {
           setLastEventAt(new Date());
           queryClient.invalidateQueries({ queryKey: ["tallies", election.id] });
