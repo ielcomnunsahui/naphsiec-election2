@@ -1,16 +1,42 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, CheckCircle2, X } from "lucide-react";
+import {
+  Loader2,
+  CheckCircle2,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  UserRound,
+  PartyPopper,
+  ShieldCheck,
+} from "lucide-react";
 import { logAudit } from "@/lib/audit";
 
 export const Route = createFileRoute("/_authenticated/vote")({
   head: () => ({ meta: [{ title: "Cast your vote — NAPHSIEC" }] }),
   component: VotePage,
 });
+
+type Candidate = {
+  id: string;
+  full_name: string;
+  level: string | null;
+  slogan: string | null;
+  manifesto: string | null;
+  photo_url: string | null;
+};
+
+type Position = {
+  id: string;
+  name: string;
+  description: string | null;
+  display_order: number;
+  candidates: Candidate[] | null;
+};
 
 function VotePage() {
   const { user } = Route.useRouteContext();
@@ -45,7 +71,7 @@ function VotePage() {
         .select("*, candidates(*)")
         .eq("election_id", election!.id)
         .order("display_order");
-      return data ?? [];
+      return (data ?? []) as Position[];
     },
   });
 
@@ -57,16 +83,7 @@ function VotePage() {
     },
   });
 
-  const [confirm, setConfirm] = useState<{
-    positionId: string;
-    candidateId: string;
-    candidateName: string;
-    positionName: string;
-  } | null>(null);
-  const [submitting, setSubmitting] = useState(false);
   const [photoUrls, setPhotoUrls] = useState<Record<string, string>>({});
-
-  // Sign photo URLs
   useQuery({
     queryKey: ["photo-urls", positions?.length],
     enabled: !!positions?.length,
@@ -88,27 +105,26 @@ function VotePage() {
     },
   });
 
-  async function submitVote() {
-    if (!confirm) return;
-    setSubmitting(true);
-    try {
-      const { error } = await supabase.from("votes").insert({
-        voter_id: user.id,
-        position_id: confirm.positionId,
-        candidate_id: confirm.candidateId,
-      });
-      if (error) {
-        toast.error(error.message);
-        return;
-      }
-      await logAudit("vote_cast", { position_id: confirm.positionId });
-      toast.success(`Vote recorded for ${confirm.positionName}`);
-      setConfirm(null);
-      qc.invalidateQueries({ queryKey: ["my-votes"] });
-    } finally {
-      setSubmitting(false);
+  // Local selections keyed by position id
+  const [selections, setSelections] = useState<Record<string, string>>({});
+  const [step, setStep] = useState(0);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
+
+  // Skip positions the user already voted for
+  const remainingPositions = useMemo(() => {
+    if (!positions) return [];
+    const votedSet = new Set(myVotes ?? []);
+    return positions.filter((p) => !votedSet.has(p.id));
+  }, [positions, myVotes]);
+
+  // If everything already voted, show done screen
+  useEffect(() => {
+    if (positions && positions.length > 0 && remainingPositions.length === 0) {
+      setDone(true);
     }
-  }
+  }, [positions, remainingPositions.length]);
 
   if (!settings?.voting_open) {
     return (
@@ -130,54 +146,168 @@ function VotePage() {
     );
   }
 
+  if (!positions || positions.length === 0) {
+    return (
+      <div className="rounded-2xl border bg-card p-12 text-center text-muted-foreground">
+        Loading ballot…
+      </div>
+    );
+  }
+
+  if (done) {
+    return <DoneScreen electionTitle={election.title} />;
+  }
+
+  const currentPos = remainingPositions[Math.min(step, remainingPositions.length - 1)];
+  const isLast = step >= remainingPositions.length - 1;
+  const isFirst = step === 0;
+  const selectedForCurrent = selections[currentPos.id];
+  const totalSteps = remainingPositions.length;
+
+  const goNext = () => {
+    if (!selectedForCurrent) {
+      toast.error("Please select a candidate to continue.");
+      return;
+    }
+    if (isLast) {
+      setShowConfirm(true);
+    } else {
+      setStep((s) => Math.min(s + 1, remainingPositions.length - 1));
+    }
+  };
+
+  const goBack = () => setStep((s) => Math.max(0, s - 1));
+
+  async function submitAll() {
+    setSubmitting(true);
+    try {
+      const rows = remainingPositions.map((p) => ({
+        voter_id: user.id,
+        position_id: p.id,
+        candidate_id: selections[p.id],
+      }));
+      const { error } = await supabase.from("votes").insert(rows);
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
+      await logAudit("vote_cast", { positions: rows.map((r) => r.position_id) });
+      // Optimistically update my-votes so realtime results reflect immediately
+      qc.setQueryData<string[]>(["my-votes", user.id], (prev) => [
+        ...(prev ?? []),
+        ...rows.map((r) => r.position_id),
+      ]);
+      // Nudge tallies too
+      qc.invalidateQueries({ queryKey: ["tallies"] });
+      setShowConfirm(false);
+      setDone(true);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const candidates = currentPos.candidates ?? [];
+  // Side-by-side layout: 1 candidate = centered; 2 = 2 cols; 3+ = 3 cols
+  const gridCols =
+    candidates.length === 1
+      ? "grid-cols-1 max-w-sm mx-auto"
+      : candidates.length === 2
+        ? "grid-cols-1 sm:grid-cols-2"
+        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-5xl space-y-6">
+      {/* Header + progress */}
       <div>
-        <h1 className="font-display text-3xl font-semibold">{election.title}</h1>
-        <p className="mt-1 text-muted-foreground">
-          Choose one candidate per position. Votes are final and cannot be changed.
+        <h1 className="font-display text-2xl font-semibold sm:text-3xl">{election.title}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Step {step + 1} of {totalSteps} · Choose one candidate to continue
         </p>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
+          <div
+            className="h-full bg-brand transition-all duration-500"
+            style={{ width: `${((step + 1) / totalSteps) * 100}%` }}
+          />
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {remainingPositions.map((p, i) => (
+            <span
+              key={p.id}
+              className={`h-1.5 flex-1 min-w-8 rounded-full transition ${
+                i < step
+                  ? "bg-brand"
+                  : i === step
+                    ? "bg-brand/60"
+                    : "bg-muted"
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
-      {(positions ?? []).map((pos) => {
-        const voted = myVotes?.includes(pos.id) ?? false;
-        return (
-          <section key={pos.id} className="rounded-2xl border bg-card p-6">
-            <div className="mb-4 flex items-center justify-between">
-              <div>
-                <h2 className="font-display text-xl font-semibold">{pos.name}</h2>
-                {pos.description && (
-                  <p className="text-sm text-muted-foreground">{pos.description}</p>
-                )}
-              </div>
-              {voted && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Voted
-                </span>
-              )}
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {(pos.candidates ?? []).map((c) => (
-                <div
+      <AnimatePresence mode="wait">
+        <motion.section
+          key={currentPos.id}
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -24 }}
+          transition={{ duration: 0.25 }}
+          className="rounded-2xl border bg-card p-5 sm:p-6"
+        >
+          <div className="mb-5">
+            <h2 className="font-display text-xl font-semibold sm:text-2xl">{currentPos.name}</h2>
+            {currentPos.description && (
+              <p className="mt-1 text-sm text-muted-foreground">{currentPos.description}</p>
+            )}
+          </div>
+
+          <div className={`grid gap-4 ${gridCols}`}>
+            {candidates.map((c) => {
+              const selected = selectedForCurrent === c.id;
+              const photo = c.photo_url ? photoUrls[c.photo_url] : null;
+              return (
+                <button
+                  type="button"
                   key={c.id}
-                  className="flex flex-col overflow-hidden rounded-xl border bg-background"
+                  onClick={() =>
+                    setSelections((s) => ({ ...s, [currentPos.id]: c.id }))
+                  }
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-background text-left transition ${
+                    selected
+                      ? "border-brand ring-2 ring-brand/40"
+                      : "hover:border-brand/50 hover:shadow-md"
+                  }`}
                 >
-                  <div className="aspect-square bg-muted">
-                    {c.photo_url && photoUrls[c.photo_url] ? (
+                  {selected && (
+                    <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-xs font-medium text-primary-foreground shadow">
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Selected
+                    </span>
+                  )}
+                  {/* Uniform image size for all candidates */}
+                  <div className="aspect-[4/5] w-full overflow-hidden bg-muted">
+                    {photo ? (
                       <img
-                        src={photoUrls[c.photo_url]}
+                        src={photo}
                         alt={c.full_name}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover transition group-hover:scale-[1.02]"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.display = "none";
+                        }}
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-4xl font-display text-muted-foreground">
-                        {c.full_name[0]}
+                      <div className="flex h-full w-full items-center justify-center">
+                        <UserRound
+                          className="h-16 w-16 text-muted-foreground"
+                          aria-hidden="true"
+                        />
                       </div>
                     )}
                   </div>
                   <div className="flex flex-1 flex-col p-4">
                     <h3 className="font-display font-semibold">{c.full_name}</h3>
-                    <p className="text-xs text-muted-foreground">Level {c.level}</p>
+                    {c.level && (
+                      <p className="text-xs text-muted-foreground">Level {c.level}</p>
+                    )}
                     {c.slogan && (
                       <p className="mt-2 text-sm italic text-brand">&ldquo;{c.slogan}&rdquo;</p>
                     )}
@@ -186,74 +316,118 @@ function VotePage() {
                         {c.manifesto}
                       </p>
                     )}
-                    <button
-                      disabled={voted}
-                      onClick={() =>
-                        setConfirm({
-                          positionId: pos.id,
-                          candidateId: c.id,
-                          candidateName: c.full_name,
-                          positionName: pos.name,
-                        })
-                      }
-                      className="mt-4 rounded-md bg-primary py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      {voted ? "Vote submitted" : "Vote"}
-                    </button>
                   </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+                </button>
+              );
+            })}
+          </div>
+        </motion.section>
+      </AnimatePresence>
 
+      {/* Navigation */}
+      <div className="flex items-center justify-between gap-3">
+        <button
+          onClick={goBack}
+          disabled={isFirst}
+          className="inline-flex items-center gap-1.5 rounded-md border px-4 py-2.5 text-sm font-medium hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <ChevronLeft className="h-4 w-4" /> Back
+        </button>
+        <div className="text-xs text-muted-foreground">
+          {Object.keys(selections).length} / {totalSteps} chosen
+        </div>
+        <button
+          onClick={goNext}
+          className="inline-flex items-center gap-1.5 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+        >
+          {isLast ? "Review & submit" : "Next"}
+          {!isLast && <ChevronRight className="h-4 w-4" />}
+        </button>
+      </div>
+
+      {/* Confirmation dialog */}
       <AnimatePresence>
-        {confirm && (
+        {showConfirm && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-            onClick={() => !submitting && setConfirm(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4"
+            onClick={() => !submitting && setShowConfirm(false)}
           >
             <motion.div
               initial={{ scale: 0.95, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl"
+              className="my-8 w-full max-w-lg rounded-2xl bg-card p-6 shadow-2xl"
             >
               <div className="flex items-start justify-between">
-                <h2 className="font-display text-xl font-semibold">Confirm your vote</h2>
-                <button onClick={() => !submitting && setConfirm(null)}>
+                <div>
+                  <h2 className="font-display text-xl font-semibold">Review your ballot</h2>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Confirm your selections. Votes are final and cannot be changed.
+                  </p>
+                </div>
+                <button
+                  onClick={() => !submitting && setShowConfirm(false)}
+                  aria-label="Close"
+                  className="rounded-md p-1 hover:bg-muted"
+                >
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <p className="mt-3 text-sm text-muted-foreground">
-                You are voting for{" "}
-                <span className="font-semibold text-foreground">{confirm.candidateName}</span> as{" "}
-                <span className="font-semibold text-foreground">{confirm.positionName}</span>.
-                <br />
-                <span className="mt-2 block font-medium text-destructive">
-                  This action cannot be reversed.
+
+              <ul className="mt-5 divide-y rounded-xl border">
+                {remainingPositions.map((p) => {
+                  const chosenId = selections[p.id];
+                  const chosen = (p.candidates ?? []).find((c) => c.id === chosenId);
+                  return (
+                    <li key={p.id} className="flex items-center justify-between gap-3 p-3">
+                      <div className="min-w-0">
+                        <div className="text-xs uppercase tracking-wide text-muted-foreground">
+                          {p.name}
+                        </div>
+                        <div className="truncate font-medium">
+                          {chosen?.full_name ?? (
+                            <span className="text-destructive">Not selected</span>
+                          )}
+                        </div>
+                      </div>
+                      {chosen ? (
+                        <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-brand" />
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-4 flex items-start gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-300">
+                <ShieldCheck className="mt-0.5 h-4 w-4 flex-shrink-0" />
+                <span>
+                  Once submitted, your votes cannot be reversed or edited. Please double-check
+                  your selections.
                 </span>
-              </p>
-              <div className="mt-6 flex gap-3">
+              </div>
+
+              <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row">
                 <button
-                  onClick={() => setConfirm(null)}
+                  onClick={() => setShowConfirm(false)}
                   disabled={submitting}
                   className="flex-1 rounded-md border py-2.5 text-sm font-medium hover:bg-muted"
                 >
-                  Cancel
+                  Go back & edit
                 </button>
                 <button
-                  onClick={submitVote}
-                  disabled={submitting}
+                  onClick={submitAll}
+                  disabled={
+                    submitting ||
+                    remainingPositions.some((p) => !selections[p.id])
+                  }
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-primary py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Submit vote
+                  Submit all votes
                 </button>
               </div>
             </motion.div>
@@ -261,5 +435,37 @@ function VotePage() {
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function DoneScreen({ electionTitle }: { electionTitle: string }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="mx-auto max-w-xl rounded-2xl border bg-card p-8 text-center sm:p-12"
+    >
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand">
+        <PartyPopper className="h-8 w-8" />
+      </div>
+      <h1 className="mt-5 font-display text-2xl font-semibold sm:text-3xl">
+        Congratulations — your vote is in!
+      </h1>
+      <p className="mt-3 text-muted-foreground">
+        Thank you for taking part in the {electionTitle}. Your ballot has been securely
+        recorded.
+      </p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Kindly come back once the electoral committee has published the results.
+      </p>
+      <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
+        <Link
+          to="/dashboard"
+          className="inline-flex items-center justify-center rounded-md border px-5 py-2.5 text-sm font-medium hover:bg-muted"
+        >
+          Back to dashboard
+        </Link>
+      </div>
+    </motion.div>
   );
 }
