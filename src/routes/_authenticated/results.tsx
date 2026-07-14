@@ -152,19 +152,49 @@ function ResultsPage() {
   });
 
   return (
-    <div className="space-y-8">
+    <div className={projection ? "min-h-screen space-y-4" : "space-y-8"}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-semibold">Live results</h1>
-          <p className="mt-1 text-muted-foreground">
+          <h1 className={`font-display font-semibold ${projection ? "text-2xl" : "text-3xl"}`}>
+            Live results
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             {election.title} · admin-only view
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Projection controls */}
+          <div className="inline-flex items-center gap-1 rounded-md border bg-card p-1">
+            <button
+              onClick={() => setProjection((p) => !p)}
+              className="inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium hover:bg-muted"
+              title={projection ? "Exit projection mode" : "Enter projection mode"}
+            >
+              {projection ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+              {projection ? "Exit projection" : "Projection mode"}
+            </button>
+            {projection && (
+              <>
+                <span className="mx-1 h-4 w-px bg-border" />
+                <span className="text-xs text-muted-foreground">Columns:</span>
+                {[2, 3, 4, 5, 6].map((n) => (
+                  <button
+                    key={n}
+                    onClick={() => setCols(n)}
+                    className={`h-6 w-6 rounded text-xs font-semibold ${
+                      cols === n ? "bg-brand text-primary-foreground" : "hover:bg-muted"
+                    }`}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </>
+            )}
+          </div>
           {rtStatus === "live" && (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
               <Radio className="h-3 w-3 animate-pulse" /> Live
-              {lastEventAt && (
+              {lastEventAt && !projection && (
                 <span className="ml-1 text-emerald-700/70 dark:text-emerald-400/70">
                   · last vote {lastEventAt.toLocaleTimeString()}
                 </span>
