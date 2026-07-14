@@ -251,55 +251,101 @@ function ResultsPage() {
         </div>
       </div>
 
-      {[...grouped.entries()].map(([pid, group]) => {
-        const total = group.rows.reduce((a, b) => a + Number(b.vote_count), 0);
-        return (
-          <section key={pid} className="rounded-2xl border bg-card p-6">
-            <h2 className="mb-4 font-display text-xl font-semibold">{group.name}</h2>
-            <div className="space-y-3">
-              {group.rows.map((r, i) => {
-                const pct = total > 0 ? (Number(r.vote_count) / total) * 100 : 0;
-                const photo = candidatePhotoUrl(r.photo_url);
-                return (
-                  <div key={r.candidate_id} className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted">
-                      {photo ? (
-                        <img
-                          src={photo}
-                          alt={r.candidate_name}
-                          className="h-full w-full object-cover"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).style.display = "none";
-                          }}
-                        />
-                      ) : (
-                        <UserRound className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
+      <div className={projection ? `grid gap-3 ${gridClass}` : "space-y-8"}>
+        {[...grouped.entries()].map(([pid, group]) => {
+          const total = group.rows.reduce((a, b) => a + Number(b.vote_count), 0);
+          return (
+            <section
+              key={pid}
+              className={`rounded-2xl border bg-card ${projection ? "p-3" : "p-6"}`}
+            >
+              <div className={`mb-3 flex items-baseline justify-between gap-2`}>
+                <h2
+                  className={`font-display font-semibold ${
+                    projection ? "text-sm uppercase tracking-wide" : "text-xl"
+                  }`}
+                >
+                  {group.name}
+                </h2>
+                {projection && (
+                  <span className="text-xs text-muted-foreground">{total} votes</span>
+                )}
+              </div>
+              <div className={projection ? "space-y-1.5" : "space-y-3"}>
+                {group.rows.map((r, i) => {
+                  const pct = total > 0 ? (Number(r.vote_count) / total) * 100 : 0;
+                  const photo = candidatePhotoUrl(r.photo_url);
+                  const isLeader = i === 0 && total > 0;
+                  return (
+                    <div key={r.candidate_id} className="flex items-center gap-2">
+                      {!projection && (
+                        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted">
+                          {photo ? (
+                            <img
+                              src={photo}
+                              alt={r.candidate_name}
+                              className="h-full w-full object-cover"
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).style.display = "none";
+                              }}
+                            />
+                          ) : (
+                            <UserRound
+                              className="h-6 w-6 text-muted-foreground"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </div>
                       )}
-                    </div>
-                    <div className="flex-1">
-                      <div className="mb-1 flex items-center justify-between text-sm">
-                        <span className="flex items-center gap-2 font-medium">
-                          {i === 0 && total > 0 && <Trophy className="h-4 w-4 text-gold" />}
-                          {r.candidate_name}
-                        </span>
-                        <span className="text-muted-foreground">
-                          {r.vote_count} · {pct.toFixed(1)}%
-                        </span>
-                      </div>
-                      <div className="h-2.5 overflow-hidden rounded-full bg-muted">
+                      <div className="flex-1 min-w-0">
                         <div
-                          className="h-full bg-brand transition-all duration-500"
-                          style={{ width: `${pct}%` }}
-                        />
+                          className={`mb-0.5 flex items-center justify-between gap-2 ${
+                            projection ? "text-xs" : "text-sm"
+                          }`}
+                        >
+                          <span
+                            className={`flex min-w-0 items-center gap-1.5 truncate font-medium ${
+                              isLeader && projection ? "text-brand" : ""
+                            }`}
+                          >
+                            {isLeader && (
+                              <Trophy
+                                className={`flex-shrink-0 text-gold ${
+                                  projection ? "h-3 w-3" : "h-4 w-4"
+                                }`}
+                              />
+                            )}
+                            <span className="truncate">{r.candidate_name}</span>
+                          </span>
+                          <span
+                            className={`flex-shrink-0 tabular-nums ${
+                              isLeader
+                                ? "font-bold text-foreground"
+                                : "text-muted-foreground"
+                            }`}
+                          >
+                            {r.vote_count} · {pct.toFixed(1)}%
+                          </span>
+                        </div>
+                        <div
+                          className={`overflow-hidden rounded-full bg-muted ${
+                            projection ? "h-1.5" : "h-2.5"
+                          }`}
+                        >
+                          <div
+                            className="h-full bg-brand transition-all duration-500"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
