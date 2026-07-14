@@ -2,7 +2,7 @@ import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Trophy, UserRound, Radio, RefreshCw, WifiOff, Loader2 } from "lucide-react";
+import { Trophy, UserRound, Radio, RefreshCw, WifiOff, Loader2, Maximize2, Minimize2 } from "lucide-react";
 import { candidatePhotoUrl } from "@/lib/candidate-photo";
 
 export const Route = createFileRoute("/_authenticated/results")({
@@ -111,6 +111,24 @@ function ResultsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAdmin, election?.id, queryClient, rtAttempt]);
 
+  // Projection mode — compact grid so all positions fit one screen for live monitoring
+  const [projection, setProjection] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("results-projection") === "1";
+  });
+  const [cols, setCols] = useState<number>(() => {
+    if (typeof window === "undefined") return 3;
+    return Number(localStorage.getItem("results-projection-cols")) || 3;
+  });
+  useEffect(() => {
+    if (typeof window !== "undefined")
+      localStorage.setItem("results-projection", projection ? "1" : "0");
+  }, [projection]);
+  useEffect(() => {
+    if (typeof window !== "undefined")
+      localStorage.setItem("results-projection-cols", String(cols));
+  }, [cols]);
+
   if (adminLoading || electionLoading) {
     return (
       <div className="rounded-2xl border bg-card p-12 text-center text-muted-foreground">
@@ -151,20 +169,61 @@ function ResultsPage() {
     grouped.get(t.position_id)!.rows.push(t);
   });
 
+  const gridClass =
+    cols === 2
+      ? "grid-cols-1 sm:grid-cols-2"
+      : cols === 3
+        ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+        : cols === 4
+          ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+          : cols === 5
+            ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+            : "grid-cols-2 md:grid-cols-3 lg:grid-cols-6";
+
   return (
-    <div className="space-y-8">
+    <div className={projection ? "min-h-screen space-y-4" : "space-y-8"}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-semibold">Live results</h1>
-          <p className="mt-1 text-muted-foreground">
+          <h1 className={`font-display font-semibold ${projection ? "text-2xl" : "text-3xl"}`}>
+            Live results
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             {election.title} · admin-only view
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Projection controls */}
+          <div className="inline-flex items-center gap-1 rounded-md border bg-card p-1">
+            <button
+              onClick={() => setProjection((p) => !p)}
+              className="inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium hover:bg-muted"
+              title={projection ? "Exit projection mode" : "Enter projection mode"}
+            >
+              {projection ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+              {projection ? "Exit projection" : "Projection mode"}
+            </button>
+            {projection && (
+              <>
+                <span className="mx-1 h-4 w-px bg-border" />
+                <span className="text-xs text-muted-foreground">Columns:</span>
+                {[2, 3, 4, 5, 6].map((n) => (
+                  <button
+                    key={n}
+                    onClick={() => setCols(n)}
+                    className={`h-6 w-6 rounded text-xs font-semibold ${
+                      cols === n ? "bg-brand text-primary-foreground" : "hover:bg-muted"
+                    }`}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </>
+            )}
+          </div>
           {rtStatus === "live" && (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
               <Radio className="h-3 w-3 animate-pulse" /> Live
-              {lastEventAt && (
+              {lastEventAt && !projection && (
                 <span className="ml-1 text-emerald-700/70 dark:text-emerald-400/70">
                   · last vote {lastEventAt.toLocaleTimeString()}
                 </span>
@@ -192,55 +251,101 @@ function ResultsPage() {
         </div>
       </div>
 
-      {[...grouped.entries()].map(([pid, group]) => {
-        const total = group.rows.reduce((a, b) => a + Number(b.vote_count), 0);
-        return (
-          <section key={pid} className="rounded-2xl border bg-card p-6">
-            <h2 className="mb-4 font-display text-xl font-semibold">{group.name}</h2>
-            <div className="space-y-3">
-              {group.rows.map((r, i) => {
-                const pct = total > 0 ? (Number(r.vote_count) / total) * 100 : 0;
-                const photo = candidatePhotoUrl(r.photo_url);
-                return (
-                  <div key={r.candidate_id} className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted">
-                      {photo ? (
-                        <img
-                          src={photo}
-                          alt={r.candidate_name}
-                          className="h-full w-full object-cover"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).style.display = "none";
-                          }}
-                        />
-                      ) : (
-                        <UserRound className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
+      <div className={projection ? `grid gap-3 ${gridClass}` : "space-y-8"}>
+        {[...grouped.entries()].map(([pid, group]) => {
+          const total = group.rows.reduce((a, b) => a + Number(b.vote_count), 0);
+          return (
+            <section
+              key={pid}
+              className={`rounded-2xl border bg-card ${projection ? "p-3" : "p-6"}`}
+            >
+              <div className={`mb-3 flex items-baseline justify-between gap-2`}>
+                <h2
+                  className={`font-display font-semibold ${
+                    projection ? "text-sm uppercase tracking-wide" : "text-xl"
+                  }`}
+                >
+                  {group.name}
+                </h2>
+                {projection && (
+                  <span className="text-xs text-muted-foreground">{total} votes</span>
+                )}
+              </div>
+              <div className={projection ? "space-y-1.5" : "space-y-3"}>
+                {group.rows.map((r, i) => {
+                  const pct = total > 0 ? (Number(r.vote_count) / total) * 100 : 0;
+                  const photo = candidatePhotoUrl(r.photo_url);
+                  const isLeader = i === 0 && total > 0;
+                  return (
+                    <div key={r.candidate_id} className="flex items-center gap-2">
+                      {!projection && (
+                        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted">
+                          {photo ? (
+                            <img
+                              src={photo}
+                              alt={r.candidate_name}
+                              className="h-full w-full object-cover"
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).style.display = "none";
+                              }}
+                            />
+                          ) : (
+                            <UserRound
+                              className="h-6 w-6 text-muted-foreground"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </div>
                       )}
-                    </div>
-                    <div className="flex-1">
-                      <div className="mb-1 flex items-center justify-between text-sm">
-                        <span className="flex items-center gap-2 font-medium">
-                          {i === 0 && total > 0 && <Trophy className="h-4 w-4 text-gold" />}
-                          {r.candidate_name}
-                        </span>
-                        <span className="text-muted-foreground">
-                          {r.vote_count} · {pct.toFixed(1)}%
-                        </span>
-                      </div>
-                      <div className="h-2.5 overflow-hidden rounded-full bg-muted">
+                      <div className="flex-1 min-w-0">
                         <div
-                          className="h-full bg-brand transition-all duration-500"
-                          style={{ width: `${pct}%` }}
-                        />
+                          className={`mb-0.5 flex items-center justify-between gap-2 ${
+                            projection ? "text-xs" : "text-sm"
+                          }`}
+                        >
+                          <span
+                            className={`flex min-w-0 items-center gap-1.5 truncate font-medium ${
+                              isLeader && projection ? "text-brand" : ""
+                            }`}
+                          >
+                            {isLeader && (
+                              <Trophy
+                                className={`flex-shrink-0 text-gold ${
+                                  projection ? "h-3 w-3" : "h-4 w-4"
+                                }`}
+                              />
+                            )}
+                            <span className="truncate">{r.candidate_name}</span>
+                          </span>
+                          <span
+                            className={`flex-shrink-0 tabular-nums ${
+                              isLeader
+                                ? "font-bold text-foreground"
+                                : "text-muted-foreground"
+                            }`}
+                          >
+                            {r.vote_count} · {pct.toFixed(1)}%
+                          </span>
+                        </div>
+                        <div
+                          className={`overflow-hidden rounded-full bg-muted ${
+                            projection ? "h-1.5" : "h-2.5"
+                          }`}
+                        >
+                          <div
+                            className="h-full bg-brand transition-all duration-500"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
