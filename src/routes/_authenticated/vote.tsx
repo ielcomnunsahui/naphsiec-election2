@@ -121,12 +121,12 @@ function VotePage() {
     );
   }, [positions, myVotes]);
 
-  // If everything already voted, show done screen
+  // If the voter has already cast any vote (even for one position), treat the
+  // ballot as complete — don't let them go back and hit an undefined position.
+  const hasAnyVote = (myVotes?.length ?? 0) > 0;
   useEffect(() => {
-    if (positions && positions.length > 0 && remainingPositions.length === 0) {
-      setDone(true);
-    }
-  }, [positions, remainingPositions.length]);
+    if (hasAnyVote) setDone(true);
+  }, [hasAnyVote]);
 
   if (!settings?.voting_open) {
     return (
@@ -148,6 +148,10 @@ function VotePage() {
     );
   }
 
+  if (done || hasAnyVote) {
+    return <DoneScreen electionTitle={election.title} alreadyVoted={hasAnyVote} />;
+  }
+
   if (!positions || positions.length === 0) {
     return (
       <div className="rounded-2xl border bg-card p-12 text-center text-muted-foreground">
@@ -156,8 +160,8 @@ function VotePage() {
     );
   }
 
-  if (done) {
-    return <DoneScreen electionTitle={election.title} />;
+  if (remainingPositions.length === 0) {
+    return <DoneScreen electionTitle={election.title} alreadyVoted />;
   }
 
   const currentPos = remainingPositions[Math.min(step, remainingPositions.length - 1)];
