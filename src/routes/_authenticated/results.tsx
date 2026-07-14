@@ -2,7 +2,7 @@ import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Trophy, UserRound, Radio, RefreshCw, WifiOff, Loader2 } from "lucide-react";
+import { Trophy, UserRound, Radio, RefreshCw, WifiOff, Loader2, Maximize2, Minimize2 } from "lucide-react";
 import { candidatePhotoUrl } from "@/lib/candidate-photo";
 
 export const Route = createFileRoute("/_authenticated/results")({
