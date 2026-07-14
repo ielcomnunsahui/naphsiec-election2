@@ -454,7 +454,13 @@ function VotePage() {
   );
 }
 
-function DoneScreen({ electionTitle }: { electionTitle: string }) {
+function DoneScreen({
+  electionTitle,
+  alreadyVoted = false,
+}: {
+  electionTitle: string;
+  alreadyVoted?: boolean;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -465,11 +471,12 @@ function DoneScreen({ electionTitle }: { electionTitle: string }) {
         <PartyPopper className="h-8 w-8" />
       </div>
       <h1 className="mt-5 font-display text-2xl font-semibold sm:text-3xl">
-        Congratulations — your vote is in!
+        {alreadyVoted ? "You've already cast your vote" : "Congratulations — your vote is in!"}
       </h1>
       <p className="mt-3 text-muted-foreground">
-        Thank you for taking part in the {electionTitle}. Your ballot has been securely
-        recorded.
+        {alreadyVoted
+          ? `Our records show you have already voted in the ${electionTitle}. Each voter can only cast their ballot once.`
+          : `Thank you for taking part in the ${electionTitle}. Your ballot has been securely recorded.`}
       </p>
       <p className="mt-2 text-sm text-muted-foreground">
         Kindly come back once the electoral committee has published the results.
