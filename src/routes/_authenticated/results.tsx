@@ -111,6 +111,24 @@ function ResultsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAdmin, election?.id, queryClient, rtAttempt]);
 
+  // Projection mode — compact grid so all positions fit one screen for live monitoring
+  const [projection, setProjection] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("results-projection") === "1";
+  });
+  const [cols, setCols] = useState<number>(() => {
+    if (typeof window === "undefined") return 3;
+    return Number(localStorage.getItem("results-projection-cols")) || 3;
+  });
+  useEffect(() => {
+    if (typeof window !== "undefined")
+      localStorage.setItem("results-projection", projection ? "1" : "0");
+  }, [projection]);
+  useEffect(() => {
+    if (typeof window !== "undefined")
+      localStorage.setItem("results-projection-cols", String(cols));
+  }, [cols]);
+
   if (adminLoading || electionLoading) {
     return (
       <div className="rounded-2xl border bg-card p-12 text-center text-muted-foreground">
