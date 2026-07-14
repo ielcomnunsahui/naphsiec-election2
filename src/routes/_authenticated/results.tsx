@@ -151,6 +151,34 @@ function ResultsPage() {
     grouped.get(t.position_id)!.rows.push(t);
   });
 
+  // Projection mode — compact grid so all positions fit one screen for live monitoring
+  const [projection, setProjection] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("results-projection") === "1";
+  });
+  const [cols, setCols] = useState<number>(() => {
+    if (typeof window === "undefined") return 3;
+    return Number(localStorage.getItem("results-projection-cols")) || 3;
+  });
+  useEffect(() => {
+    if (typeof window !== "undefined")
+      localStorage.setItem("results-projection", projection ? "1" : "0");
+  }, [projection]);
+  useEffect(() => {
+    if (typeof window !== "undefined")
+      localStorage.setItem("results-projection-cols", String(cols));
+  }, [cols]);
+  const gridClass =
+    cols === 2
+      ? "grid-cols-1 sm:grid-cols-2"
+      : cols === 3
+        ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+        : cols === 4
+          ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+          : cols === 5
+            ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+            : "grid-cols-2 md:grid-cols-3 lg:grid-cols-6";
+
   return (
     <div className={projection ? "min-h-screen space-y-4" : "space-y-8"}>
       <div className="flex flex-wrap items-start justify-between gap-3">
