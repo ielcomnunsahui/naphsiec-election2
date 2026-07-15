@@ -94,7 +94,7 @@ function VotePage() {
     queryFn: async () => {
       const paths = (positions ?? [])
         .flatMap((p) => p.candidates ?? [])
-        .map((c) => c.photo_url)
+        .flatMap((c) => [c.photo_url, c.running_mate_photo_url])
         .filter((v): v is string => !!v);
       if (paths.length === 0) return {};
       const { data } = await supabase.storage
