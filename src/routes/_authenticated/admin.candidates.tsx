@@ -201,19 +201,26 @@ function AddCandidateDialog({
   const [file, setFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
 
+  // Joint ticket (e.g. President + Vice President)
+  const [jointTicket, setJointTicket] = useState(false);
+  const [mateName, setMateName] = useState("");
+  const [mateLevel, setMateLevel] = useState("");
+  const [mateRole, setMateRole] = useState("Vice President");
+  const [mateFile, setMateFile] = useState<File | null>(null);
+
+  async function uploadPhoto(f: File) {
+    const path = `${positionId}/${Date.now()}-${f.name.replace(/[^\w.\-]/g, "_")}`;
+    const { error: upErr } = await supabase.storage.from("candidate-photos").upload(path, f);
+    if (upErr) throw upErr;
+    return path;
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
     try {
-      let photo_url: string | null = null;
-      if (file) {
-        const path = `${positionId}/${Date.now()}-${file.name.replace(/[^\w.\-]/g, "_")}`;
-        const { error: upErr } = await supabase.storage
-          .from("candidate-photos")
-          .upload(path, file);
-        if (upErr) throw upErr;
-        photo_url = path;
-      }
+      const photo_url = file ? await uploadPhoto(file) : null;
+      const running_mate_photo_url = jointTicket && mateFile ? await uploadPhoto(mateFile) : null;
       const matric = `AUTO-${Date.now().toString(36).toUpperCase()}`;
       const { error } = await supabase.from("candidates").insert({
         position_id: positionId,
@@ -221,7 +228,16 @@ function AddCandidateDialog({
         level,
         matric_number: matric,
         photo_url,
-      });
+        ...(jointTicket
+          ? {
+              running_mate_name: mateName,
+              running_mate_level: mateLevel,
+              running_mate_role_label: mateRole || "Vice President",
+              running_mate_photo_url,
+            }
+          : {}),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      } as any);
       if (error) throw error;
       toast.success("Candidate added");
       onSaved();
@@ -234,13 +250,13 @@ function AddCandidateDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-4"
       onClick={() => !saving && onClose()}
     >
       <form
         onClick={(e) => e.stopPropagation()}
         onSubmit={submit}
-        className="w-full max-w-md space-y-4 rounded-2xl bg-card p-6 shadow-2xl"
+        className="my-8 w-full max-w-md space-y-4 rounded-2xl bg-card p-6 shadow-2xl"
       >
         <div className="flex items-start justify-between">
           <div>
@@ -283,6 +299,67 @@ function AddCandidateDialog({
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
           />
         </label>
+
+        {/* Joint ticket toggle — use for President + Vice President */}
+        <div className="rounded-md border bg-muted/30 p-3">
+          <label className="flex items-start gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={jointTicket}
+              onChange={(e) => setJointTicket(e.target.checked)}
+              className="mt-0.5"
+            />
+            <span>
+              <span className="font-medium">Joint ticket</span>
+              <span className="ml-1 text-muted-foreground">
+                (adds a running mate, e.g. Vice President)
+              </span>
+            </span>
+          </label>
+
+          {jointTicket && (
+            <div className="mt-3 space-y-3 border-t pt-3">
+              <div className="space-y-1">
+                <label className="text-xs font-medium">Running mate role</label>
+                <input
+                  value={mateRole}
+                  onChange={(e) => setMateRole(e.target.value)}
+                  placeholder="Vice President"
+                  className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-medium">Running mate full name</label>
+                <input
+                  required={jointTicket}
+                  value={mateName}
+                  onChange={(e) => setMateName(e.target.value)}
+                  className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-medium">Running mate level</label>
+                <input
+                  required={jointTicket}
+                  placeholder="e.g. 300"
+                  value={mateLevel}
+                  onChange={(e) => setMateLevel(e.target.value)}
+                  className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+                />
+              </div>
+              <label className="inline-flex w-full cursor-pointer items-center gap-2 rounded-md border bg-background px-3 py-2 text-sm hover:bg-muted">
+                <Upload className="h-4 w-4" />
+                {mateFile ? mateFile.name : "Upload running mate photo"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => setMateFile(e.target.files?.[0] ?? null)}
+                />
+              </label>
+            </div>
+          )}
+        </div>
 
         <div className="flex gap-3 pt-2">
           <button
