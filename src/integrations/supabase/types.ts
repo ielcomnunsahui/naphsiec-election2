@@ -72,6 +72,10 @@ export type Database = {
           matric_number: string
           photo_url: string | null
           position_id: string
+          running_mate_level: string | null
+          running_mate_name: string | null
+          running_mate_photo_url: string | null
+          running_mate_role_label: string | null
           slogan: string | null
         }
         Insert: {
@@ -83,6 +87,10 @@ export type Database = {
           matric_number: string
           photo_url?: string | null
           position_id: string
+          running_mate_level?: string | null
+          running_mate_name?: string | null
+          running_mate_photo_url?: string | null
+          running_mate_role_label?: string | null
           slogan?: string | null
         }
         Update: {
@@ -94,6 +102,10 @@ export type Database = {
           matric_number?: string
           photo_url?: string | null
           position_id?: string
+          running_mate_level?: string | null
+          running_mate_name?: string | null
+          running_mate_photo_url?: string | null
+          running_mate_role_label?: string | null
           slogan?: string | null
         }
         Relationships: [
