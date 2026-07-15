@@ -303,30 +303,100 @@ function VotePage() {
                       <CheckCircle2 className="h-4 w-4" /> SELECTED
                     </span>
                   )}
-                  {/* Compact square photo */}
-                  <div className="aspect-square w-full overflow-hidden bg-muted">
-                    {photo ? (
-                      <img
-                        src={photo}
-                        alt={c.full_name}
-                        className="h-full w-full object-cover transition group-hover:scale-[1.02]"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).style.display = "none";
-                        }}
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center">
-                        <UserRound
-                          className="h-12 w-12 text-muted-foreground"
-                          aria-hidden="true"
+                  {/* Photo(s) — joint ticket shows two side by side */}
+                  {c.running_mate_name ? (
+                    <div className="grid aspect-[2/1] w-full grid-cols-2 divide-x divide-background overflow-hidden bg-muted">
+                      {[
+                        { url: photo, name: c.full_name },
+                        {
+                          url: c.running_mate_photo_url
+                            ? photoUrls[c.running_mate_photo_url]
+                            : null,
+                          name: c.running_mate_name,
+                        },
+                      ].map((p, idx) => (
+                        <div key={idx} className="relative h-full w-full overflow-hidden">
+                          {p.url ? (
+                            <img
+                              src={p.url}
+                              alt={p.name ?? ""}
+                              className="h-full w-full object-cover transition group-hover:scale-[1.02]"
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).style.display = "none";
+                              }}
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center">
+                              <UserRound
+                                className="h-10 w-10 text-muted-foreground"
+                                aria-hidden="true"
+                              />
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="aspect-square w-full overflow-hidden bg-muted">
+                      {photo ? (
+                        <img
+                          src={photo}
+                          alt={c.full_name}
+                          className="h-full w-full object-cover transition group-hover:scale-[1.02]"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).style.display = "none";
+                          }}
                         />
-                      </div>
-                    )}
-                  </div>
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center">
+                          <UserRound
+                            className="h-12 w-12 text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
                   <div className="flex flex-1 flex-col p-4">
-                    <h3 className="font-display font-semibold">{c.full_name}</h3>
-                    {c.level && (
-                      <p className="text-xs text-muted-foreground">Level {c.level}</p>
+                    {c.running_mate_name ? (
+                      <>
+                        <span className="mb-1 inline-flex w-fit items-center rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand">
+                          Joint ticket
+                        </span>
+                        <div className="grid grid-cols-2 gap-2">
+                          <div className="min-w-0">
+                            <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                              {currentPos.name}
+                            </p>
+                            <h3 className="truncate font-display text-sm font-semibold">
+                              {c.full_name}
+                            </h3>
+                            {c.level && (
+                              <p className="text-xs text-muted-foreground">Level {c.level}</p>
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                              {c.running_mate_role_label || "Running mate"}
+                            </p>
+                            <h3 className="truncate font-display text-sm font-semibold">
+                              {c.running_mate_name}
+                            </h3>
+                            {c.running_mate_level && (
+                              <p className="text-xs text-muted-foreground">
+                                Level {c.running_mate_level}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <h3 className="font-display font-semibold">{c.full_name}</h3>
+                        {c.level && (
+                          <p className="text-xs text-muted-foreground">Level {c.level}</p>
+                        )}
+                      </>
                     )}
                     {c.slogan && (
                       <p className="mt-2 text-sm italic text-brand">&ldquo;{c.slogan}&rdquo;</p>
@@ -337,6 +407,7 @@ function VotePage() {
                       </p>
                     )}
                   </div>
+
                 </button>
               );
             })}
