@@ -480,7 +480,11 @@ function VotePage() {
                           {p.name}
                         </div>
                         <div className="truncate font-medium">
-                          {chosen?.full_name ?? (
+                          {chosen ? (
+                            chosen.running_mate_name
+                              ? `${chosen.full_name} / ${chosen.running_mate_name}`
+                              : chosen.full_name
+                          ) : (
                             <span className="text-muted-foreground italic">Skipped — no vote will be recorded</span>
                           )}
                         </div>
