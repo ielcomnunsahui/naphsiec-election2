@@ -28,6 +28,10 @@ type Candidate = {
   slogan: string | null;
   manifesto: string | null;
   photo_url: string | null;
+  running_mate_name: string | null;
+  running_mate_level: string | null;
+  running_mate_photo_url: string | null;
+  running_mate_role_label: string | null;
 };
 
 type Position = {
