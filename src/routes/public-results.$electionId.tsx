@@ -80,12 +80,20 @@ function PublicResults() {
           <Link to="/">
             <BrandMark />
           </Link>
-          <button
-            onClick={() => exportResultsPdf(title, [...grouped.entries()].map(([id, g]) => ({ id, name: g.name, total: g.total, rows: g.rows })))}
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-          >
-            <Download className="h-4 w-4" /> Download PDF
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => exportResultsPdf(title, [...grouped.entries()].map(([id, g]) => ({ id, name: g.name, total: g.total, rows: g.rows })))}
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            >
+              <Download className="h-4 w-4" /> PDF
+            </button>
+            <button
+              onClick={() => exportResultsJpeg(title, [...grouped.entries()].map(([id, g]) => ({ id, name: g.name, total: g.total, rows: g.rows })))}
+              className="inline-flex items-center gap-2 rounded-md border bg-card px-4 py-2 text-sm font-medium hover:bg-muted"
+            >
+              <Download className="h-4 w-4" /> JPEG
+            </button>
+          </div>
         </div>
       </header>
 
