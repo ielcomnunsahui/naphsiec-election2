@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { BrandMark } from "@/components/brand-mark";
 import { Download, Trophy, ArrowLeft } from "lucide-react";
-import { exportResultsPdf } from "@/lib/results-pdf";
+import { exportResultsPdf, exportResultsJpeg } from "@/lib/results-pdf";
 
 interface PublicRow {
   election_title: string;
