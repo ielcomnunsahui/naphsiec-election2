@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Trophy, UserRound, Radio, RefreshCw, WifiOff, Loader2, Maximize2, Minimize2, Download } from "lucide-react";
 import { candidatePhotoUrl } from "@/lib/candidate-photo";
-import { exportResultsPdf } from "@/lib/results-pdf";
+import { exportResultsPdf, exportResultsJpeg } from "@/lib/results-pdf";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/results")({
