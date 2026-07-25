@@ -214,7 +214,10 @@ function ResultsPage() {
               }));
               try {
                 setExporting(true);
-                await exportResultsPdf(election.title, groups);
+                await exportResultsPdf(
+                  { title: election.title, startAt: election.start_at, endAt: election.end_at },
+                  groups,
+                );
                 toast.success("Results PDF downloaded");
               } catch (err) {
                 toast.error((err as Error).message || "Failed to export PDF");
@@ -226,7 +229,43 @@ function ResultsPage() {
             className="inline-flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5 text-xs font-medium hover:bg-muted disabled:opacity-60"
           >
             {exporting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
-            {exporting ? "Preparing PDF…" : "Download results PDF"}
+            {exporting ? "Preparing…" : "Download PDF"}
+          </button>
+          <button
+            onClick={async () => {
+              if (!tallies || tallies.length === 0) {
+                toast.error("No results to export yet");
+                return;
+              }
+              const g = new Map<string, { name: string; rows: Tally[] }>();
+              tallies.forEach((t) => {
+                if (!g.has(t.position_id)) g.set(t.position_id, { name: t.position_name, rows: [] });
+                g.get(t.position_id)!.rows.push(t);
+              });
+              const groups = [...g.entries()].map(([id, grp]) => ({
+                id,
+                name: grp.name,
+                total: grp.rows.reduce((a, b) => a + Number(b.vote_count), 0),
+                rows: grp.rows,
+              }));
+              try {
+                setExporting(true);
+                await exportResultsJpeg(
+                  { title: election.title, startAt: election.start_at, endAt: election.end_at },
+                  groups,
+                );
+                toast.success("Results image downloaded");
+              } catch (err) {
+                toast.error((err as Error).message || "Failed to export image");
+              } finally {
+                setExporting(false);
+              }
+            }}
+            disabled={exporting}
+            className="inline-flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5 text-xs font-medium hover:bg-muted disabled:opacity-60"
+          >
+            {exporting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
+            {exporting ? "Preparing…" : "Download JPEG"}
           </button>
           {/* Projection controls */}
           <div className="inline-flex items-center gap-1 rounded-md border bg-card p-1">
