@@ -2,8 +2,10 @@ import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Trophy, UserRound, Radio, RefreshCw, WifiOff, Loader2, Maximize2, Minimize2 } from "lucide-react";
+import { Trophy, UserRound, Radio, RefreshCw, WifiOff, Loader2, Maximize2, Minimize2, Download } from "lucide-react";
 import { candidatePhotoUrl } from "@/lib/candidate-photo";
+import { exportResultsPdf } from "@/lib/results-pdf";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/results")({
   head: () => ({ meta: [{ title: "Results — NAPHSIEC" }] }),
@@ -71,6 +73,7 @@ function ResultsPage() {
   const [rtStatus, setRtStatus] = useState<"connecting" | "live" | "offline">("connecting");
   const [rtAttempt, setRtAttempt] = useState(0);
   const [lastEventAt, setLastEventAt] = useState<Date | null>(null);
+  const [exporting, setExporting] = useState(false);
 
   const reconnect = useCallback(() => {
     setRtAttempt((n) => n + 1);
@@ -192,6 +195,39 @@ function ResultsPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={async () => {
+              if (!tallies || tallies.length === 0) {
+                toast.error("No results to export yet");
+                return;
+              }
+              const g = new Map<string, { name: string; rows: Tally[] }>();
+              tallies.forEach((t) => {
+                if (!g.has(t.position_id)) g.set(t.position_id, { name: t.position_name, rows: [] });
+                g.get(t.position_id)!.rows.push(t);
+              });
+              const groups = [...g.entries()].map(([id, grp]) => ({
+                id,
+                name: grp.name,
+                total: grp.rows.reduce((a, b) => a + Number(b.vote_count), 0),
+                rows: grp.rows,
+              }));
+              try {
+                setExporting(true);
+                await exportResultsPdf(election.title, groups);
+                toast.success("Results PDF downloaded");
+              } catch (err) {
+                toast.error((err as Error).message || "Failed to export PDF");
+              } finally {
+                setExporting(false);
+              }
+            }}
+            disabled={exporting}
+            className="inline-flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5 text-xs font-medium hover:bg-muted disabled:opacity-60"
+          >
+            {exporting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
+            {exporting ? "Preparing PDF…" : "Download results PDF"}
+          </button>
           {/* Projection controls */}
           <div className="inline-flex items-center gap-1 rounded-md border bg-card p-1">
             <button
