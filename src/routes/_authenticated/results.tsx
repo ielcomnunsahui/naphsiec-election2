@@ -73,6 +73,7 @@ function ResultsPage() {
   const [rtStatus, setRtStatus] = useState<"connecting" | "live" | "offline">("connecting");
   const [rtAttempt, setRtAttempt] = useState(0);
   const [lastEventAt, setLastEventAt] = useState<Date | null>(null);
+  const [exporting, setExporting] = useState(false);
 
   const reconnect = useCallback(() => {
     setRtAttempt((n) => n + 1);
