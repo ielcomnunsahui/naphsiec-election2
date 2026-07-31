@@ -251,3 +251,78 @@ export const PHW_HIGHLIGHTS = [
   { title: "School outreach", body: "Hand hygiene demonstrations across four primary schools." },
   { title: "Blood donation drive", body: "Partnership with the state blood transfusion service." },
 ];
+
+export const CONSTITUTION = [
+  {
+    article: "Article I",
+    title: "Name and Chapter",
+    clauses: [
+      "The association shall be known as the Nigerian Association of Public Health Students (NAPHS), Al-Hikmah University Chapter.",
+      "The association is a recognised departmental student body of the Department of Public Health, operating under the authority of the university and the national body of NAPHS.",
+    ],
+  },
+  {
+    article: "Article II",
+    title: "Aims and Objectives",
+    clauses: [
+      "To promote the academic, professional and social welfare of all public health students of the chapter.",
+      "To foster unity, discipline and mutual respect among members.",
+      "To advance community health education, advocacy and service within and beyond the university.",
+      "To represent the collective interest of members before the department, faculty and university authorities.",
+    ],
+  },
+  {
+    article: "Article III",
+    title: "Membership",
+    clauses: [
+      "Membership shall be open to all bona fide students duly registered in the Department of Public Health.",
+      "Every member in good standing shall have the right to vote and to be voted for, subject to the provisions of this constitution.",
+      "Membership ceases upon graduation, withdrawal or expulsion from the university.",
+    ],
+  },
+  {
+    article: "Article IV",
+    title: "Organs of the Association",
+    clauses: [
+      "The organs of the association shall be the General Assembly, the Executive Council, the Legislative Council and the Independent Electoral Committee (NAPHSIEC).",
+      "The General Assembly, comprising all members, shall be the highest decision-making organ.",
+      "The Executive Council shall be responsible for the day-to-day administration of the association.",
+      "The Legislative Council shall make bye-laws, approve budgets and exercise oversight over the Executive Council.",
+    ],
+  },
+  {
+    article: "Article V",
+    title: "Elections",
+    clauses: [
+      "All elections shall be conducted by the Independent Electoral Committee (NAPHSIEC) in a free, fair, transparent and credible manner.",
+      "Voting shall be by secret ballot on the principle of one student, one vote.",
+      "Only members whose eligibility has been verified by NAPHSIEC may register as voters.",
+      "Results shall be published by NAPHSIEC and shall be auditable by the General Assembly.",
+    ],
+  },
+  {
+    article: "Article VI",
+    title: "Tenure and Removal from Office",
+    clauses: [
+      "Officers shall hold office for one academic session and may not serve more than two consecutive terms in the same office.",
+      "An officer may be removed for gross misconduct, financial impropriety or persistent absenteeism by a two-thirds majority of the Legislative Council.",
+    ],
+  },
+  {
+    article: "Article VII",
+    title: "Finance",
+    clauses: [
+      "The funds of the association shall be derived from dues, levies approved by the General Assembly, donations and grants.",
+      "The Financial Secretary and Treasurer shall keep proper books of account which shall be open to audit at any time.",
+      "The Executive Council shall present an audited statement of account to the General Assembly at the end of each session.",
+    ],
+  },
+  {
+    article: "Article VIII",
+    title: "Amendment of the Constitution",
+    clauses: [
+      "Any proposal to amend this constitution shall be submitted in writing to the Legislative Council.",
+      "An amendment shall be effective only when passed by a two-thirds majority of the General Assembly and ratified by the departmental authority.",
+    ],
+  },
+];
