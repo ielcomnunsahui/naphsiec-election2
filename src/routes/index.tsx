@@ -1,129 +1,133 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ShieldCheck, Vote, BarChart3, Lock, ArrowRight, Clock, Trophy } from "lucide-react";
-import { BrandMark } from "@/components/brand-mark";
-import sealUrl from "@/assets/naphsiec-seal.png";
+import {
+  ArrowRight,
+  Vote,
+  BookOpen,
+  FlaskConical,
+  Newspaper,
+  Users,
+  CalendarDays,
+  GraduationCap,
+  ShieldCheck,
+  Clock,
+  Trophy,
+  Building2,
+} from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { useEffect, useState } from "react";
+import sealUrl from "@/assets/naphsiec-seal.png";
+import { SiteShell, Section, PersonCard } from "@/components/site-shell";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  NAPHS,
+  MISSION,
+  VISION,
+  DEPARTMENT_OVERVIEW,
+  EXECUTIVE_COUNCIL,
+  NEWS,
+  RESEARCH_SPOTLIGHT,
+  LIBRARY_PREVIEW,
+  ALUMNI_SPOTLIGHT,
+  PHW_HIGHLIGHTS,
+  CURRENT_SESSION,
+} from "@/data/naphs-content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "NAPHSIEC E-Voting — Secure. Transparent. Credible Elections." },
+      { title: "NAPHS Al-Hikmah — Nigerian Association of Public Health Students" },
       {
         name: "description",
         content:
-          "Official online election platform of NAPHS, Al-Hikmah University Chapter. Register, verify, and cast your vote with confidence.",
+          "Official digital home of the Nigerian Association of Public Health Students, Al-Hikmah University Chapter — leadership, research, digital library, events and the NAPHSIEC election portal.",
       },
-      { property: "og:title", content: "NAPHSIEC E-Voting Platform" },
-      { property: "og:description", content: "Secure. Transparent. Credible Elections." },
+      { property: "og:title", content: "NAPHS Al-Hikmah University Chapter" },
+      {
+        property: "og:description",
+        content: "Advancing public health through knowledge, service and leadership.",
+      },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: sealUrl },
+      { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: sealUrl },
     ],
+    links: [{ rel: "canonical", href: "/" }],
   }),
-  component: Landing,
+  component: HomePage,
 });
 
 type Stage = {
   stage: "none" | "registration" | "voting" | "upcoming" | "concluded" | "results";
   election_id: string | null;
   election_title: string | null;
-  registration_open: boolean;
-  voting_open: boolean;
-  results_published: boolean;
-  registration_start_at: string | null;
-  registration_end_at: string | null;
-  voting_start_at: string | null;
   voting_end_at: string | null;
+  registration_end_at: string | null;
 };
 
-const EMPTY_STAGE: Stage = {
-  stage: "none",
-  election_id: null,
-  election_title: null,
-  registration_open: false,
-  voting_open: false,
-  results_published: false,
-  registration_start_at: null,
-  registration_end_at: null,
-  voting_start_at: null,
-  voting_end_at: null,
-};
-
-function Landing() {
-  const { data: stage } = useQuery({
+function HomePage() {
+  const { data: stage, isLoading } = useQuery({
     queryKey: ["public-stage"],
-    refetchInterval: 30_000,
+    refetchInterval: 60_000,
     queryFn: async () => {
       const { data } = await supabase.rpc("public_stage");
       const row = Array.isArray(data) ? data[0] : data;
-      return (row ?? EMPTY_STAGE) as Stage;
+      return (row ?? null) as Stage | null;
     },
   });
 
   return (
-    <div className="min-h-dvh bg-background">
-      <header className="border-b bg-background/80 backdrop-blur">
-        <div className="container-page flex h-16 items-center justify-between">
-          <BrandMark />
-          <div className="flex items-center gap-2">
-            {stage?.stage === "voting" && (
-              <Link
-                to="/auth"
-                search={{ mode: "login" as const }}
-                className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-              >
-                Login to vote
-              </Link>
-            )}
-            {stage?.stage === "registration" && (
-              <Link
-                to="/auth"
-                search={{ mode: "register" as const }}
-                className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-              >
-                Register
-              </Link>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <section className="relative overflow-hidden">
+    <SiteShell>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-primary text-primary-foreground">
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.04]"
+          className="pointer-events-none absolute inset-0 opacity-30"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 30% 20%, var(--color-brand) 0, transparent 40%), radial-gradient(circle at 80% 80%, var(--color-gold) 0, transparent 40%)",
+              "radial-gradient(circle at 20% 15%, var(--color-brand) 0, transparent 45%), radial-gradient(circle at 85% 85%, var(--color-gold) 0, transparent 45%)",
           }}
           aria-hidden
         />
-        <div className="container-page relative grid gap-12 py-20 md:grid-cols-2 md:py-28">
+        <div className="container-page relative grid gap-12 py-20 md:grid-cols-[1.15fr_1fr] md:py-28">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="flex flex-col justify-center"
           >
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Independent Electoral Committee
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-medium text-gold">
+              <ShieldCheck className="h-3.5 w-3.5" /> {CURRENT_SESSION} Session
             </span>
             <h1 className="mt-6 font-display text-4xl font-semibold leading-tight md:text-6xl">
-              Secure. Transparent.
+              Nigerian Association of
               <br />
-              <span className="text-brand">Credible Elections.</span>
+              <span className="text-gold">Public Health Students</span>
             </h1>
-            <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-              The official e-voting platform of the Nigerian Association of Public Health
-              Students, Al-Hikmah University Chapter. One student, one vote — verifiable,
-              anonymous, and auditable.
+            <p className="mt-6 max-w-xl text-lg text-primary-foreground/75">
+              {NAPHS.chapter} — the official digital home for our governance, academics,
+              research and community health work.
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                to="/elections"
+                className="inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90"
+              >
+                <Vote className="h-4 w-4" /> NAPHSIEC Election Portal
+              </Link>
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/25 px-5 py-3 text-sm font-medium transition-colors hover:bg-primary-foreground/10"
+              >
+                About NAPHS <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
 
-            <StageCta stage={stage ?? EMPTY_STAGE} />
+            <div className="mt-8">
+              {isLoading ? (
+                <Skeleton className="h-20 w-full max-w-md rounded-xl" />
+              ) : (
+                <ElectionNotice stage={stage} />
+              )}
+            </div>
           </motion.div>
 
           <motion.div
@@ -133,195 +137,290 @@ function Landing() {
             className="flex items-center justify-center"
           >
             <div className="relative">
-              <div className="absolute inset-0 -m-8 rounded-full bg-gradient-to-br from-brand/20 via-transparent to-gold/20 blur-3xl" />
+              <div className="absolute inset-0 -m-8 rounded-full bg-gradient-to-br from-brand/30 via-transparent to-gold/30 blur-3xl" />
               <img
                 src={sealUrl}
-                alt="NAPHSIEC seal"
-                className="relative w-80 rounded-full shadow-2xl md:w-96"
+                alt="NAPHS Al-Hikmah University Chapter seal"
+                className="relative w-64 rounded-full shadow-2xl md:w-80"
               />
             </div>
           </motion.div>
         </div>
       </section>
 
-      <footer className="border-t py-10">
-        <div className="container-page flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
-          <BrandMark size={32} showText={false} />
-          <p>
-            &copy; {new Date().getFullYear()} NAPHSIEC · Al-Hikmah University Chapter, Ilorin
-          </p>
+      {/* About */}
+      <Section
+        eyebrow="About NAPHS"
+        title="A student body built on integrity, service and excellence"
+        description={NAPHS.tagline}
+      >
+        <div className="grid gap-5 md:grid-cols-2">
+          <article className="rounded-2xl border bg-card p-6">
+            <h3 className="font-display text-lg font-semibold">Our mission</h3>
+            <p className="mt-3 text-sm text-muted-foreground">{MISSION}</p>
+          </article>
+          <article className="rounded-2xl border bg-card p-6">
+            <h3 className="font-display text-lg font-semibold">Our vision</h3>
+            <p className="mt-3 text-sm text-muted-foreground">{VISION}</p>
+          </article>
         </div>
-      </footer>
-    </div>
+        <Link
+          to="/about"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
+        >
+          Read our full history and objectives <ArrowRight className="h-4 w-4" />
+        </Link>
+      </Section>
+
+      {/* Department */}
+      <Section
+        muted
+        eyebrow="Department"
+        title="Department of Public Health"
+        description={DEPARTMENT_OVERVIEW}
+      >
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: Building2, label: "Accredited programme", body: "NUC-approved, CCMAS-aligned curriculum." },
+            { icon: GraduationCap, label: "100 – 500 level", body: "Five-year professional training pathway." },
+            { icon: FlaskConical, label: "Field practicum", body: "Community diagnosis and research projects." },
+            { icon: Users, label: "Faculty & staff", body: "Academic and non-academic support teams." },
+          ].map((f) => (
+            <div key={f.label} className="rounded-2xl border bg-card p-5">
+              <f.icon className="h-5 w-5 text-brand" />
+              <p className="mt-4 font-medium">{f.label}</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">{f.body}</p>
+            </div>
+          ))}
+        </div>
+        <Link
+          to="/department"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
+        >
+          Explore the department <ArrowRight className="h-4 w-4" />
+        </Link>
+      </Section>
+
+      {/* Excos */}
+      <Section
+        eyebrow="Leadership"
+        title="Meet the Excos"
+        description={`Executive Council for the ${CURRENT_SESSION} academic session.`}
+      >
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {EXECUTIVE_COUNCIL.slice(0, 6).map((p, i) => (
+            <PersonCard key={`${p.role}-${i}`} name={p.name} role={p.role} session={p.session} />
+          ))}
+        </div>
+        <Link
+          to="/leadership"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
+        >
+          View all councils and past leaders <ArrowRight className="h-4 w-4" />
+        </Link>
+      </Section>
+
+      {/* News */}
+      <Section muted eyebrow="Latest news" title="What's happening at NAPHS">
+        <div className="grid gap-5 md:grid-cols-3">
+          {NEWS.map((n) => (
+            <article key={n.slug} className="flex flex-col rounded-2xl border bg-card p-6">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Newspaper className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{n.category}</span>
+                <span aria-hidden>·</span>
+                <time dateTime={n.date}>{new Date(n.date).toLocaleDateString()}</time>
+              </div>
+              <h3 className="mt-3 font-display text-base font-semibold leading-snug">{n.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{n.excerpt}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* Research */}
+      <Section
+        eyebrow="Research spotlight"
+        title="Student research from our repository"
+        description="Final-year projects, seminar papers and publications by NAPHS members."
+      >
+        <div className="grid gap-5 md:grid-cols-3">
+          {RESEARCH_SPOTLIGHT.map((r) => (
+            <article key={r.title} className="flex flex-col rounded-2xl border bg-card p-6">
+              <FlaskConical className="h-5 w-5 text-brand" />
+              <h3 className="mt-4 font-display text-base font-semibold leading-snug">{r.title}</h3>
+              <p className="mt-2 text-xs text-muted-foreground">
+                {r.author} · supervised by {r.supervisor} · {r.session}
+              </p>
+              <p className="mt-3 text-sm text-muted-foreground">{r.abstract}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* Library preview */}
+      <Section
+        muted
+        eyebrow="Digital library"
+        title="Course materials, level by level"
+        description="A searchable archive of lecture notes, slides and reference material for every level."
+      >
+        <div className="overflow-hidden rounded-2xl border bg-card">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-muted/60 text-xs uppercase tracking-wider text-muted-foreground">
+              <tr>
+                <th className="px-4 py-3 font-medium">Level</th>
+                <th className="px-4 py-3 font-medium">Course</th>
+                <th className="px-4 py-3 font-medium">Title</th>
+                <th className="px-4 py-3 font-medium">Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              {LIBRARY_PREVIEW.map((l) => (
+                <tr key={l.code} className="border-t">
+                  <td className="px-4 py-3 text-muted-foreground">{l.level}</td>
+                  <td className="px-4 py-3 font-medium">{l.code}</td>
+                  <td className="px-4 py-3">{l.title}</td>
+                  <td className="px-4 py-3">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-medium text-brand">
+                      <BookOpen className="h-3 w-3" /> {l.type}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      {/* Alumni */}
+      <Section
+        eyebrow="Alumni spotlight"
+        title="Where our graduates are making impact"
+      >
+        <div className="grid gap-5 md:grid-cols-3">
+          {ALUMNI_SPOTLIGHT.map((a, i) => (
+            <PersonCard
+              key={i}
+              name={a.name}
+              role={`${a.position} · ${a.organization}`}
+              session={`Class of ${a.year}`}
+            />
+          ))}
+        </div>
+      </Section>
+
+      {/* PHW */}
+      <Section
+        muted
+        eyebrow="Public Health Week"
+        title="Highlights from our flagship outreach"
+        description="A week of screenings, education and community service held every academic session."
+      >
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PHW_HIGHLIGHTS.map((h) => (
+            <div key={h.title} className="rounded-2xl border bg-card p-5">
+              <CalendarDays className="h-5 w-5 text-brand" />
+              <p className="mt-4 font-medium">{h.title}</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">{h.body}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Quick links */}
+      <Section eyebrow="Quick links" title="Jump straight to what you need">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { to: "/elections", label: "NAPHSIEC Election Portal", icon: Vote },
+            { to: "/about", label: "About NAPHS", icon: ShieldCheck },
+            { to: "/department", label: "Department & Staff", icon: Building2 },
+            { to: "/leadership", label: "Leadership & Councils", icon: Users },
+            { to: "/constitution", label: "Constitution", icon: BookOpen },
+            { to: "/dashboard", label: "Student Dashboard", icon: GraduationCap },
+          ].map((q) => (
+            <Link
+              key={q.to + q.label}
+              to={q.to}
+              className="group flex items-center justify-between gap-4 rounded-2xl border bg-card px-5 py-4 transition-colors hover:border-brand/40 hover:bg-accent/40"
+            >
+              <span className="flex min-w-0 items-center gap-3">
+                <q.icon className="h-4 w-4 shrink-0 text-brand" />
+                <span className="truncate text-sm font-medium">{q.label}</span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          ))}
+        </div>
+      </Section>
+    </SiteShell>
   );
 }
 
-function useCountdown(target: string | null) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!target) return;
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, [target]);
-  if (!target) return null;
-  const ms = new Date(target).getTime() - now;
-  if (isNaN(ms) || ms <= 0) return null;
-  const s = Math.floor(ms / 1000);
-  const days = Math.floor(s / 86400);
-  const hours = Math.floor((s % 86400) / 3600);
-  const mins = Math.floor((s % 3600) / 60);
-  const secs = s % 60;
-  return { days, hours, mins, secs };
-}
-
-function Countdown({ target, label }: { target: string | null; label: string }) {
-  const c = useCountdown(target);
-  if (!c) return null;
-  const pad = (n: number) => n.toString().padStart(2, "0");
-  return (
-    <div className="mt-5 rounded-2xl border-2 border-brand/20 bg-gradient-to-br from-brand/5 via-card to-gold/5 p-6 shadow-lg">
-      <div className="mb-4 flex items-center gap-2">
-        <Clock className="h-4 w-4 text-brand" />
-        <span className="text-xs font-semibold uppercase tracking-widest text-brand">
-          {label}
+function ElectionNotice({ stage }: { stage: Stage | null | undefined }) {
+  if (!stage || stage.stage === "none") {
+    return (
+      <div className="inline-flex flex-col items-start gap-1 rounded-xl border border-primary-foreground/20 bg-primary-foreground/5 px-4 py-3 text-sm">
+        <span className="font-medium">No active election</span>
+        <span className="text-xs text-primary-foreground/70">
+          NAPHSIEC will announce the next election here.
         </span>
       </div>
-      <div className="grid grid-cols-4 gap-2 sm:gap-3">
-        <TimeBox v={c.days} unit="Days" />
-        <TimeBox v={c.hours} unit="Hours" pad={pad} />
-        <TimeBox v={c.mins} unit="Minutes" pad={pad} />
-        <TimeBox v={c.secs} unit="Seconds" pad={pad} />
-      </div>
-    </div>
-  );
-}
-
-function TimeBox({
-  v,
-  unit,
-  pad,
-}: {
-  v: number;
-  unit: string;
-  pad?: (n: number) => string;
-}) {
-  return (
-    <div className="flex flex-col items-center justify-center rounded-xl bg-primary px-2 py-4 text-primary-foreground shadow-md sm:py-5">
-      <span className="font-display text-3xl font-bold tabular-nums leading-none sm:text-5xl md:text-6xl">
-        {pad ? pad(v) : v}
-      </span>
-      <span className="mt-2 text-[10px] font-medium uppercase tracking-wider text-primary-foreground/70 sm:text-xs">
-        {unit}
-      </span>
-    </div>
-  );
-}
-
-function StageCta({ stage }: { stage: Stage }) {
-  switch (stage.stage) {
-    case "registration":
-      return (
-        <div className="mt-8 space-y-3">
-          <Countdown target={stage.registration_end_at} label="Registration closes in" />
-          <div className="flex flex-wrap gap-3">
-            <Link
-              to="/auth"
-              search={{ mode: "register" as const }}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              Register now <ArrowRight className="h-4 w-4" />
-            </Link>
-            {stage.registration_end_at && (
-              <span className="inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs text-muted-foreground">
-                <Clock className="h-3.5 w-3.5" /> Registration closes{" "}
-                {new Date(stage.registration_end_at).toLocaleString()}
-              </span>
-            )}
-          </div>
-          
-        </div>
-      );
-    case "voting":
-      return (
-        <div className="mt-8 space-y-3">
-          <div className="flex flex-wrap gap-3">
-            <Link
-              to="/auth"
-              search={{ mode: "login" as const }}
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              Login to vote <ArrowRight className="h-4 w-4" />
-            </Link>
-            {stage.voting_end_at && (
-              <span className="inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs text-muted-foreground">
-                <Clock className="h-3.5 w-3.5" /> Voting closes{" "}
-                {new Date(stage.voting_end_at).toLocaleString()}
-              </span>
-            )}
-          </div>
-          <Countdown target={stage.voting_end_at} label="Voting closes in" />
-        </div>
-      );
-    case "results":
-      return (
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            to="/public-results/$electionId"
-            params={{ electionId: stage.election_id! }}
-            className="inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-primary hover:opacity-90"
-          >
-            <Trophy className="h-4 w-4" /> View election results
-          </Link>
-          <span className="inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs text-muted-foreground">
-            {stage.election_title} · Results published
-          </span>
-        </div>
-      );
-    case "concluded":
-      return (
-        <div className="mt-8 space-y-3">
-          <div className="inline-flex flex-col items-start gap-1 rounded-md border bg-muted/50 px-4 py-3 text-sm">
-            <span className="font-medium">Voting has concluded</span>
-            <span className="text-xs text-muted-foreground">
-              {stage.election_title ? `${stage.election_title} · ` : ""}Results will be
-              announced by the electoral committee shortly.
-            </span>
-          </div>
-        </div>
-      );
-    case "upcoming":
-      return (
-        <div className="mt-8 space-y-3">
-          <div className="inline-flex flex-col items-start gap-1 rounded-md border bg-brand/5 px-4 py-3 text-sm">
-            <span className="font-medium text-brand">Upcoming: {stage.election_title ?? "Election"}</span>
-            {stage.registration_start_at && (
-              <span className="text-xs text-muted-foreground">
-                Registration opens {new Date(stage.registration_start_at).toLocaleString()}
-              </span>
-            )}
-            {!stage.registration_start_at && stage.voting_start_at && (
-              <span className="text-xs text-muted-foreground">
-                Voting opens {new Date(stage.voting_start_at).toLocaleString()}
-              </span>
-            )}
-          </div>
-          <Countdown
-            target={stage.registration_start_at ?? stage.voting_start_at}
-            label={stage.registration_start_at ? "Registration opens in" : "Voting opens in"}
-          />
-        </div>
-      );
-    case "none":
-    default:
-      return (
-        <div className="mt-8">
-          <div className="inline-flex flex-col items-start gap-1 rounded-md border bg-muted/50 px-4 py-3 text-sm">
-            <span className="font-medium">No active election</span>
-            <span className="text-xs text-muted-foreground">
-              Check back when the electoral committee announces the next election.
-            </span>
-          </div>
-        </div>
-      );
+    );
   }
+
+  const copy: Record<string, { label: string; detail: string; target: string | null }> = {
+    registration: {
+      label: "Voter registration is open",
+      detail: stage.election_title ?? "Registration ongoing",
+      target: stage.registration_end_at,
+    },
+    voting: {
+      label: "Voting is live now",
+      detail: stage.election_title ?? "Election ongoing",
+      target: stage.voting_end_at,
+    },
+    upcoming: {
+      label: `Upcoming: ${stage.election_title ?? "Election"}`,
+      detail: "Watch this space for registration",
+      target: null,
+    },
+    concluded: {
+      label: "Voting has concluded",
+      detail: "Results will be announced shortly",
+      target: null,
+    },
+    results: {
+      label: "Results published",
+      detail: stage.election_title ?? "Election results available",
+      target: null,
+    },
+  };
+  const c = copy[stage.stage];
+  if (!c) return null;
+
+  return (
+    <Link
+      to="/elections"
+      className="inline-flex flex-col items-start gap-1.5 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm transition-colors hover:bg-gold/15"
+    >
+      <span className="inline-flex items-center gap-2 font-medium text-gold">
+        {stage.stage === "results" ? (
+          <Trophy className="h-4 w-4" />
+        ) : (
+          <Clock className="h-4 w-4" />
+        )}
+        {c.label}
+      </span>
+      <span className="text-xs text-primary-foreground/75">{c.detail}</span>
+      {c.target && (
+        <span className="text-xs text-primary-foreground/60">
+          Closes {new Date(c.target).toLocaleString()}
+        </span>
+      )}
+      <span className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-gold">
+        Open election portal <ArrowRight className="h-3.5 w-3.5" />
+      </span>
+    </Link>
+  );
 }

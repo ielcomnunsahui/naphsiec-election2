@@ -11,7 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as NaphsiecControlRouteImport } from './routes/naphsiec-control'
+import { Route as LeadershipRouteImport } from './routes/leadership'
+import { Route as ElectionsRouteImport } from './routes/elections'
+import { Route as DepartmentRouteImport } from './routes/department'
+import { Route as ConstitutionRouteImport } from './routes/constitution'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PublicResultsElectionIdRouteImport } from './routes/public-results.$electionId'
@@ -38,9 +43,34 @@ const NaphsiecControlRoute = NaphsiecControlRouteImport.update({
   path: '/naphsiec-control',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LeadershipRoute = LeadershipRouteImport.update({
+  id: '/leadership',
+  path: '/leadership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElectionsRoute = ElectionsRouteImport.update({
+  id: '/elections',
+  path: '/elections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DepartmentRoute = DepartmentRouteImport.update({
+  id: '/department',
+  path: '/department',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConstitutionRoute = ConstitutionRouteImport.update({
+  id: '/constitution',
+  path: '/constitution',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -125,7 +155,12 @@ const ApiPublicPhotoSplatRoute = ApiPublicPhotoSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/constitution': typeof ConstitutionRoute
+  '/department': typeof DepartmentRoute
+  '/elections': typeof ElectionsRoute
+  '/leadership': typeof LeadershipRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -144,7 +179,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/constitution': typeof ConstitutionRoute
+  '/department': typeof DepartmentRoute
+  '/elections': typeof ElectionsRoute
+  '/leadership': typeof LeadershipRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -164,7 +204,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/constitution': typeof ConstitutionRoute
+  '/department': typeof DepartmentRoute
+  '/elections': typeof ElectionsRoute
+  '/leadership': typeof LeadershipRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -185,7 +230,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/auth'
+    | '/constitution'
+    | '/department'
+    | '/elections'
+    | '/leadership'
     | '/naphsiec-control'
     | '/reset-password'
     | '/admin'
@@ -204,7 +254,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/auth'
+    | '/constitution'
+    | '/department'
+    | '/elections'
+    | '/leadership'
     | '/naphsiec-control'
     | '/reset-password'
     | '/dashboard'
@@ -223,7 +278,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/about'
     | '/auth'
+    | '/constitution'
+    | '/department'
+    | '/elections'
+    | '/leadership'
     | '/naphsiec-control'
     | '/reset-password'
     | '/_authenticated/admin'
@@ -244,7 +304,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
+  ConstitutionRoute: typeof ConstitutionRoute
+  DepartmentRoute: typeof DepartmentRoute
+  ElectionsRoute: typeof ElectionsRoute
+  LeadershipRoute: typeof LeadershipRoute
   NaphsiecControlRoute: typeof NaphsiecControlRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   PublicResultsElectionIdRoute: typeof PublicResultsElectionIdRoute
@@ -267,11 +332,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NaphsiecControlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/leadership': {
+      id: '/leadership'
+      path: '/leadership'
+      fullPath: '/leadership'
+      preLoaderRoute: typeof LeadershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/elections': {
+      id: '/elections'
+      path: '/elections'
+      fullPath: '/elections'
+      preLoaderRoute: typeof ElectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/department': {
+      id: '/department'
+      path: '/department'
+      fullPath: '/department'
+      preLoaderRoute: typeof DepartmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/constitution': {
+      id: '/constitution'
+      path: '/constitution'
+      fullPath: '/constitution'
+      preLoaderRoute: typeof ConstitutionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -425,7 +525,12 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
+  ConstitutionRoute: ConstitutionRoute,
+  DepartmentRoute: DepartmentRoute,
+  ElectionsRoute: ElectionsRoute,
+  LeadershipRoute: LeadershipRoute,
   NaphsiecControlRoute: NaphsiecControlRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   PublicResultsElectionIdRoute: PublicResultsElectionIdRoute,
@@ -434,13 +539,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
