@@ -3,13 +3,13 @@ import { useState } from "react";
 import { Menu, X, Vote } from "lucide-react";
 import sealUrl from "@/assets/naphsiec-seal.png";
 
-const NAV = [
+const NAV: { to: string; label: string; exact?: boolean }[] = [
   { to: "/", label: "Home", exact: true },
   { to: "/about", label: "About" },
   { to: "/department", label: "Department" },
   { to: "/leadership", label: "Leadership" },
   { to: "/constitution", label: "Constitution" },
-] as const;
+];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
