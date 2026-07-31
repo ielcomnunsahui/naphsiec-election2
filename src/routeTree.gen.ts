@@ -14,6 +14,7 @@ import { Route as NaphsiecControlRouteImport } from './routes/naphsiec-control'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as ElectionsRouteImport } from './routes/elections'
 import { Route as DepartmentRouteImport } from './routes/department'
+import { Route as ConstitutionRouteImport } from './routes/constitution'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
@@ -55,6 +56,11 @@ const ElectionsRoute = ElectionsRouteImport.update({
 const DepartmentRoute = DepartmentRouteImport.update({
   id: '/department',
   path: '/department',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConstitutionRoute = ConstitutionRouteImport.update({
+  id: '/constitution',
+  path: '/constitution',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -151,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/constitution': typeof ConstitutionRoute
   '/department': typeof DepartmentRoute
   '/elections': typeof ElectionsRoute
   '/leadership': typeof LeadershipRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/constitution': typeof ConstitutionRoute
   '/department': typeof DepartmentRoute
   '/elections': typeof ElectionsRoute
   '/leadership': typeof LeadershipRoute
@@ -198,6 +206,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/constitution': typeof ConstitutionRoute
   '/department': typeof DepartmentRoute
   '/elections': typeof ElectionsRoute
   '/leadership': typeof LeadershipRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/constitution'
     | '/department'
     | '/elections'
     | '/leadership'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/constitution'
     | '/department'
     | '/elections'
     | '/leadership'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/about'
     | '/auth'
+    | '/constitution'
     | '/department'
     | '/elections'
     | '/leadership'
@@ -294,6 +306,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
+  ConstitutionRoute: typeof ConstitutionRoute
   DepartmentRoute: typeof DepartmentRoute
   ElectionsRoute: typeof ElectionsRoute
   LeadershipRoute: typeof LeadershipRoute
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       path: '/department'
       fullPath: '/department'
       preLoaderRoute: typeof DepartmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/constitution': {
+      id: '/constitution'
+      path: '/constitution'
+      fullPath: '/constitution'
+      preLoaderRoute: typeof ConstitutionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -507,6 +527,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
+  ConstitutionRoute: ConstitutionRoute,
   DepartmentRoute: DepartmentRoute,
   ElectionsRoute: ElectionsRoute,
   LeadershipRoute: LeadershipRoute,
@@ -518,3 +539,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
