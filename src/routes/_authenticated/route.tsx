@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, redirect, Link, useRouter } from "@tanstack/re
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
 import { BrandMark } from "@/components/brand-mark";
-import { LogOut, LayoutDashboard, Vote, BarChart3, Shield } from "lucide-react";
+import { LogOut, LayoutDashboard, Vote, BarChart3, Shield, Landmark } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -49,6 +49,10 @@ function AuthedLayout() {
               <NavItem to="/vote" icon={Vote} label="Vote" />
               <NavItem to="/results" icon={BarChart3} label="Results" />
               {isAdmin && <NavItem to="/admin" icon={Shield} label="Admin" />}
+              {canManageContent && (
+                <NavItem to="/executive-admin" icon={Landmark} label="Executive" />
+              )}
+
             </nav>
           </div>
           <div className="flex items-center gap-3">
@@ -66,6 +70,10 @@ function AuthedLayout() {
           <NavItem to="/vote" icon={Vote} label="Vote" />
           <NavItem to="/results" icon={BarChart3} label="Results" />
           {isAdmin && <NavItem to="/admin" icon={Shield} label="Admin" />}
+          {canManageContent && (
+            <NavItem to="/executive-admin" icon={Landmark} label="Executive" />
+          )}
+
         </nav>
       </header>
       <main className="container-page py-8">
