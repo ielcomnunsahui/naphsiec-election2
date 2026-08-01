@@ -1,0 +1,26 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { ContentCrud } from "@/components/content-crud";
+
+export const Route = createFileRoute("/_authenticated/executive-admin/newsletters")({
+  component: () => (
+    <ContentCrud
+      table="newsletters"
+      title="Newsletters"
+      description="Association bulletins and publications released each session."
+      orderBy="published_date"
+      fields={[
+        { name: "title", label: "Title", required: true, colSpan: 2 },
+        { name: "edition", label: "Edition", placeholder: "Vol. 1, No. 2" },
+        { name: "published_date", label: "Published date", type: "date" },
+        { name: "file_url", label: "File URL" },
+        { name: "cover_url", label: "Cover image URL" },
+        { name: "summary", label: "Summary", type: "textarea" },
+      ]}
+      columns={[
+        { name: "title", label: "Title" },
+        { name: "edition", label: "Edition" },
+        { name: "published_date", label: "Published" },
+      ]}
+    />
+  ),
+});

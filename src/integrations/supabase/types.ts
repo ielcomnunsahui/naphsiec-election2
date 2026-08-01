@@ -14,6 +14,105 @@ export type Database = {
   }
   public: {
     Tables: {
+      academic_sessions: {
+        Row: {
+          created_at: string
+          end_date: string | null
+          id: string
+          is_current: boolean
+          label: string
+          start_date: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          is_current?: boolean
+          label: string
+          start_date?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          is_current?: boolean
+          label?: string
+          start_date?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      achievements: {
+        Row: {
+          category: string | null
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          title: string
+          updated_at: string
+          year: string | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          title: string
+          updated_at?: string
+          year?: string | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          title?: string
+          updated_at?: string
+          year?: string | null
+        }
+        Relationships: []
+      }
+      alumni: {
+        Row: {
+          created_at: string
+          full_name: string
+          graduation_year: string | null
+          id: string
+          note: string | null
+          organization: string | null
+          photo_url: string | null
+          position: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          full_name: string
+          graduation_year?: string | null
+          id?: string
+          note?: string | null
+          organization?: string | null
+          photo_url?: string | null
+          position?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          graduation_year?: string | null
+          id?: string
+          note?: string | null
+          organization?: string | null
+          photo_url?: string | null
+          position?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       app_settings: {
         Row: {
           active_election_id: string | null
@@ -220,6 +319,168 @@ export type Database = {
         }
         Relationships: []
       }
+      events: {
+        Row: {
+          category: string | null
+          cover_url: string | null
+          created_at: string
+          description: string | null
+          end_at: string | null
+          id: string
+          is_published: boolean
+          start_at: string | null
+          title: string
+          updated_at: string
+          venue: string | null
+        }
+        Insert: {
+          category?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          end_at?: string | null
+          id?: string
+          is_published?: boolean
+          start_at?: string | null
+          title: string
+          updated_at?: string
+          venue?: string | null
+        }
+        Update: {
+          category?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          end_at?: string | null
+          id?: string
+          is_published?: boolean
+          start_at?: string | null
+          title?: string
+          updated_at?: string
+          venue?: string | null
+        }
+        Relationships: []
+      }
+      executives: {
+        Row: {
+          bio: string | null
+          category: string
+          created_at: string
+          display_order: number
+          email: string | null
+          full_name: string
+          id: string
+          level: string | null
+          photo_url: string | null
+          role_title: string
+          session_label: string | null
+          updated_at: string
+        }
+        Insert: {
+          bio?: string | null
+          category?: string
+          created_at?: string
+          display_order?: number
+          email?: string | null
+          full_name: string
+          id?: string
+          level?: string | null
+          photo_url?: string | null
+          role_title: string
+          session_label?: string | null
+          updated_at?: string
+        }
+        Update: {
+          bio?: string | null
+          category?: string
+          created_at?: string
+          display_order?: number
+          email?: string | null
+          full_name?: string
+          id?: string
+          level?: string | null
+          photo_url?: string | null
+          role_title?: string
+          session_label?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      library_items: {
+        Row: {
+          category: string | null
+          course_code: string | null
+          created_at: string
+          description: string | null
+          external_url: string | null
+          file_url: string | null
+          id: string
+          level: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          course_code?: string | null
+          created_at?: string
+          description?: string | null
+          external_url?: string | null
+          file_url?: string | null
+          id?: string
+          level?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          course_code?: string | null
+          created_at?: string
+          description?: string | null
+          external_url?: string | null
+          file_url?: string | null
+          id?: string
+          level?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      newsletters: {
+        Row: {
+          cover_url: string | null
+          created_at: string
+          edition: string | null
+          file_url: string | null
+          id: string
+          published_date: string | null
+          summary: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          cover_url?: string | null
+          created_at?: string
+          edition?: string | null
+          file_url?: string | null
+          id?: string
+          published_date?: string | null
+          summary?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          cover_url?: string | null
+          created_at?: string
+          edition?: string | null
+          file_url?: string | null
+          id?: string
+          published_date?: string | null
+          summary?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       positions: {
         Row: {
           created_at: string
@@ -282,6 +543,45 @@ export type Database = {
           id?: string
           level?: string
           matric_number?: string
+        }
+        Relationships: []
+      }
+      research_items: {
+        Row: {
+          abstract: string | null
+          author: string | null
+          category: string | null
+          created_at: string
+          file_url: string | null
+          id: string
+          session_label: string | null
+          supervisor: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          abstract?: string | null
+          author?: string | null
+          category?: string | null
+          created_at?: string
+          file_url?: string | null
+          id?: string
+          session_label?: string | null
+          supervisor?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          abstract?: string | null
+          author?: string | null
+          category?: string | null
+          created_at?: string
+          file_url?: string | null
+          id?: string
+          session_label?: string | null
+          supervisor?: string | null
+          title?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -371,6 +671,7 @@ export type Database = {
         }[]
       }
       bootstrap_admin: { Args: never; Returns: boolean }
+      can_manage_content: { Args: { _user_id: string }; Returns: boolean }
       check_eligibility: {
         Args: { _matric: string }
         Returns: {
@@ -438,7 +739,12 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "voter"
+      app_role:
+        | "admin"
+        | "voter"
+        | "super_admin"
+        | "executive_admin"
+        | "student"
       election_status: "draft" | "upcoming" | "active" | "closed" | "archived"
     }
     CompositeTypes: {
@@ -567,7 +873,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "voter"],
+      app_role: ["admin", "voter", "super_admin", "executive_admin", "student"],
       election_status: ["draft", "upcoming", "active", "closed", "archived"],
     },
   },

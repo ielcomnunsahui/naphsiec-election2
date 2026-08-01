@@ -22,9 +22,20 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PublicResultsElectionIdRouteImport } from './routes/public-results.$electionId'
 import { Route as AuthenticatedVoteRouteImport } from './routes/_authenticated/vote'
 import { Route as AuthenticatedResultsRouteImport } from './routes/_authenticated/results'
+import { Route as AuthenticatedExecutiveAdminRouteImport } from './routes/_authenticated/executive-admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedExecutiveAdminIndexRouteImport } from './routes/_authenticated/executive-admin.index'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedExecutiveAdminSessionsRouteImport } from './routes/_authenticated/executive-admin.sessions'
+import { Route as AuthenticatedExecutiveAdminResearchRouteImport } from './routes/_authenticated/executive-admin.research'
+import { Route as AuthenticatedExecutiveAdminNewslettersRouteImport } from './routes/_authenticated/executive-admin.newsletters'
+import { Route as AuthenticatedExecutiveAdminLibraryRouteImport } from './routes/_authenticated/executive-admin.library'
+import { Route as AuthenticatedExecutiveAdminLegislatorsRouteImport } from './routes/_authenticated/executive-admin.legislators'
+import { Route as AuthenticatedExecutiveAdminExcosRouteImport } from './routes/_authenticated/executive-admin.excos'
+import { Route as AuthenticatedExecutiveAdminEventsRouteImport } from './routes/_authenticated/executive-admin.events'
+import { Route as AuthenticatedExecutiveAdminAlumniRouteImport } from './routes/_authenticated/executive-admin.alumni'
+import { Route as AuthenticatedExecutiveAdminAchievementsRouteImport } from './routes/_authenticated/executive-admin.achievements'
 import { Route as AuthenticatedAdminVotersRouteImport } from './routes/_authenticated/admin.voters'
 import { Route as AuthenticatedAdminRegisteredRouteImport } from './routes/_authenticated/admin.registered'
 import { Route as AuthenticatedAdminReceiptsRouteImport } from './routes/_authenticated/admin.receipts'
@@ -97,6 +108,12 @@ const AuthenticatedResultsRoute = AuthenticatedResultsRouteImport.update({
   path: '/results',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedExecutiveAdminRoute =
+  AuthenticatedExecutiveAdminRouteImport.update({
+    id: '/executive-admin',
+    path: '/executive-admin',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -107,11 +124,71 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedExecutiveAdminIndexRoute =
+  AuthenticatedExecutiveAdminIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedExecutiveAdminSessionsRoute =
+  AuthenticatedExecutiveAdminSessionsRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminResearchRoute =
+  AuthenticatedExecutiveAdminResearchRouteImport.update({
+    id: '/research',
+    path: '/research',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminNewslettersRoute =
+  AuthenticatedExecutiveAdminNewslettersRouteImport.update({
+    id: '/newsletters',
+    path: '/newsletters',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminLibraryRoute =
+  AuthenticatedExecutiveAdminLibraryRouteImport.update({
+    id: '/library',
+    path: '/library',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminLegislatorsRoute =
+  AuthenticatedExecutiveAdminLegislatorsRouteImport.update({
+    id: '/legislators',
+    path: '/legislators',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminExcosRoute =
+  AuthenticatedExecutiveAdminExcosRouteImport.update({
+    id: '/excos',
+    path: '/excos',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminEventsRoute =
+  AuthenticatedExecutiveAdminEventsRouteImport.update({
+    id: '/events',
+    path: '/events',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminAlumniRoute =
+  AuthenticatedExecutiveAdminAlumniRouteImport.update({
+    id: '/alumni',
+    path: '/alumni',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminAchievementsRoute =
+  AuthenticatedExecutiveAdminAchievementsRouteImport.update({
+    id: '/achievements',
+    path: '/achievements',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
 const AuthenticatedAdminVotersRoute =
   AuthenticatedAdminVotersRouteImport.update({
     id: '/voters',
@@ -165,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/executive-admin': typeof AuthenticatedExecutiveAdminRouteWithChildren
   '/results': typeof AuthenticatedResultsRoute
   '/vote': typeof AuthenticatedVoteRoute
   '/public-results/$electionId': typeof PublicResultsElectionIdRoute
@@ -174,7 +252,17 @@ export interface FileRoutesByFullPath {
   '/admin/receipts': typeof AuthenticatedAdminReceiptsRoute
   '/admin/registered': typeof AuthenticatedAdminRegisteredRoute
   '/admin/voters': typeof AuthenticatedAdminVotersRoute
+  '/executive-admin/achievements': typeof AuthenticatedExecutiveAdminAchievementsRoute
+  '/executive-admin/alumni': typeof AuthenticatedExecutiveAdminAlumniRoute
+  '/executive-admin/events': typeof AuthenticatedExecutiveAdminEventsRoute
+  '/executive-admin/excos': typeof AuthenticatedExecutiveAdminExcosRoute
+  '/executive-admin/legislators': typeof AuthenticatedExecutiveAdminLegislatorsRoute
+  '/executive-admin/library': typeof AuthenticatedExecutiveAdminLibraryRoute
+  '/executive-admin/newsletters': typeof AuthenticatedExecutiveAdminNewslettersRoute
+  '/executive-admin/research': typeof AuthenticatedExecutiveAdminResearchRoute
+  '/executive-admin/sessions': typeof AuthenticatedExecutiveAdminSessionsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/executive-admin/': typeof AuthenticatedExecutiveAdminIndexRoute
   '/api/public/photo/$': typeof ApiPublicPhotoSplatRoute
 }
 export interface FileRoutesByTo {
@@ -197,7 +285,17 @@ export interface FileRoutesByTo {
   '/admin/receipts': typeof AuthenticatedAdminReceiptsRoute
   '/admin/registered': typeof AuthenticatedAdminRegisteredRoute
   '/admin/voters': typeof AuthenticatedAdminVotersRoute
+  '/executive-admin/achievements': typeof AuthenticatedExecutiveAdminAchievementsRoute
+  '/executive-admin/alumni': typeof AuthenticatedExecutiveAdminAlumniRoute
+  '/executive-admin/events': typeof AuthenticatedExecutiveAdminEventsRoute
+  '/executive-admin/excos': typeof AuthenticatedExecutiveAdminExcosRoute
+  '/executive-admin/legislators': typeof AuthenticatedExecutiveAdminLegislatorsRoute
+  '/executive-admin/library': typeof AuthenticatedExecutiveAdminLibraryRoute
+  '/executive-admin/newsletters': typeof AuthenticatedExecutiveAdminNewslettersRoute
+  '/executive-admin/research': typeof AuthenticatedExecutiveAdminResearchRoute
+  '/executive-admin/sessions': typeof AuthenticatedExecutiveAdminSessionsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/executive-admin': typeof AuthenticatedExecutiveAdminIndexRoute
   '/api/public/photo/$': typeof ApiPublicPhotoSplatRoute
 }
 export interface FileRoutesById {
@@ -214,6 +312,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/executive-admin': typeof AuthenticatedExecutiveAdminRouteWithChildren
   '/_authenticated/results': typeof AuthenticatedResultsRoute
   '/_authenticated/vote': typeof AuthenticatedVoteRoute
   '/public-results/$electionId': typeof PublicResultsElectionIdRoute
@@ -223,7 +322,17 @@ export interface FileRoutesById {
   '/_authenticated/admin/receipts': typeof AuthenticatedAdminReceiptsRoute
   '/_authenticated/admin/registered': typeof AuthenticatedAdminRegisteredRoute
   '/_authenticated/admin/voters': typeof AuthenticatedAdminVotersRoute
+  '/_authenticated/executive-admin/achievements': typeof AuthenticatedExecutiveAdminAchievementsRoute
+  '/_authenticated/executive-admin/alumni': typeof AuthenticatedExecutiveAdminAlumniRoute
+  '/_authenticated/executive-admin/events': typeof AuthenticatedExecutiveAdminEventsRoute
+  '/_authenticated/executive-admin/excos': typeof AuthenticatedExecutiveAdminExcosRoute
+  '/_authenticated/executive-admin/legislators': typeof AuthenticatedExecutiveAdminLegislatorsRoute
+  '/_authenticated/executive-admin/library': typeof AuthenticatedExecutiveAdminLibraryRoute
+  '/_authenticated/executive-admin/newsletters': typeof AuthenticatedExecutiveAdminNewslettersRoute
+  '/_authenticated/executive-admin/research': typeof AuthenticatedExecutiveAdminResearchRoute
+  '/_authenticated/executive-admin/sessions': typeof AuthenticatedExecutiveAdminSessionsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/executive-admin/': typeof AuthenticatedExecutiveAdminIndexRoute
   '/api/public/photo/$': typeof ApiPublicPhotoSplatRoute
 }
 export interface FileRouteTypes {
@@ -240,6 +349,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin'
     | '/dashboard'
+    | '/executive-admin'
     | '/results'
     | '/vote'
     | '/public-results/$electionId'
@@ -249,7 +359,17 @@ export interface FileRouteTypes {
     | '/admin/receipts'
     | '/admin/registered'
     | '/admin/voters'
+    | '/executive-admin/achievements'
+    | '/executive-admin/alumni'
+    | '/executive-admin/events'
+    | '/executive-admin/excos'
+    | '/executive-admin/legislators'
+    | '/executive-admin/library'
+    | '/executive-admin/newsletters'
+    | '/executive-admin/research'
+    | '/executive-admin/sessions'
     | '/admin/'
+    | '/executive-admin/'
     | '/api/public/photo/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -272,7 +392,17 @@ export interface FileRouteTypes {
     | '/admin/receipts'
     | '/admin/registered'
     | '/admin/voters'
+    | '/executive-admin/achievements'
+    | '/executive-admin/alumni'
+    | '/executive-admin/events'
+    | '/executive-admin/excos'
+    | '/executive-admin/legislators'
+    | '/executive-admin/library'
+    | '/executive-admin/newsletters'
+    | '/executive-admin/research'
+    | '/executive-admin/sessions'
     | '/admin'
+    | '/executive-admin'
     | '/api/public/photo/$'
   id:
     | '__root__'
@@ -288,6 +418,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
+    | '/_authenticated/executive-admin'
     | '/_authenticated/results'
     | '/_authenticated/vote'
     | '/public-results/$electionId'
@@ -297,7 +428,17 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/receipts'
     | '/_authenticated/admin/registered'
     | '/_authenticated/admin/voters'
+    | '/_authenticated/executive-admin/achievements'
+    | '/_authenticated/executive-admin/alumni'
+    | '/_authenticated/executive-admin/events'
+    | '/_authenticated/executive-admin/excos'
+    | '/_authenticated/executive-admin/legislators'
+    | '/_authenticated/executive-admin/library'
+    | '/_authenticated/executive-admin/newsletters'
+    | '/_authenticated/executive-admin/research'
+    | '/_authenticated/executive-admin/sessions'
     | '/_authenticated/admin/'
+    | '/_authenticated/executive-admin/'
     | '/api/public/photo/$'
   fileRoutesById: FileRoutesById
 }
@@ -409,6 +550,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedResultsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/executive-admin': {
+      id: '/_authenticated/executive-admin'
+      path: '/executive-admin'
+      fullPath: '/executive-admin'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -423,12 +571,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/executive-admin/': {
+      id: '/_authenticated/executive-admin/'
+      path: '/'
+      fullPath: '/executive-admin/'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/executive-admin/sessions': {
+      id: '/_authenticated/executive-admin/sessions'
+      path: '/sessions'
+      fullPath: '/executive-admin/sessions'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminSessionsRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/research': {
+      id: '/_authenticated/executive-admin/research'
+      path: '/research'
+      fullPath: '/executive-admin/research'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminResearchRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/newsletters': {
+      id: '/_authenticated/executive-admin/newsletters'
+      path: '/newsletters'
+      fullPath: '/executive-admin/newsletters'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminNewslettersRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/library': {
+      id: '/_authenticated/executive-admin/library'
+      path: '/library'
+      fullPath: '/executive-admin/library'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminLibraryRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/legislators': {
+      id: '/_authenticated/executive-admin/legislators'
+      path: '/legislators'
+      fullPath: '/executive-admin/legislators'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminLegislatorsRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/excos': {
+      id: '/_authenticated/executive-admin/excos'
+      path: '/excos'
+      fullPath: '/executive-admin/excos'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminExcosRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/events': {
+      id: '/_authenticated/executive-admin/events'
+      path: '/events'
+      fullPath: '/executive-admin/events'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminEventsRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/alumni': {
+      id: '/_authenticated/executive-admin/alumni'
+      path: '/alumni'
+      fullPath: '/executive-admin/alumni'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminAlumniRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/achievements': {
+      id: '/_authenticated/executive-admin/achievements'
+      path: '/achievements'
+      fullPath: '/executive-admin/achievements'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminAchievementsRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
     }
     '/_authenticated/admin/voters': {
       id: '/_authenticated/admin/voters'
@@ -505,9 +723,52 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
 const AuthenticatedAdminRouteWithChildren =
   AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
 
+interface AuthenticatedExecutiveAdminRouteChildren {
+  AuthenticatedExecutiveAdminAchievementsRoute: typeof AuthenticatedExecutiveAdminAchievementsRoute
+  AuthenticatedExecutiveAdminAlumniRoute: typeof AuthenticatedExecutiveAdminAlumniRoute
+  AuthenticatedExecutiveAdminEventsRoute: typeof AuthenticatedExecutiveAdminEventsRoute
+  AuthenticatedExecutiveAdminExcosRoute: typeof AuthenticatedExecutiveAdminExcosRoute
+  AuthenticatedExecutiveAdminLegislatorsRoute: typeof AuthenticatedExecutiveAdminLegislatorsRoute
+  AuthenticatedExecutiveAdminLibraryRoute: typeof AuthenticatedExecutiveAdminLibraryRoute
+  AuthenticatedExecutiveAdminNewslettersRoute: typeof AuthenticatedExecutiveAdminNewslettersRoute
+  AuthenticatedExecutiveAdminResearchRoute: typeof AuthenticatedExecutiveAdminResearchRoute
+  AuthenticatedExecutiveAdminSessionsRoute: typeof AuthenticatedExecutiveAdminSessionsRoute
+  AuthenticatedExecutiveAdminIndexRoute: typeof AuthenticatedExecutiveAdminIndexRoute
+}
+
+const AuthenticatedExecutiveAdminRouteChildren: AuthenticatedExecutiveAdminRouteChildren =
+  {
+    AuthenticatedExecutiveAdminAchievementsRoute:
+      AuthenticatedExecutiveAdminAchievementsRoute,
+    AuthenticatedExecutiveAdminAlumniRoute:
+      AuthenticatedExecutiveAdminAlumniRoute,
+    AuthenticatedExecutiveAdminEventsRoute:
+      AuthenticatedExecutiveAdminEventsRoute,
+    AuthenticatedExecutiveAdminExcosRoute:
+      AuthenticatedExecutiveAdminExcosRoute,
+    AuthenticatedExecutiveAdminLegislatorsRoute:
+      AuthenticatedExecutiveAdminLegislatorsRoute,
+    AuthenticatedExecutiveAdminLibraryRoute:
+      AuthenticatedExecutiveAdminLibraryRoute,
+    AuthenticatedExecutiveAdminNewslettersRoute:
+      AuthenticatedExecutiveAdminNewslettersRoute,
+    AuthenticatedExecutiveAdminResearchRoute:
+      AuthenticatedExecutiveAdminResearchRoute,
+    AuthenticatedExecutiveAdminSessionsRoute:
+      AuthenticatedExecutiveAdminSessionsRoute,
+    AuthenticatedExecutiveAdminIndexRoute:
+      AuthenticatedExecutiveAdminIndexRoute,
+  }
+
+const AuthenticatedExecutiveAdminRouteWithChildren =
+  AuthenticatedExecutiveAdminRoute._addFileChildren(
+    AuthenticatedExecutiveAdminRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedExecutiveAdminRoute: typeof AuthenticatedExecutiveAdminRouteWithChildren
   AuthenticatedResultsRoute: typeof AuthenticatedResultsRoute
   AuthenticatedVoteRoute: typeof AuthenticatedVoteRoute
 }
@@ -515,6 +776,8 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedExecutiveAdminRoute:
+    AuthenticatedExecutiveAdminRouteWithChildren,
   AuthenticatedResultsRoute: AuthenticatedResultsRoute,
   AuthenticatedVoteRoute: AuthenticatedVoteRoute,
 }
