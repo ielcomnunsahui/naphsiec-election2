@@ -18,18 +18,18 @@ function AuthedLayout() {
   const { user } = Route.useRouteContext();
   const router = useRouter();
 
-  const { data: isAdmin } = useQuery({
-    queryKey: ["is-admin", user.id],
+  const { data: roles } = useQuery({
+    queryKey: ["my-roles", user.id],
     queryFn: async () => {
-      const { data } = await supabase
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", user.id)
-        .eq("role", "admin")
-        .maybeSingle();
-      return !!data;
+      const { data } = await supabase.from("user_roles").select("role").eq("user_id", user.id);
+      return (data ?? []).map((r) => String(r.role));
     },
   });
+  const isAdmin = !!roles?.includes("admin");
+  const canManageContent = !!roles?.some((r) =>
+    ["admin", "super_admin", "executive_admin"].includes(r),
+  );
+
 
   async function signOut() {
     await supabase.auth.signOut();
