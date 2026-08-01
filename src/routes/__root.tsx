@@ -35,7 +35,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "NAPHSIEC E-Voting Platform" },
       { name: "twitter:description", content: "Secure. Transparent. Credible Elections." },
-      { name: "theme-color", content: "#0f172a" },
+      { name: "theme-color", content: "#2e2a7a" },
       { name: "author", content: "NAPHS Al-Hikmah University" },
       { name: "keywords", content: "NAPHSIEC, NAPHS, Al-Hikmah, e-voting, public health students, election, Nigeria" },
     ],
