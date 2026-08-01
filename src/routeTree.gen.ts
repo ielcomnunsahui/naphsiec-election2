@@ -22,6 +22,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PublicResultsElectionIdRouteImport } from './routes/public-results.$electionId'
 import { Route as AuthenticatedVoteRouteImport } from './routes/_authenticated/vote'
 import { Route as AuthenticatedResultsRouteImport } from './routes/_authenticated/results'
+import { Route as AuthenticatedExecutiveAdminRouteImport } from './routes/_authenticated/executive-admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -97,6 +98,12 @@ const AuthenticatedResultsRoute = AuthenticatedResultsRouteImport.update({
   path: '/results',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedExecutiveAdminRoute =
+  AuthenticatedExecutiveAdminRouteImport.update({
+    id: '/executive-admin',
+    path: '/executive-admin',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -165,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/executive-admin': typeof AuthenticatedExecutiveAdminRoute
   '/results': typeof AuthenticatedResultsRoute
   '/vote': typeof AuthenticatedVoteRoute
   '/public-results/$electionId': typeof PublicResultsElectionIdRoute
@@ -188,6 +196,7 @@ export interface FileRoutesByTo {
   '/naphsiec-control': typeof NaphsiecControlRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/executive-admin': typeof AuthenticatedExecutiveAdminRoute
   '/results': typeof AuthenticatedResultsRoute
   '/vote': typeof AuthenticatedVoteRoute
   '/public-results/$electionId': typeof PublicResultsElectionIdRoute
@@ -214,6 +223,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/executive-admin': typeof AuthenticatedExecutiveAdminRoute
   '/_authenticated/results': typeof AuthenticatedResultsRoute
   '/_authenticated/vote': typeof AuthenticatedVoteRoute
   '/public-results/$electionId': typeof PublicResultsElectionIdRoute
@@ -240,6 +250,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin'
     | '/dashboard'
+    | '/executive-admin'
     | '/results'
     | '/vote'
     | '/public-results/$electionId'
@@ -263,6 +274,7 @@ export interface FileRouteTypes {
     | '/naphsiec-control'
     | '/reset-password'
     | '/dashboard'
+    | '/executive-admin'
     | '/results'
     | '/vote'
     | '/public-results/$electionId'
@@ -288,6 +300,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
+    | '/_authenticated/executive-admin'
     | '/_authenticated/results'
     | '/_authenticated/vote'
     | '/public-results/$electionId'
@@ -409,6 +422,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedResultsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/executive-admin': {
+      id: '/_authenticated/executive-admin'
+      path: '/executive-admin'
+      fullPath: '/executive-admin'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -508,6 +528,7 @@ const AuthenticatedAdminRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedExecutiveAdminRoute: typeof AuthenticatedExecutiveAdminRoute
   AuthenticatedResultsRoute: typeof AuthenticatedResultsRoute
   AuthenticatedVoteRoute: typeof AuthenticatedVoteRoute
 }
@@ -515,6 +536,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedExecutiveAdminRoute: AuthenticatedExecutiveAdminRoute,
   AuthenticatedResultsRoute: AuthenticatedResultsRoute,
   AuthenticatedVoteRoute: AuthenticatedVoteRoute,
 }
