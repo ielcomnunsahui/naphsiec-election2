@@ -1,4 +1,6 @@
-import sealUrl from "@/assets/naphsiec-seal.png";
+import logoAsset from "@/assets/naphs-logo.png.asset.json";
+
+const sealUrl = logoAsset.url;
 
 interface Props {
   size?: number;

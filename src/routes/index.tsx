@@ -16,7 +16,9 @@ import {
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import sealUrl from "@/assets/naphsiec-seal.png";
+import logoAsset from "@/assets/naphs-logo.png.asset.json";
+
+const sealUrl = logoAsset.url;
 import { SiteShell, Section, PersonCard } from "@/components/site-shell";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
