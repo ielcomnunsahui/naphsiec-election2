@@ -79,76 +79,101 @@ function HomePage() {
 
   return (
     <SiteShell>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-primary text-primary-foreground">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 15%, var(--color-brand) 0, transparent 45%), radial-gradient(circle at 85% 85%, var(--color-gold) 0, transparent 45%)",
-          }}
-          aria-hidden
-        />
-        <div className="container-page relative grid gap-12 py-20 md:grid-cols-[1.15fr_1fr] md:py-28">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col justify-center"
-          >
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-medium text-gold">
-              <ShieldCheck className="h-3.5 w-3.5" /> {CURRENT_SESSION} Session
-            </span>
-            <h1 className="mt-6 font-display text-4xl font-semibold leading-tight md:text-6xl">
-              Nigerian Association of
-              <br />
-              <span className="text-gold">Public Health Students</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-primary-foreground/75">
-              {NAPHS.chapter} — the official digital home for our governance, academics,
-              research and community health work.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/elections"
-                className="inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90"
-              >
-                <Vote className="h-4 w-4" /> NAPHSIEC Election Portal
-              </Link>
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/25 px-5 py-3 text-sm font-medium transition-colors hover:bg-primary-foreground/10"
-              >
-                About NAPHS <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="mt-8">
-              {isLoading ? (
-                <Skeleton className="h-20 w-full max-w-md rounded-xl" />
-              ) : (
-                <ElectionNotice stage={stage} />
-              )}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex items-center justify-center"
-          >
-            <div className="relative">
-              <div className="absolute inset-0 -m-8 rounded-full bg-gradient-to-br from-brand/30 via-transparent to-gold/30 blur-3xl" />
+      {/* Hero — split screen */}
+      <section className="bg-background px-4 pb-6 pt-4 md:px-6">
+        <div className="container-page overflow-hidden rounded-3xl border bg-primary text-primary-foreground shadow-xl">
+          <div className="grid md:grid-cols-2">
+            {/* Visual panel */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+              className="relative flex min-h-[320px] items-center justify-center overflow-hidden bg-gradient-to-br from-brand/25 via-primary to-primary md:min-h-[560px]"
+            >
+              <div
+                className="pointer-events-none absolute inset-0 opacity-40"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(circle at 25% 20%, var(--color-brand) 0, transparent 55%), radial-gradient(circle at 80% 85%, var(--color-gold) 0, transparent 50%)",
+                }}
+                aria-hidden
+              />
+              <span className="absolute left-5 top-5 z-10 rounded-full bg-primary-foreground/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest backdrop-blur">
+                Al-Hikmah University Chapter
+              </span>
               <img
                 src={sealUrl}
-                alt="NAPHS Al-Hikmah University Chapter seal"
-                className="relative w-64 rounded-full shadow-2xl md:w-80"
+                alt="Nigerian Association of Public Health Students, Al-Hikmah University Chapter seal"
+                className="relative z-10 w-56 drop-shadow-2xl md:w-80"
               />
-            </div>
-          </motion.div>
+            </motion.div>
+
+            {/* Copy panel */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="flex flex-col justify-center gap-6 p-8 md:p-14"
+            >
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-medium text-gold">
+                <ShieldCheck className="h-3.5 w-3.5" /> {CURRENT_SESSION} Session
+              </span>
+              <h1 className="font-display text-4xl font-semibold leading-[1.05] md:text-6xl">
+                Welcome to
+                <br />
+                <span className="text-brand">NAPHS Digital</span>
+              </h1>
+              <p className="max-w-lg text-base text-primary-foreground/75 md:text-lg">
+                Nigerian Association of Public Health Students — advancing our community's
+                health through knowledge, service and leadership.
+              </p>
+              <p className="font-display text-sm italic text-gold">
+                &ldquo;Communi Nostra Salute Sollicita&rdquo;
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/elections"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary-foreground px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+                >
+                  <Vote className="h-4 w-4" /> NAPHSIEC Election Portal
+                </Link>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/5 px-6 py-3 text-sm font-medium transition-colors hover:bg-primary-foreground/15"
+                >
+                  About NAPHS <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4 border-t border-primary-foreground/15 pt-6">
+                {[
+                  { value: "100–500", label: "Levels served" },
+                  { value: "5", label: "Standing committees" },
+                  { value: "1", label: "Voice for public health" },
+                ].map((s) => (
+                  <div key={s.label}>
+                    <p className="font-display text-2xl font-semibold text-brand md:text-3xl">
+                      {s.value}
+                    </p>
+                    <p className="mt-1 text-[11px] uppercase tracking-wider text-primary-foreground/60">
+                      {s.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                {isLoading ? (
+                  <Skeleton className="h-20 w-full max-w-md rounded-xl" />
+                ) : (
+                  <ElectionNotice stage={stage} />
+                )}
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
+
 
       {/* About */}
       <Section
