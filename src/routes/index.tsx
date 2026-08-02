@@ -444,8 +444,15 @@ function HomePage() {
               <Reveal key={a.id} delay={i * 0.06}>
                 <PersonCard
                   name={a.full_name}
-                  role={[a.position, a.organization].filter(Boolean).join(" · ") || "Alumnus"}
-                  session={a.graduation_year ? `Class of ${a.graduation_year}` : undefined}
+                  role={
+                    [
+                      a.position,
+                      a.organization,
+                      a.graduation_year && `Class of ${a.graduation_year}`,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || "Alumnus"
+                  }
                 />
               </Reveal>
             ))}
