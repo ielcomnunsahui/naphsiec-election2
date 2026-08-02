@@ -10,6 +10,10 @@ const NAV: { to: string; label: string; exact?: boolean }[] = [
   { to: "/about", label: "About" },
   { to: "/department", label: "Department" },
   { to: "/leadership", label: "Leadership" },
+  { to: "/library", label: "Library" },
+  { to: "/research", label: "Research" },
+  { to: "/events", label: "Events" },
+  { to: "/alumni", label: "Alumni" },
   { to: "/constitution", label: "Constitution" },
 ];
 

@@ -2,7 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
-import { CheckCircle2, Clock, Vote as VoteIcon, Trophy } from "lucide-react";
+import {
+  CheckCircle2,
+  Clock,
+  Vote as VoteIcon,
+  Trophy,
+  BookOpen,
+  FlaskConical,
+  GraduationCap,
+  CalendarDays,
+  Newspaper,
+  Users,
+  ArrowRight,
+} from "lucide-react";
 
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -133,6 +145,36 @@ function Dashboard() {
           </div>
         </div>
       )}
+
+      <div>
+        <h2 className="font-display text-xl font-semibold">Student resources</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Everything the association publishes for members.
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { to: "/library", icon: BookOpen, label: "Digital library", body: "Lecture notes, slides and past questions by level." },
+            { to: "/research", icon: FlaskConical, label: "Research repository", body: "Projects, seminar papers and publications." },
+            { to: "/alumni", icon: GraduationCap, label: "Alumni network", body: "Graduates, achievements and newsletters." },
+            { to: "/events", icon: CalendarDays, label: "Events & activities", body: "Outreaches, seminars and congresses." },
+            { to: "/leadership", icon: Users, label: "Leadership", body: "Executive, legislative and electoral councils." },
+            { to: "/constitution", icon: Newspaper, label: "Constitution", body: "Read the association's governing document." },
+          ].map((r) => (
+            <Link
+              key={r.to}
+              to={r.to}
+              className="group rounded-2xl border bg-card p-5 shadow-soft transition-colors hover:border-brand/40"
+            >
+              <r.icon className="h-5 w-5 text-brand" />
+              <p className="mt-4 font-medium">{r.label}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{r.body}</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand">
+                Open <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
 
     </div>
   );
