@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, Flag } from "lucide-react";
+import { CheckCircle2, Flag, ArrowRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { SiteShell, PageHero, Section } from "@/components/site-shell";
 import {
   NAPHS,
@@ -102,6 +103,28 @@ function AboutPage() {
           ))}
         </ul>
       </Section>
+      <Section
+        muted
+        eyebrow="Leadership"
+        title="Meet the people leading NAPHS"
+        description="Executive Council, Legislative Council and the Independent Electoral Committee for the current session."
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link
+            to="/leadership"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            View our leadership <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            to="/elections"
+            className="inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-medium hover:bg-muted"
+          >
+            NAPHSIEC election portal <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </Section>
+
     </SiteShell>
   );
 }

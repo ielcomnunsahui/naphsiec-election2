@@ -10,12 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ResearchRouteImport } from './routes/research'
 import { Route as NaphsiecControlRouteImport } from './routes/naphsiec-control'
+import { Route as NaphsExecControlRouteImport } from './routes/naphs-exec-control'
+import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LeadershipRouteImport } from './routes/leadership'
+import { Route as EventsRouteImport } from './routes/events'
 import { Route as ElectionsRouteImport } from './routes/elections'
 import { Route as DepartmentRouteImport } from './routes/department'
 import { Route as ConstitutionRouteImport } from './routes/constitution'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AlumniRouteImport } from './routes/alumni'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
@@ -49,14 +54,34 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResearchRoute = ResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NaphsiecControlRoute = NaphsiecControlRouteImport.update({
   id: '/naphsiec-control',
   path: '/naphsiec-control',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NaphsExecControlRoute = NaphsExecControlRouteImport.update({
+  id: '/naphs-exec-control',
+  path: '/naphs-exec-control',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LeadershipRoute = LeadershipRouteImport.update({
   id: '/leadership',
   path: '/leadership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ElectionsRoute = ElectionsRouteImport.update({
@@ -77,6 +102,11 @@ const ConstitutionRoute = ConstitutionRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlumniRoute = AlumniRouteImport.update({
+  id: '/alumni',
+  path: '/alumni',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -233,12 +263,17 @@ const ApiPublicPhotoSplatRoute = ApiPublicPhotoSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/alumni': typeof AlumniRoute
   '/auth': typeof AuthRoute
   '/constitution': typeof ConstitutionRoute
   '/department': typeof DepartmentRoute
   '/elections': typeof ElectionsRoute
+  '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
+  '/library': typeof LibraryRoute
+  '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
+  '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -268,12 +303,17 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/alumni': typeof AlumniRoute
   '/auth': typeof AuthRoute
   '/constitution': typeof ConstitutionRoute
   '/department': typeof DepartmentRoute
   '/elections': typeof ElectionsRoute
+  '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
+  '/library': typeof LibraryRoute
+  '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
+  '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/results': typeof AuthenticatedResultsRoute
@@ -303,12 +343,17 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/alumni': typeof AlumniRoute
   '/auth': typeof AuthRoute
   '/constitution': typeof ConstitutionRoute
   '/department': typeof DepartmentRoute
   '/elections': typeof ElectionsRoute
+  '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
+  '/library': typeof LibraryRoute
+  '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
+  '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -340,12 +385,17 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/alumni'
     | '/auth'
     | '/constitution'
     | '/department'
     | '/elections'
+    | '/events'
     | '/leadership'
+    | '/library'
+    | '/naphs-exec-control'
     | '/naphsiec-control'
+    | '/research'
     | '/reset-password'
     | '/admin'
     | '/dashboard'
@@ -375,12 +425,17 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/alumni'
     | '/auth'
     | '/constitution'
     | '/department'
     | '/elections'
+    | '/events'
     | '/leadership'
+    | '/library'
+    | '/naphs-exec-control'
     | '/naphsiec-control'
+    | '/research'
     | '/reset-password'
     | '/dashboard'
     | '/results'
@@ -409,12 +464,17 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/alumni'
     | '/auth'
     | '/constitution'
     | '/department'
     | '/elections'
+    | '/events'
     | '/leadership'
+    | '/library'
+    | '/naphs-exec-control'
     | '/naphsiec-control'
+    | '/research'
     | '/reset-password'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
@@ -446,12 +506,17 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AlumniRoute: typeof AlumniRoute
   AuthRoute: typeof AuthRoute
   ConstitutionRoute: typeof ConstitutionRoute
   DepartmentRoute: typeof DepartmentRoute
   ElectionsRoute: typeof ElectionsRoute
+  EventsRoute: typeof EventsRoute
   LeadershipRoute: typeof LeadershipRoute
+  LibraryRoute: typeof LibraryRoute
+  NaphsExecControlRoute: typeof NaphsExecControlRoute
   NaphsiecControlRoute: typeof NaphsiecControlRoute
+  ResearchRoute: typeof ResearchRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   PublicResultsElectionIdRoute: typeof PublicResultsElectionIdRoute
   ApiPublicPhotoSplatRoute: typeof ApiPublicPhotoSplatRoute
@@ -466,6 +531,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/research': {
+      id: '/research'
+      path: '/research'
+      fullPath: '/research'
+      preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/naphsiec-control': {
       id: '/naphsiec-control'
       path: '/naphsiec-control'
@@ -473,11 +545,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NaphsiecControlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/naphs-exec-control': {
+      id: '/naphs-exec-control'
+      path: '/naphs-exec-control'
+      fullPath: '/naphs-exec-control'
+      preLoaderRoute: typeof NaphsExecControlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/leadership': {
       id: '/leadership'
       path: '/leadership'
       fullPath: '/leadership'
       preLoaderRoute: typeof LeadershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/elections': {
@@ -506,6 +599,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alumni': {
+      id: '/alumni'
+      path: '/alumni'
+      fullPath: '/alumni'
+      preLoaderRoute: typeof AlumniRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -789,12 +889,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AlumniRoute: AlumniRoute,
   AuthRoute: AuthRoute,
   ConstitutionRoute: ConstitutionRoute,
   DepartmentRoute: DepartmentRoute,
   ElectionsRoute: ElectionsRoute,
+  EventsRoute: EventsRoute,
   LeadershipRoute: LeadershipRoute,
+  LibraryRoute: LibraryRoute,
+  NaphsExecControlRoute: NaphsExecControlRoute,
   NaphsiecControlRoute: NaphsiecControlRoute,
+  ResearchRoute: ResearchRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   PublicResultsElectionIdRoute: PublicResultsElectionIdRoute,
   ApiPublicPhotoSplatRoute: ApiPublicPhotoSplatRoute,

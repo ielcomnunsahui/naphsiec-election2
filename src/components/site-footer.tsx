@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin } from "lucide-react";
-import logoAsset from "@/assets/naphs-logo.png.asset.json";
+import logoUrl from "@/assets/naphs-logo.png";
 
-const sealUrl = logoAsset.url;
+const sealUrl = logoUrl;
 import { NAPHS } from "@/data/naphs-content";
 
 export function SiteFooter() {

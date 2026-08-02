@@ -1,15 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, Vote } from "lucide-react";
-import logoAsset from "@/assets/naphs-logo.png.asset.json";
+import logoUrl from "@/assets/naphs-logo.png";
 
-const sealUrl = logoAsset.url;
+const sealUrl = logoUrl;
 
 const NAV: { to: string; label: string; exact?: boolean }[] = [
   { to: "/", label: "Home", exact: true },
   { to: "/about", label: "About" },
   { to: "/department", label: "Department" },
   { to: "/leadership", label: "Leadership" },
+  { to: "/library", label: "Library" },
+  { to: "/research", label: "Research" },
+  { to: "/events", label: "Events" },
+  { to: "/alumni", label: "Alumni" },
   { to: "/constitution", label: "Constitution" },
 ];
 
