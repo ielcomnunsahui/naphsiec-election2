@@ -3,9 +3,9 @@ import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import { ShieldCheck, Vote, BarChart3, Lock, ArrowRight, Clock, Trophy } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
-import logoAsset from "@/assets/naphs-logo.png.asset.json";
+import logoUrl from "@/assets/naphs-logo.png";
 
-const sealUrl = logoAsset.url;
+const sealUrl = logoUrl;
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
