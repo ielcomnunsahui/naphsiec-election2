@@ -14,6 +14,7 @@ import { Route as ResearchRouteImport } from './routes/research'
 import { Route as NaphsiecControlRouteImport } from './routes/naphsiec-control'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LeadershipRouteImport } from './routes/leadership'
+import { Route as EventsRouteImport } from './routes/events'
 import { Route as ElectionsRouteImport } from './routes/elections'
 import { Route as DepartmentRouteImport } from './routes/department'
 import { Route as ConstitutionRouteImport } from './routes/constitution'
@@ -69,6 +70,11 @@ const LibraryRoute = LibraryRouteImport.update({
 const LeadershipRoute = LeadershipRouteImport.update({
   id: '/leadership',
   path: '/leadership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ElectionsRoute = ElectionsRouteImport.update({
@@ -249,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/constitution': typeof ConstitutionRoute
   '/department': typeof DepartmentRoute
   '/elections': typeof ElectionsRoute
+  '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
@@ -286,6 +293,7 @@ export interface FileRoutesByTo {
   '/constitution': typeof ConstitutionRoute
   '/department': typeof DepartmentRoute
   '/elections': typeof ElectionsRoute
+  '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
@@ -323,6 +331,7 @@ export interface FileRoutesById {
   '/constitution': typeof ConstitutionRoute
   '/department': typeof DepartmentRoute
   '/elections': typeof ElectionsRoute
+  '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
@@ -362,6 +371,7 @@ export interface FileRouteTypes {
     | '/constitution'
     | '/department'
     | '/elections'
+    | '/events'
     | '/leadership'
     | '/library'
     | '/naphsiec-control'
@@ -399,6 +409,7 @@ export interface FileRouteTypes {
     | '/constitution'
     | '/department'
     | '/elections'
+    | '/events'
     | '/leadership'
     | '/library'
     | '/naphsiec-control'
@@ -435,6 +446,7 @@ export interface FileRouteTypes {
     | '/constitution'
     | '/department'
     | '/elections'
+    | '/events'
     | '/leadership'
     | '/library'
     | '/naphsiec-control'
@@ -474,6 +486,7 @@ export interface RootRouteChildren {
   ConstitutionRoute: typeof ConstitutionRoute
   DepartmentRoute: typeof DepartmentRoute
   ElectionsRoute: typeof ElectionsRoute
+  EventsRoute: typeof EventsRoute
   LeadershipRoute: typeof LeadershipRoute
   LibraryRoute: typeof LibraryRoute
   NaphsiecControlRoute: typeof NaphsiecControlRoute
@@ -518,6 +531,13 @@ declare module '@tanstack/react-router' {
       path: '/leadership'
       fullPath: '/leadership'
       preLoaderRoute: typeof LeadershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/elections': {
@@ -833,6 +853,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConstitutionRoute: ConstitutionRoute,
   DepartmentRoute: DepartmentRoute,
   ElectionsRoute: ElectionsRoute,
+  EventsRoute: EventsRoute,
   LeadershipRoute: LeadershipRoute,
   LibraryRoute: LibraryRoute,
   NaphsiecControlRoute: NaphsiecControlRoute,
