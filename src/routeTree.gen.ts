@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ResearchRouteImport } from './routes/research'
 import { Route as NaphsiecControlRouteImport } from './routes/naphsiec-control'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LeadershipRouteImport } from './routes/leadership'
@@ -48,6 +49,11 @@ import { Route as ApiPublicPhotoSplatRouteImport } from './routes/api/public/pho
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchRoute = ResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NaphsiecControlRoute = NaphsiecControlRouteImport.update({
@@ -246,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
+  '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -282,6 +289,7 @@ export interface FileRoutesByTo {
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
+  '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/results': typeof AuthenticatedResultsRoute
@@ -318,6 +326,7 @@ export interface FileRoutesById {
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
+  '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -356,6 +365,7 @@ export interface FileRouteTypes {
     | '/leadership'
     | '/library'
     | '/naphsiec-control'
+    | '/research'
     | '/reset-password'
     | '/admin'
     | '/dashboard'
@@ -392,6 +402,7 @@ export interface FileRouteTypes {
     | '/leadership'
     | '/library'
     | '/naphsiec-control'
+    | '/research'
     | '/reset-password'
     | '/dashboard'
     | '/results'
@@ -427,6 +438,7 @@ export interface FileRouteTypes {
     | '/leadership'
     | '/library'
     | '/naphsiec-control'
+    | '/research'
     | '/reset-password'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
@@ -465,6 +477,7 @@ export interface RootRouteChildren {
   LeadershipRoute: typeof LeadershipRoute
   LibraryRoute: typeof LibraryRoute
   NaphsiecControlRoute: typeof NaphsiecControlRoute
+  ResearchRoute: typeof ResearchRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   PublicResultsElectionIdRoute: typeof PublicResultsElectionIdRoute
   ApiPublicPhotoSplatRoute: typeof ApiPublicPhotoSplatRoute
@@ -477,6 +490,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research': {
+      id: '/research'
+      path: '/research'
+      fullPath: '/research'
+      preLoaderRoute: typeof ResearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/naphsiec-control': {
@@ -816,6 +836,7 @@ const rootRouteChildren: RootRouteChildren = {
   LeadershipRoute: LeadershipRoute,
   LibraryRoute: LibraryRoute,
   NaphsiecControlRoute: NaphsiecControlRoute,
+  ResearchRoute: ResearchRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   PublicResultsElectionIdRoute: PublicResultsElectionIdRoute,
   ApiPublicPhotoSplatRoute: ApiPublicPhotoSplatRoute,
