@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as NaphsiecControlRouteImport } from './routes/naphsiec-control'
+import { Route as NaphsExecControlRouteImport } from './routes/naphs-exec-control'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as EventsRouteImport } from './routes/events'
@@ -61,6 +62,11 @@ const ResearchRoute = ResearchRouteImport.update({
 const NaphsiecControlRoute = NaphsiecControlRouteImport.update({
   id: '/naphsiec-control',
   path: '/naphsiec-control',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NaphsExecControlRoute = NaphsExecControlRouteImport.update({
+  id: '/naphs-exec-control',
+  path: '/naphs-exec-control',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibraryRoute = LibraryRouteImport.update({
@@ -265,6 +271,7 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
+  '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
   '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -304,6 +311,7 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
+  '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
   '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -343,6 +351,7 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
+  '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
   '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -384,6 +393,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/leadership'
     | '/library'
+    | '/naphs-exec-control'
     | '/naphsiec-control'
     | '/research'
     | '/reset-password'
@@ -423,6 +433,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/leadership'
     | '/library'
+    | '/naphs-exec-control'
     | '/naphsiec-control'
     | '/research'
     | '/reset-password'
@@ -461,6 +472,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/leadership'
     | '/library'
+    | '/naphs-exec-control'
     | '/naphsiec-control'
     | '/research'
     | '/reset-password'
@@ -502,6 +514,7 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   LeadershipRoute: typeof LeadershipRoute
   LibraryRoute: typeof LibraryRoute
+  NaphsExecControlRoute: typeof NaphsExecControlRoute
   NaphsiecControlRoute: typeof NaphsiecControlRoute
   ResearchRoute: typeof ResearchRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -530,6 +543,13 @@ declare module '@tanstack/react-router' {
       path: '/naphsiec-control'
       fullPath: '/naphsiec-control'
       preLoaderRoute: typeof NaphsiecControlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/naphs-exec-control': {
+      id: '/naphs-exec-control'
+      path: '/naphs-exec-control'
+      fullPath: '/naphs-exec-control'
+      preLoaderRoute: typeof NaphsExecControlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library': {
@@ -877,6 +897,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   LeadershipRoute: LeadershipRoute,
   LibraryRoute: LibraryRoute,
+  NaphsExecControlRoute: NaphsExecControlRoute,
   NaphsiecControlRoute: NaphsiecControlRoute,
   ResearchRoute: ResearchRoute,
   ResetPasswordRoute: ResetPasswordRoute,
