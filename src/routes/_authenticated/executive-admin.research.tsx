@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_authenticated/executive-admin/research")
         { name: "supervisor", label: "Supervisor" },
         { name: "session_label", label: "Session" },
         { name: "category", label: "Category", placeholder: "Project" },
-        { name: "file_url", label: "File URL", colSpan: 2 },
+        { name: "file_url", label: "File", type: "file" as const, folder: "research" },
         { name: "abstract", label: "Abstract", type: "textarea" },
       ]}
       columns={[

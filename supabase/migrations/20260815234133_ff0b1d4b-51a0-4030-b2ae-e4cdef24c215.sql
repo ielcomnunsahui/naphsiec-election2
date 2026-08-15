@@ -1,0 +1,4 @@
+CREATE POLICY "portal_media_read" ON storage.objects FOR SELECT USING (bucket_id = 'portal-media');
+CREATE POLICY "portal_media_manager_write" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'portal-media' AND public.can_manage_content(auth.uid()));
+CREATE POLICY "portal_media_manager_update" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'portal-media' AND public.can_manage_content(auth.uid())) WITH CHECK (bucket_id = 'portal-media' AND public.can_manage_content(auth.uid()));
+CREATE POLICY "portal_media_manager_delete" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'portal-media' AND public.can_manage_content(auth.uid()));

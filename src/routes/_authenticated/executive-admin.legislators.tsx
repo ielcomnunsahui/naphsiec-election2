@@ -16,11 +16,12 @@ export const Route = createFileRoute("/_authenticated/executive-admin/legislator
         { name: "session_label", label: "Session" },
         { name: "level", label: "Level" },
         { name: "email", label: "Email" },
-        { name: "photo_url", label: "Photo URL", colSpan: 2 },
+        { name: "photo_url", label: "Photo", type: "image" as const, folder: "legislators" },
         { name: "display_order", label: "Display order", type: "number" },
         { name: "bio", label: "Bio", type: "textarea" },
       ]}
       columns={[
+        { name: "photo_url", label: "Photo", type: "image" as const },
         { name: "full_name", label: "Name" },
         { name: "role_title", label: "Role" },
         { name: "category", label: "Category" },
