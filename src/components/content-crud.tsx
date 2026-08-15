@@ -372,13 +372,29 @@ export function ContentCrud({
               <tr key={String(r.id)} className="border-t align-top">
                 {columns.map((c) => (
                   <td key={c.name} className="max-w-[22rem] px-4 py-3">
-                    {typeof r[c.name] === "boolean"
-                      ? r[c.name]
-                        ? "Yes"
-                        : "No"
-                      : (r[c.name] as string) || "—"}
+                    {c.type === "image" ? (
+                      r[c.name] ? (
+                        <img
+                          src={r[c.name] as string}
+                          alt=""
+                          loading="lazy"
+                          className="h-10 w-10 rounded-full object-cover"
+                        />
+                      ) : (
+                        <span className="text-muted-foreground">—</span>
+                      )
+                    ) : typeof r[c.name] === "boolean" ? (
+                      r[c.name] ? (
+                        "Yes"
+                      ) : (
+                        "No"
+                      )
+                    ) : (
+                      (r[c.name] as string) || "—"
+                    )}
                   </td>
                 ))}
+
                 <td className="whitespace-nowrap px-4 py-3 text-right">
                   <button
                     type="button"
