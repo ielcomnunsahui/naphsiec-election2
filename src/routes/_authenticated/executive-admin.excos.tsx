@@ -14,6 +14,7 @@ const FIELDS = [
 ];
 
 const COLUMNS = [
+  { name: "photo_url", label: "Photo", type: "image" as const },
   { name: "full_name", label: "Name" },
   { name: "role_title", label: "Role" },
   { name: "category", label: "Category" },

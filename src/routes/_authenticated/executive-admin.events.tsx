@@ -19,6 +19,7 @@ export const Route = createFileRoute("/_authenticated/executive-admin/events")({
         { name: "description", label: "Description", type: "textarea" },
       ]}
       columns={[
+        { name: "cover_url", label: "Cover", type: "image" as const },
         { name: "title", label: "Title" },
         { name: "category", label: "Category" },
         { name: "venue", label: "Venue" },

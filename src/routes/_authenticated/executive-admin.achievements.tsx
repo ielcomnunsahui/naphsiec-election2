@@ -15,6 +15,7 @@ export const Route = createFileRoute("/_authenticated/executive-admin/achievemen
         { name: "description", label: "Description", type: "textarea" },
       ]}
       columns={[
+        { name: "image_url", label: "Image", type: "image" as const },
         { name: "title", label: "Title" },
         { name: "year", label: "Year" },
         { name: "category", label: "Category" },

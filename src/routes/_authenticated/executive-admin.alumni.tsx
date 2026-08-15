@@ -16,6 +16,7 @@ export const Route = createFileRoute("/_authenticated/executive-admin/alumni")({
         { name: "note", label: "Note", type: "textarea" },
       ]}
       columns={[
+        { name: "photo_url", label: "Photo", type: "image" as const },
         { name: "full_name", label: "Name" },
         { name: "graduation_year", label: "Year" },
         { name: "position", label: "Position" },
