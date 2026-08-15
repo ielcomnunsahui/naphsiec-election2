@@ -185,7 +185,7 @@ export function ContentCrud({
   fields: CrudField[];
   orderBy?: string;
   ascending?: boolean;
-  columns: { name: string; label: string }[];
+  columns: { name: string; label: string; type?: "image" }[];
 }) {
   const qc = useQueryClient();
   const [draft, setDraft] = useState<Row | null>(null);
