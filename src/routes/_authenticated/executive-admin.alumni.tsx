@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_authenticated/executive-admin/alumni")({
         { name: "graduation_year", label: "Graduation year", placeholder: "2023" },
         { name: "position", label: "Position" },
         { name: "organization", label: "Organisation" },
-        { name: "photo_url", label: "Photo URL", colSpan: 2 },
+        { name: "photo_url", label: "Photo", type: "image" as const, folder: "alumni" },
         { name: "note", label: "Note", type: "textarea" },
       ]}
       columns={[

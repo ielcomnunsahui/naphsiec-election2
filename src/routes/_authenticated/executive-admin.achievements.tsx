@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_authenticated/executive-admin/achievemen
         { name: "title", label: "Title", required: true, colSpan: 2 },
         { name: "year", label: "Year", placeholder: "2025" },
         { name: "category", label: "Category", placeholder: "Award" },
-        { name: "image_url", label: "Image URL", colSpan: 2 },
+        { name: "image_url", label: "Image", type: "image" as const, folder: "achievements" },
         { name: "description", label: "Description", type: "textarea" },
       ]}
       columns={[

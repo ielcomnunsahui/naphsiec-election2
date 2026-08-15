@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/executive-admin/events")({
         { name: "venue", label: "Venue" },
         { name: "start_at", label: "Starts", type: "datetime" },
         { name: "end_at", label: "Ends", type: "datetime" },
-        { name: "cover_url", label: "Cover image URL" },
+        { name: "cover_url", label: "Cover image", type: "image" as const, folder: "events" },
         { name: "is_published", label: "Published", type: "boolean" },
         { name: "description", label: "Description", type: "textarea" },
       ]}

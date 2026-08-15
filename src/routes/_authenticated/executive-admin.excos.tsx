@@ -8,7 +8,7 @@ const FIELDS = [
   { name: "session_label", label: "Session", placeholder: "2025/2026" },
   { name: "level", label: "Level", placeholder: "400" },
   { name: "email", label: "Email" },
-  { name: "photo_url", label: "Photo URL", colSpan: 2 as const },
+  { name: "photo_url", label: "Photo", type: "image" as const, folder: "executives" },
   { name: "display_order", label: "Display order", type: "number" as const },
   { name: "bio", label: "Bio", type: "textarea" as const },
 ];
