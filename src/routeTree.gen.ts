@@ -48,6 +48,7 @@ import { Route as AuthenticatedAdminElectionsRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminCandidatesRouteImport } from './routes/_authenticated/admin.candidates'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
 import { Route as ApiPublicPhotoSplatRouteImport } from './routes/api/public/photo.$'
+import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media.$'
 
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
@@ -259,6 +260,11 @@ const ApiPublicPhotoSplatRoute = ApiPublicPhotoSplatRouteImport.update({
   path: '/api/public/photo/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
+  id: '/api/public/media/$',
+  path: '/api/public/media/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -298,6 +304,7 @@ export interface FileRoutesByFullPath {
   '/executive-admin/sessions': typeof AuthenticatedExecutiveAdminSessionsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/executive-admin/': typeof AuthenticatedExecutiveAdminIndexRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/photo/$': typeof ApiPublicPhotoSplatRoute
 }
 export interface FileRoutesByTo {
@@ -336,6 +343,7 @@ export interface FileRoutesByTo {
   '/executive-admin/sessions': typeof AuthenticatedExecutiveAdminSessionsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/executive-admin': typeof AuthenticatedExecutiveAdminIndexRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/photo/$': typeof ApiPublicPhotoSplatRoute
 }
 export interface FileRoutesById {
@@ -378,6 +386,7 @@ export interface FileRoutesById {
   '/_authenticated/executive-admin/sessions': typeof AuthenticatedExecutiveAdminSessionsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/executive-admin/': typeof AuthenticatedExecutiveAdminIndexRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/photo/$': typeof ApiPublicPhotoSplatRoute
 }
 export interface FileRouteTypes {
@@ -420,6 +429,7 @@ export interface FileRouteTypes {
     | '/executive-admin/sessions'
     | '/admin/'
     | '/executive-admin/'
+    | '/api/public/media/$'
     | '/api/public/photo/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -458,6 +468,7 @@ export interface FileRouteTypes {
     | '/executive-admin/sessions'
     | '/admin'
     | '/executive-admin'
+    | '/api/public/media/$'
     | '/api/public/photo/$'
   id:
     | '__root__'
@@ -499,6 +510,7 @@ export interface FileRouteTypes {
     | '/_authenticated/executive-admin/sessions'
     | '/_authenticated/admin/'
     | '/_authenticated/executive-admin/'
+    | '/api/public/media/$'
     | '/api/public/photo/$'
   fileRoutesById: FileRoutesById
 }
@@ -519,6 +531,7 @@ export interface RootRouteChildren {
   ResearchRoute: typeof ResearchRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   PublicResultsElectionIdRoute: typeof PublicResultsElectionIdRoute
+  ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
   ApiPublicPhotoSplatRoute: typeof ApiPublicPhotoSplatRoute
 }
 
@@ -797,6 +810,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPhotoSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/media/$': {
+      id: '/api/public/media/$'
+      path: '/api/public/media/$'
+      fullPath: '/api/public/media/$'
+      preLoaderRoute: typeof ApiPublicMediaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -902,6 +922,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchRoute: ResearchRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   PublicResultsElectionIdRoute: PublicResultsElectionIdRoute,
+  ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
   ApiPublicPhotoSplatRoute: ApiPublicPhotoSplatRoute,
 }
 export const routeTree = rootRouteImport
