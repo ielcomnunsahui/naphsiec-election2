@@ -275,14 +275,22 @@ export function ContentCrud({
               <label
                 key={f.name}
                 className={`flex flex-col gap-1.5 text-sm ${
-                  f.type === "textarea" || f.colSpan === 2 ? "sm:col-span-2" : ""
+                  f.type === "textarea" || f.type === "image" || f.type === "file" || f.colSpan === 2
+                    ? "sm:col-span-2"
+                    : ""
                 }`}
               >
                 <span className="font-medium">
                   {f.label}
                   {f.required && <span className="text-destructive"> *</span>}
                 </span>
-                {f.type === "textarea" ? (
+                {f.type === "image" || f.type === "file" ? (
+                  <MediaField
+                    field={f}
+                    value={String(draft[f.name] ?? "")}
+                    onChange={(v) => setDraft({ ...draft, [f.name]: v })}
+                  />
+                ) : f.type === "textarea" ? (
                   <textarea
                     rows={3}
                     required={f.required}
@@ -292,6 +300,7 @@ export function ContentCrud({
                     className="rounded-md border bg-background px-3 py-2 outline-none focus:ring-2 focus:ring-ring"
                   />
                 ) : f.type === "boolean" ? (
+
                   <input
                     type="checkbox"
                     checked={!!draft[f.name]}
