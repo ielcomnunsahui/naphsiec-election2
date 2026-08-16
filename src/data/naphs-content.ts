@@ -1,3 +1,8 @@
+import usmanPhoto from "@/assets/president-usman-hassan.jpg";
+import abbakajaPhoto from "@/assets/president-abbakaja-baba-mallam.jpg";
+import halimaPhoto from "@/assets/president-halima-ojirobe.jpg";
+import ukashaPhoto from "@/assets/president-ukasha-sahabi-bala.jpg";
+
 // Placeholder NAPHS content. Replaced by Executive Admin-managed data in a later phase.
 
 export const NAPHS = {
@@ -342,11 +347,6 @@ export const CONSTITUTION = [
 // ---------------------------------------------------------------------------
 // Founding history and administration archive
 // ---------------------------------------------------------------------------
-
-import usmanPhoto from "@/assets/president-usman-hassan.jpg";
-import abbakajaPhoto from "@/assets/president-abbakaja-baba-mallam.jpg";
-import halimaPhoto from "@/assets/president-halima-ojirobe.jpg";
-import ukashaPhoto from "@/assets/president-ukasha-sahabi-bala.jpg";
 
 export const FOUNDING_STORY = [
   "Al-Hikmah University commenced the Bachelor of Science (B.Sc.) in Public Health programme in 2018. At that time, there was no departmental association for Public Health students.",
