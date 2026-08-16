@@ -10,6 +10,8 @@ import {
   OBJECTIVES,
   HISTORY,
   ACHIEVEMENTS,
+  FOUNDING_STORY,
+  DIGITAL_CREDIT,
 } from "@/data/naphs-content";
 
 export const Route = createFileRoute("/about")({
@@ -78,6 +80,26 @@ function AboutPage() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section
+        title="How NAPHS began"
+        description="The origin of the Al-Hikmah University Chapter, in its own words."
+      >
+        <div className="space-y-4 rounded-2xl border bg-card p-6 shadow-soft md:p-8">
+          {FOUNDING_STORY.map((p) => (
+            <p key={p} className="text-sm leading-relaxed text-muted-foreground md:text-base">
+              {p}
+            </p>
+          ))}
+        </div>
+        <div className="mt-6 rounded-2xl border border-gold/40 bg-gold/10 p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+            {DIGITAL_CREDIT.administration} · {DIGITAL_CREDIT.session}
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">{DIGITAL_CREDIT.body}</p>
+          <p className="mt-3 text-sm font-medium">{DIGITAL_CREDIT.president}, President</p>
+        </div>
       </Section>
 
       <Section muted title="Our timeline" description="Milestones in the life of the chapter.">
