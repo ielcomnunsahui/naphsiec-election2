@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteShell, PageHero, Section, PersonCard } from "@/components/site-shell";
+import { Quote, Trophy } from "lucide-react";
+import { SiteShell, PageHero, Section, PersonCard, Reveal } from "@/components/site-shell";
 import {
   CURRENT_SESSION,
   EXECUTIVE_COUNCIL,
@@ -7,7 +8,9 @@ import {
   ELECTORAL_COMMITTEE,
   PAST_PRESIDENTS,
   PAST_SENATE_PRESIDENTS,
+  PAST_ADMINISTRATIONS,
 } from "@/data/naphs-content";
+
 
 export const Route = createFileRoute("/leadership")({
   head: () => ({
