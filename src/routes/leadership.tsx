@@ -126,7 +126,7 @@ function LeadershipPage() {
       </Section>
 
 
-      <Section title="Past senate presidents">
+      <Section muted title="Past senate presidents">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PAST_SENATE_PRESIDENTS.map((p, i) => (
             <PersonCard key={i} name={p.name} role={p.role} session={p.session} />
