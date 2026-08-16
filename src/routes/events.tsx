@@ -70,7 +70,16 @@ function EventGrid({ items }: { items: EventRow[] }) {
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {items.map((e, i) => (
         <Reveal key={e.id} delay={Math.min(i, 6) * 0.05}>
-          <article className="flex h-full flex-col rounded-2xl border bg-card p-6 shadow-soft">
+          <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-soft">
+            {e.cover_url ? (
+              <img
+                src={e.cover_url}
+                alt={e.title}
+                loading="lazy"
+                className="h-40 w-full object-cover"
+              />
+            ) : null}
+            <div className="flex flex-1 flex-col p-6">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <CalendarDays className="h-3.5 w-3.5 text-brand" />
               {e.start_at
@@ -91,6 +100,7 @@ function EventGrid({ items }: { items: EventRow[] }) {
                 <MapPin className="h-3.5 w-3.5" /> {e.venue}
               </p>
             )}
+            </div>
           </article>
         </Reveal>
       ))}
