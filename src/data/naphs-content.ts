@@ -116,7 +116,19 @@ export const NON_ACADEMIC_STAFF: Person[] = [
   { name: "Placeholder Name", role: "Administrative Officer" },
 ];
 
-export const CURRENT_SESSION = "2025/2026";
+/**
+ * Academic session label, rolling over automatically on 30 October each year.
+ * Before 30 October the session is (year-1)/year; from 30 October it is year/(year+1).
+ */
+export function academicSessionLabel(now: Date = new Date()) {
+  const year = now.getFullYear();
+  const rollover = new Date(year, 9, 30); // 30 October
+  const start = now >= rollover ? year : year - 1;
+  return `${start}/${start + 1}`;
+}
+
+export const CURRENT_SESSION = academicSessionLabel();
+
 
 export const EXECUTIVE_COUNCIL: Person[] = [
   { name: "Placeholder Name", role: "President", session: CURRENT_SESSION },
