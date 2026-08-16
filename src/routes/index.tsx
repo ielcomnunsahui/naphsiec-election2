@@ -38,6 +38,8 @@ import {
   VISION,
   DEPARTMENT_OVERVIEW,
   CURRENT_SESSION,
+  DIGITAL_CREDIT,
+  PAST_ADMINISTRATIONS,
 } from "@/data/naphs-content";
 
 export const Route = createFileRoute("/")({
@@ -112,6 +114,9 @@ function HomePage() {
   });
 
   const sessionLabel = session ?? CURRENT_SESSION;
+  const ukLeader =
+    PAST_ADMINISTRATIONS.find((a) => a.session === DIGITAL_CREDIT.session) ??
+    PAST_ADMINISTRATIONS[PAST_ADMINISTRATIONS.length - 1]!;
 
   return (
     <SiteShell>
@@ -254,6 +259,40 @@ function HomePage() {
         </div>
       </Section>
 
+      {/* Digital ecosystem credit */}
+      <Section
+        eyebrow="Digital ecosystem"
+        title={`Delivered by the ${DIGITAL_CREDIT.administration}`}
+        description={DIGITAL_CREDIT.body}
+      >
+        <Reveal>
+          <div className="grid gap-6 rounded-3xl border bg-card p-6 shadow-soft sm:grid-cols-[auto_1fr] sm:p-8">
+            <img
+              src={ukLeader.photo}
+              alt={`${ukLeader.name}, President, ${ukLeader.session} session`}
+              loading="lazy"
+              className="mx-auto h-32 w-32 rounded-2xl object-cover ring-4 ring-gold/30 sm:mx-0"
+            />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+                {DIGITAL_CREDIT.session} session
+              </p>
+              <h3 className="mt-2 font-display text-lg font-semibold">{DIGITAL_CREDIT.president}</h3>
+              <p className="text-sm text-muted-foreground">
+                President, NAPHS Al-Hikmah University Chapter
+              </p>
+              <p className="mt-4 text-sm text-muted-foreground">{ukLeader.summary}</p>
+              <Link
+                to="/leadership"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
+              >
+                See every administration and its legacy <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
+
       {/* Department */}
       <Section
         muted
@@ -299,6 +338,7 @@ function HomePage() {
                   name={p.full_name}
                   role={p.role_title}
                   session={p.session_label ?? undefined}
+                  photoUrl={p.photo_url}
                 />
               </Reveal>
             ))}
@@ -565,11 +605,9 @@ function ElectionNotice({ stage }: { stage: Stage | null | undefined }) {
       label: "Voting has concluded",
       detail: "Results will be announced shortly",
     },
-    results: {
-      label: "Results published",
-      detail: stage.election_title ?? "Election results available",
-    },
   };
+  // Published results are intentionally not surfaced in the hero notice.
+  if (stage.stage === "results") return null;
   const c = copy[stage.stage];
   if (!c) return null;
 
@@ -579,11 +617,7 @@ function ElectionNotice({ stage }: { stage: Stage | null | undefined }) {
       className="inline-flex flex-col items-start gap-1.5 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm transition-colors hover:bg-gold/15"
     >
       <span className="inline-flex items-center gap-2 font-medium text-gold">
-        {stage.stage === "results" ? (
-          <Trophy className="h-4 w-4" />
-        ) : (
-          <Clock className="h-4 w-4" />
-        )}
+        <Clock className="h-4 w-4" />
         {c.label}
       </span>
       <span className="text-xs text-primary-foreground/75">{c.detail}</span>

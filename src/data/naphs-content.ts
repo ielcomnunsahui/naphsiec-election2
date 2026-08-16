@@ -1,3 +1,8 @@
+import usmanPhoto from "@/assets/president-usman-hassan.jpg";
+import abbakajaPhoto from "@/assets/president-abbakaja-baba-mallam.jpg";
+import halimaPhoto from "@/assets/president-halima-ojirobe.jpg";
+import ukashaPhoto from "@/assets/president-ukasha-sahabi-bala.jpg";
+
 // Placeholder NAPHS content. Replaced by Executive Admin-managed data in a later phase.
 
 export const NAPHS = {
@@ -116,7 +121,19 @@ export const NON_ACADEMIC_STAFF: Person[] = [
   { name: "Placeholder Name", role: "Administrative Officer" },
 ];
 
-export const CURRENT_SESSION = "2025/2026";
+/**
+ * Academic session label, rolling over automatically on 30 October each year.
+ * Before 30 October the session is (year-1)/year; from 30 October it is year/(year+1).
+ */
+export function academicSessionLabel(now: Date = new Date()) {
+  const year = now.getFullYear();
+  const rollover = new Date(year, 9, 30); // 30 October
+  const start = now >= rollover ? year : year - 1;
+  return `${start}/${start + 1}`;
+}
+
+export const CURRENT_SESSION = academicSessionLabel();
+
 
 export const EXECUTIVE_COUNCIL: Person[] = [
   { name: "Placeholder Name", role: "President", session: CURRENT_SESSION },
@@ -324,5 +341,106 @@ export const CONSTITUTION = [
       "Any proposal to amend this constitution shall be submitted in writing to the Legislative Council.",
       "An amendment shall be effective only when passed by a two-thirds majority of the General Assembly and ratified by the departmental authority.",
     ],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Founding history and administration archive
+// ---------------------------------------------------------------------------
+
+export const FOUNDING_STORY = [
+  "Al-Hikmah University commenced the Bachelor of Science (B.Sc.) in Public Health programme in 2018. At that time, there was no departmental association for Public Health students.",
+  "In 2021 the Nigerian Association of Public Health Students (NAPHS), Al-Hikmah University Chapter, was established — with the pioneer 400 level class numbering only five students.",
+  "The first President of the association was Rahamatu Emoga, a Direct Entry student appointed by the then Head of Department, Dr. Abdulsamad, who served for one semester. Usman Mahmoud Hassan was subsequently elected and served as the second President, and the first elected President, during the 2021/2022 academic session.",
+];
+
+export const DIGITAL_CREDIT = {
+  administration: "UK-led Administration",
+  president: "Ukasha Sahabi Bala (Uk.)",
+  session: "2025/2026",
+  body: "The NAPHS Digital Ecosystem — including the NAPHSIEC electronic voting system — was pioneered and delivered by the UK-led administration of the 2025/2026 session.",
+};
+
+export type Administration = {
+  name: string;
+  role: string;
+  session: string;
+  photo: string;
+  summary: string;
+  achievements: string[];
+  statement?: string;
+};
+
+export const PAST_ADMINISTRATIONS: Administration[] = [
+  {
+    name: "Usman Mahmoud Hassan",
+    role: "President (Founder)",
+    session: "2021/2022",
+    photo: usmanPhoto,
+    summary:
+      "Recognised as the founder of NAPHS at Al-Hikmah University. Began as the first Vice President in 2021 and, after the one-semester appointed tenure of Rahamatu Emoga, assumed office as the second President — and the first elected President to fully lead and build the association.",
+    achievements: [
+      "Drafted and implemented the first NAPHS Constitution, which guided the association from inception.",
+      "Opened the official Wema Bank account, which remains the association's official account to date.",
+      "Designed and produced the first official executive identification tags.",
+      "Organised and hosted the first official NAPHS event in the history of the association.",
+      "Completed the first official registration and documentation of NAPHS with Al-Hikmah University.",
+      "Introduced the departmental association levy with an organised payment and receipt system.",
+      "Established administrative structures and operational procedures for sustainability.",
+      "Connected the chapter with the regional and national NAPHS bodies.",
+    ],
+    statement:
+      "Serving as President and contributing to the establishment and growth of NAPHS remains one of the most fulfilling experiences of my university life. I am grateful to Allah for the opportunity to lay a solid foundation upon which successive administrations have continued to build.",
+  },
+  {
+    name: "Abbakaka Baba-mallam",
+    role: "President",
+    session: "2023/2024",
+    photo: abbakajaPhoto,
+    summary:
+      "A tenure committed to academic excellence, student engagement and public health advocacy.",
+    achievements: [
+      "Organised the first-ever Public Health Festival, creating a platform for networking and showcasing public health.",
+      "Led a Drug Awareness Campaign on the dangers of substance abuse and healthy lifestyle choices.",
+      "Introduced the Inter-Level Debate Competition to foster critical thinking and healthy competition.",
+      "Championed the Dean's Cup victory for the department through leadership, motivation and support.",
+    ],
+  },
+  {
+    name: "Ojirobe Halima Eneze",
+    role: "President",
+    session: "2024/2025",
+    photo: halimaPhoto,
+    summary:
+      "Focused on skills empowerment, academic support and departmental identity.",
+    achievements: [
+      "Organised a two-day free vocational training on scented candle making, perfume production and liquid soap formulation, with certificates of completion.",
+      "Provided monetary support to students and stationery supplies to the department and each level.",
+      "Hosted the annual inter-level debate competition.",
+      "Launched the first-ever departmental jersey of the association for sports activities.",
+      "Held an orientation programme for freshers and returning students alongside the NAPHS 5th Anniversary.",
+    ],
+  },
+  {
+    name: "Ukasha Sahabi Bala (Uk.)",
+    role: "President",
+    session: "2025/2026",
+    photo: ukashaPhoto,
+    summary:
+      "Previously Vice President in the 2024/2025 session. The UK-led administration pioneered the digitalisation of the association, delivering the NAPHS electoral site and the wider NAPHS Digital Ecosystem.",
+    achievements: [
+      "Organised a free trade exhibition during Public Health Week for students to showcase businesses, talents and entrepreneurial skills.",
+      "Provided two printers and essential office stationery to improve administrative efficiency.",
+      "Organised a comprehensive student orientation programme alongside a World Cancer Day awareness campaign.",
+      "Facilitated free handouts and reading materials for students.",
+      "Organised free tutorial sessions for 100 and 200 level students.",
+      "Pioneered the establishment of the NAPHS electoral site, digitalising the electoral process.",
+      "Conducted the first NAPHS election under the new electoral system — free, fair, transparent and credible.",
+      "Organised a departmental friendly football match to promote unity and teamwork.",
+      "Organised the NAPHS HUI vs NAPHS KWASU friendly football match, strengthening inter-institutional collaboration.",
+      "Established a Student Disciplinary Committee to promote discipline and accountability.",
+    ],
+    statement:
+      "The 2025/2026 administration was committed to promoting academic excellence, student welfare, transparency, discipline, innovation, unity and professional development. These achievements reflect the administration's dedication to creating a stronger and more organised NAPHS Al-Hikmah University Chapter.",
   },
 ];

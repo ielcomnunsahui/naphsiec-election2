@@ -102,11 +102,13 @@ export function PersonCard({
   role,
   session,
   bio,
+  photoUrl,
 }: {
   name: string;
   role: string;
   session?: string;
   bio?: string;
+  photoUrl?: string | null;
 }) {
   const initials = name
     .split(" ")
@@ -117,14 +119,24 @@ export function PersonCard({
   return (
     <div className="rounded-2xl border bg-card p-5 transition-shadow hover:shadow-md">
       <div className="flex min-w-0 items-center gap-3">
-        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand/10 font-display text-sm font-semibold text-brand">
-          {initials || "?"}
-        </div>
+        {photoUrl ? (
+          <img
+            src={photoUrl}
+            alt={`${name} — ${role}`}
+            loading="lazy"
+            className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-brand/20"
+          />
+        ) : (
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand/10 font-display text-sm font-semibold text-brand">
+            {initials || "?"}
+          </div>
+        )}
         <div className="min-w-0">
           <p className="truncate font-medium">{name}</p>
           <p className="truncate text-xs text-muted-foreground">{role}</p>
         </div>
       </div>
+
       {session && (
         <p className="mt-4 inline-flex rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
           {session} session

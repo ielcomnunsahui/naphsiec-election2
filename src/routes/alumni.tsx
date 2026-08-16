@@ -69,6 +69,7 @@ function AlumniPage() {
                       .join(" · ") || "Alumnus"
                   }
                   bio={a.note ?? undefined}
+                  photoUrl={a.photo_url}
                 />
               </Reveal>
             ))}
@@ -86,7 +87,15 @@ function AlumniPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {achievements.map((h, i) => (
               <Reveal key={h.id} delay={Math.min(i, 6) * 0.05}>
-                <div className="h-full rounded-2xl border bg-card p-5 shadow-soft">
+                <div className="h-full overflow-hidden rounded-2xl border bg-card p-5 shadow-soft">
+                  {h.image_url ? (
+                    <img
+                      src={h.image_url}
+                      alt={h.title}
+                      loading="lazy"
+                      className="mb-4 h-32 w-full rounded-xl object-cover"
+                    />
+                  ) : null}
                   <Trophy className="h-5 w-5 text-gold" />
                   <p className="mt-4 font-medium">{h.title}</p>
                   {h.year && <p className="mt-1 text-xs text-brand">{h.year}</p>}
