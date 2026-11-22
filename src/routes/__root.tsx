@@ -68,7 +68,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       <div className="flex min-h-dvh items-center justify-center bg-background p-6">
         <div className="max-w-md text-center">
           <h1 className="font-display text-xl">Something went wrong</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{error.message}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{error instanceof Error ? error.message : String(error)}</p>
           <button
             onClick={reset}
             className="mt-6 rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground"
