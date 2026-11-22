@@ -44,6 +44,7 @@ const TABS: { to: string; label: string; exact?: boolean }[] = [
   { to: "/executive-admin/events", label: "Events" },
   { to: "/executive-admin/alumni", label: "Alumni" },
   { to: "/executive-admin/achievements", label: "Achievements" },
+  { to: "/executive-admin/marketplace", label: "Marketplace" },
 ];
 
 function ExecutiveAdminLayout() {

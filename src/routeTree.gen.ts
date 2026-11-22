@@ -9,105 +9,56 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as ResearchRouteImport } from './routes/research'
-import { Route as NaphsiecControlRouteImport } from './routes/naphsiec-control'
-import { Route as NaphsExecControlRouteImport } from './routes/naphs-exec-control'
-import { Route as LibraryRouteImport } from './routes/library'
-import { Route as LeadershipRouteImport } from './routes/leadership'
-import { Route as EventsRouteImport } from './routes/events'
-import { Route as ElectionsRouteImport } from './routes/elections'
-import { Route as DepartmentRouteImport } from './routes/department'
-import { Route as ConstitutionRouteImport } from './routes/constitution'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AlumniRouteImport } from './routes/alumni'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PublicResultsElectionIdRouteImport } from './routes/public-results.$electionId'
-import { Route as AuthenticatedVoteRouteImport } from './routes/_authenticated/vote'
-import { Route as AuthenticatedResultsRouteImport } from './routes/_authenticated/results'
-import { Route as AuthenticatedExecutiveAdminRouteImport } from './routes/_authenticated/executive-admin'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AlumniRouteImport } from './routes/alumni'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ConstitutionRouteImport } from './routes/constitution'
+import { Route as DepartmentRouteImport } from './routes/department'
+import { Route as ElectionsRouteImport } from './routes/elections'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as LeadershipRouteImport } from './routes/leadership'
+import { Route as LibraryRouteImport } from './routes/library'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as NaphsExecControlRouteImport } from './routes/naphs-exec-control'
+import { Route as NaphsiecControlRouteImport } from './routes/naphsiec-control'
+import { Route as ResearchRouteImport } from './routes/research'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
-import { Route as AuthenticatedExecutiveAdminIndexRouteImport } from './routes/_authenticated/executive-admin.index'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedExecutiveAdminRouteImport } from './routes/_authenticated/executive-admin'
+import { Route as AuthenticatedResultsRouteImport } from './routes/_authenticated/results'
+import { Route as AuthenticatedVoteRouteImport } from './routes/_authenticated/vote'
+import { Route as PublicResultsElectionIdRouteImport } from './routes/public-results.$electionId'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
-import { Route as AuthenticatedExecutiveAdminSessionsRouteImport } from './routes/_authenticated/executive-admin.sessions'
-import { Route as AuthenticatedExecutiveAdminResearchRouteImport } from './routes/_authenticated/executive-admin.research'
-import { Route as AuthenticatedExecutiveAdminNewslettersRouteImport } from './routes/_authenticated/executive-admin.newsletters'
-import { Route as AuthenticatedExecutiveAdminLibraryRouteImport } from './routes/_authenticated/executive-admin.library'
-import { Route as AuthenticatedExecutiveAdminLegislatorsRouteImport } from './routes/_authenticated/executive-admin.legislators'
-import { Route as AuthenticatedExecutiveAdminExcosRouteImport } from './routes/_authenticated/executive-admin.excos'
-import { Route as AuthenticatedExecutiveAdminEventsRouteImport } from './routes/_authenticated/executive-admin.events'
-import { Route as AuthenticatedExecutiveAdminAlumniRouteImport } from './routes/_authenticated/executive-admin.alumni'
-import { Route as AuthenticatedExecutiveAdminAchievementsRouteImport } from './routes/_authenticated/executive-admin.achievements'
-import { Route as AuthenticatedAdminVotersRouteImport } from './routes/_authenticated/admin.voters'
-import { Route as AuthenticatedAdminRegisteredRouteImport } from './routes/_authenticated/admin.registered'
-import { Route as AuthenticatedAdminReceiptsRouteImport } from './routes/_authenticated/admin.receipts'
-import { Route as AuthenticatedAdminElectionsRouteImport } from './routes/_authenticated/admin.elections'
-import { Route as AuthenticatedAdminCandidatesRouteImport } from './routes/_authenticated/admin.candidates'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
-import { Route as ApiPublicPhotoSplatRouteImport } from './routes/api/public/photo.$'
+import { Route as AuthenticatedAdminCandidatesRouteImport } from './routes/_authenticated/admin.candidates'
+import { Route as AuthenticatedAdminElectionsRouteImport } from './routes/_authenticated/admin.elections'
+import { Route as AuthenticatedAdminReceiptsRouteImport } from './routes/_authenticated/admin.receipts'
+import { Route as AuthenticatedAdminRegisteredRouteImport } from './routes/_authenticated/admin.registered'
+import { Route as AuthenticatedAdminVotersRouteImport } from './routes/_authenticated/admin.voters'
+import { Route as AuthenticatedExecutiveAdminIndexRouteImport } from './routes/_authenticated/executive-admin.index'
+import { Route as AuthenticatedExecutiveAdminAchievementsRouteImport } from './routes/_authenticated/executive-admin.achievements'
+import { Route as AuthenticatedExecutiveAdminAlumniRouteImport } from './routes/_authenticated/executive-admin.alumni'
+import { Route as AuthenticatedExecutiveAdminEventsRouteImport } from './routes/_authenticated/executive-admin.events'
+import { Route as AuthenticatedExecutiveAdminExcosRouteImport } from './routes/_authenticated/executive-admin.excos'
+import { Route as AuthenticatedExecutiveAdminLegislatorsRouteImport } from './routes/_authenticated/executive-admin.legislators'
+import { Route as AuthenticatedExecutiveAdminLibraryRouteImport } from './routes/_authenticated/executive-admin.library'
+import { Route as AuthenticatedExecutiveAdminMarketplaceRouteImport } from './routes/_authenticated/executive-admin.marketplace'
+import { Route as AuthenticatedExecutiveAdminNewslettersRouteImport } from './routes/_authenticated/executive-admin.newsletters'
+import { Route as AuthenticatedExecutiveAdminResearchRouteImport } from './routes/_authenticated/executive-admin.research'
+import { Route as AuthenticatedExecutiveAdminSessionsRouteImport } from './routes/_authenticated/executive-admin.sessions'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media.$'
+import { Route as ApiPublicPhotoSplatRouteImport } from './routes/api/public/photo.$'
 
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResearchRoute = ResearchRouteImport.update({
-  id: '/research',
-  path: '/research',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NaphsiecControlRoute = NaphsiecControlRouteImport.update({
-  id: '/naphsiec-control',
-  path: '/naphsiec-control',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NaphsExecControlRoute = NaphsExecControlRouteImport.update({
-  id: '/naphs-exec-control',
-  path: '/naphs-exec-control',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LibraryRoute = LibraryRouteImport.update({
-  id: '/library',
-  path: '/library',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LeadershipRoute = LeadershipRouteImport.update({
-  id: '/leadership',
-  path: '/leadership',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EventsRoute = EventsRouteImport.update({
-  id: '/events',
-  path: '/events',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ElectionsRoute = ElectionsRouteImport.update({
-  id: '/elections',
-  path: '/elections',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DepartmentRoute = DepartmentRouteImport.update({
-  id: '/department',
-  path: '/department',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConstitutionRoute = ConstitutionRouteImport.update({
-  id: '/constitution',
-  path: '/constitution',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AlumniRoute = AlumniRouteImport.update({
-  id: '/alumni',
-  path: '/alumni',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -115,28 +66,79 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AlumniRoute = AlumniRouteImport.update({
+  id: '/alumni',
+  path: '/alumni',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PublicResultsElectionIdRoute = PublicResultsElectionIdRouteImport.update({
-  id: '/public-results/$electionId',
-  path: '/public-results/$electionId',
+const ConstitutionRoute = ConstitutionRouteImport.update({
+  id: '/constitution',
+  path: '/constitution',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedVoteRoute = AuthenticatedVoteRouteImport.update({
-  id: '/vote',
-  path: '/vote',
+const DepartmentRoute = DepartmentRouteImport.update({
+  id: '/department',
+  path: '/department',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElectionsRoute = ElectionsRouteImport.update({
+  id: '/elections',
+  path: '/elections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeadershipRoute = LeadershipRouteImport.update({
+  id: '/leadership',
+  path: '/leadership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NaphsExecControlRoute = NaphsExecControlRouteImport.update({
+  id: '/naphs-exec-control',
+  path: '/naphs-exec-control',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NaphsiecControlRoute = NaphsiecControlRouteImport.update({
+  id: '/naphsiec-control',
+  path: '/naphsiec-control',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchRoute = ResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedResultsRoute = AuthenticatedResultsRouteImport.update({
-  id: '/results',
-  path: '/results',
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedExecutiveAdminRoute =
@@ -145,97 +147,35 @@ const AuthenticatedExecutiveAdminRoute =
     path: '/executive-admin',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const AuthenticatedResultsRoute = AuthenticatedResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const AuthenticatedVoteRoute = AuthenticatedVoteRouteImport.update({
+  id: '/vote',
+  path: '/vote',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedExecutiveAdminIndexRoute =
-  AuthenticatedExecutiveAdminIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
-  } as any)
+const PublicResultsElectionIdRoute = PublicResultsElectionIdRouteImport.update({
+  id: '/public-results/$electionId',
+  path: '/public-results/$electionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AuthenticatedExecutiveAdminSessionsRoute =
-  AuthenticatedExecutiveAdminSessionsRouteImport.update({
-    id: '/sessions',
-    path: '/sessions',
-    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
-  } as any)
-const AuthenticatedExecutiveAdminResearchRoute =
-  AuthenticatedExecutiveAdminResearchRouteImport.update({
-    id: '/research',
-    path: '/research',
-    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
-  } as any)
-const AuthenticatedExecutiveAdminNewslettersRoute =
-  AuthenticatedExecutiveAdminNewslettersRouteImport.update({
-    id: '/newsletters',
-    path: '/newsletters',
-    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
-  } as any)
-const AuthenticatedExecutiveAdminLibraryRoute =
-  AuthenticatedExecutiveAdminLibraryRouteImport.update({
-    id: '/library',
-    path: '/library',
-    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
-  } as any)
-const AuthenticatedExecutiveAdminLegislatorsRoute =
-  AuthenticatedExecutiveAdminLegislatorsRouteImport.update({
-    id: '/legislators',
-    path: '/legislators',
-    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
-  } as any)
-const AuthenticatedExecutiveAdminExcosRoute =
-  AuthenticatedExecutiveAdminExcosRouteImport.update({
-    id: '/excos',
-    path: '/excos',
-    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
-  } as any)
-const AuthenticatedExecutiveAdminEventsRoute =
-  AuthenticatedExecutiveAdminEventsRouteImport.update({
-    id: '/events',
-    path: '/events',
-    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
-  } as any)
-const AuthenticatedExecutiveAdminAlumniRoute =
-  AuthenticatedExecutiveAdminAlumniRouteImport.update({
-    id: '/alumni',
-    path: '/alumni',
-    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
-  } as any)
-const AuthenticatedExecutiveAdminAchievementsRoute =
-  AuthenticatedExecutiveAdminAchievementsRouteImport.update({
-    id: '/achievements',
-    path: '/achievements',
-    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
-  } as any)
-const AuthenticatedAdminVotersRoute =
-  AuthenticatedAdminVotersRouteImport.update({
-    id: '/voters',
-    path: '/voters',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminRegisteredRoute =
-  AuthenticatedAdminRegisteredRouteImport.update({
-    id: '/registered',
-    path: '/registered',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminReceiptsRoute =
-  AuthenticatedAdminReceiptsRouteImport.update({
-    id: '/receipts',
-    path: '/receipts',
+const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminCandidatesRoute =
+  AuthenticatedAdminCandidatesRouteImport.update({
+    id: '/candidates',
+    path: '/candidates',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminElectionsRoute =
@@ -244,25 +184,98 @@ const AuthenticatedAdminElectionsRoute =
     path: '/elections',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminCandidatesRoute =
-  AuthenticatedAdminCandidatesRouteImport.update({
-    id: '/candidates',
-    path: '/candidates',
+const AuthenticatedAdminReceiptsRoute =
+  AuthenticatedAdminReceiptsRouteImport.update({
+    id: '/receipts',
+    path: '/receipts',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
-  id: '/audit',
-  path: '/audit',
-  getParentRoute: () => AuthenticatedAdminRoute,
+const AuthenticatedAdminRegisteredRoute =
+  AuthenticatedAdminRegisteredRouteImport.update({
+    id: '/registered',
+    path: '/registered',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminVotersRoute =
+  AuthenticatedAdminVotersRouteImport.update({
+    id: '/voters',
+    path: '/voters',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminIndexRoute =
+  AuthenticatedExecutiveAdminIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminAchievementsRoute =
+  AuthenticatedExecutiveAdminAchievementsRouteImport.update({
+    id: '/achievements',
+    path: '/achievements',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminAlumniRoute =
+  AuthenticatedExecutiveAdminAlumniRouteImport.update({
+    id: '/alumni',
+    path: '/alumni',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminEventsRoute =
+  AuthenticatedExecutiveAdminEventsRouteImport.update({
+    id: '/events',
+    path: '/events',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminExcosRoute =
+  AuthenticatedExecutiveAdminExcosRouteImport.update({
+    id: '/excos',
+    path: '/excos',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminLegislatorsRoute =
+  AuthenticatedExecutiveAdminLegislatorsRouteImport.update({
+    id: '/legislators',
+    path: '/legislators',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminLibraryRoute =
+  AuthenticatedExecutiveAdminLibraryRouteImport.update({
+    id: '/library',
+    path: '/library',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminMarketplaceRoute =
+  AuthenticatedExecutiveAdminMarketplaceRouteImport.update({
+    id: '/marketplace',
+    path: '/marketplace',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminNewslettersRoute =
+  AuthenticatedExecutiveAdminNewslettersRouteImport.update({
+    id: '/newsletters',
+    path: '/newsletters',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminResearchRoute =
+  AuthenticatedExecutiveAdminResearchRouteImport.update({
+    id: '/research',
+    path: '/research',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const AuthenticatedExecutiveAdminSessionsRoute =
+  AuthenticatedExecutiveAdminSessionsRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => AuthenticatedExecutiveAdminRoute,
+  } as any)
+const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
+  id: '/api/public/media/$',
+  path: '/api/public/media/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPhotoSplatRoute = ApiPublicPhotoSplatRouteImport.update({
   id: '/api/public/photo/$',
   path: '/api/public/photo/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
-  id: '/api/public/media/$',
-  path: '/api/public/media/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -277,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
+  '/marketplace': typeof MarketplaceRoute
   '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
   '/research': typeof ResearchRoute
@@ -299,6 +313,7 @@ export interface FileRoutesByFullPath {
   '/executive-admin/excos': typeof AuthenticatedExecutiveAdminExcosRoute
   '/executive-admin/legislators': typeof AuthenticatedExecutiveAdminLegislatorsRoute
   '/executive-admin/library': typeof AuthenticatedExecutiveAdminLibraryRoute
+  '/executive-admin/marketplace': typeof AuthenticatedExecutiveAdminMarketplaceRoute
   '/executive-admin/newsletters': typeof AuthenticatedExecutiveAdminNewslettersRoute
   '/executive-admin/research': typeof AuthenticatedExecutiveAdminResearchRoute
   '/executive-admin/sessions': typeof AuthenticatedExecutiveAdminSessionsRoute
@@ -318,6 +333,7 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
+  '/marketplace': typeof MarketplaceRoute
   '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
   '/research': typeof ResearchRoute
@@ -338,6 +354,7 @@ export interface FileRoutesByTo {
   '/executive-admin/excos': typeof AuthenticatedExecutiveAdminExcosRoute
   '/executive-admin/legislators': typeof AuthenticatedExecutiveAdminLegislatorsRoute
   '/executive-admin/library': typeof AuthenticatedExecutiveAdminLibraryRoute
+  '/executive-admin/marketplace': typeof AuthenticatedExecutiveAdminMarketplaceRoute
   '/executive-admin/newsletters': typeof AuthenticatedExecutiveAdminNewslettersRoute
   '/executive-admin/research': typeof AuthenticatedExecutiveAdminResearchRoute
   '/executive-admin/sessions': typeof AuthenticatedExecutiveAdminSessionsRoute
@@ -359,6 +376,7 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/leadership': typeof LeadershipRoute
   '/library': typeof LibraryRoute
+  '/marketplace': typeof MarketplaceRoute
   '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
   '/research': typeof ResearchRoute
@@ -381,6 +399,7 @@ export interface FileRoutesById {
   '/_authenticated/executive-admin/excos': typeof AuthenticatedExecutiveAdminExcosRoute
   '/_authenticated/executive-admin/legislators': typeof AuthenticatedExecutiveAdminLegislatorsRoute
   '/_authenticated/executive-admin/library': typeof AuthenticatedExecutiveAdminLibraryRoute
+  '/_authenticated/executive-admin/marketplace': typeof AuthenticatedExecutiveAdminMarketplaceRoute
   '/_authenticated/executive-admin/newsletters': typeof AuthenticatedExecutiveAdminNewslettersRoute
   '/_authenticated/executive-admin/research': typeof AuthenticatedExecutiveAdminResearchRoute
   '/_authenticated/executive-admin/sessions': typeof AuthenticatedExecutiveAdminSessionsRoute
@@ -402,6 +421,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/leadership'
     | '/library'
+    | '/marketplace'
     | '/naphs-exec-control'
     | '/naphsiec-control'
     | '/research'
@@ -424,6 +444,7 @@ export interface FileRouteTypes {
     | '/executive-admin/excos'
     | '/executive-admin/legislators'
     | '/executive-admin/library'
+    | '/executive-admin/marketplace'
     | '/executive-admin/newsletters'
     | '/executive-admin/research'
     | '/executive-admin/sessions'
@@ -443,6 +464,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/leadership'
     | '/library'
+    | '/marketplace'
     | '/naphs-exec-control'
     | '/naphsiec-control'
     | '/research'
@@ -463,6 +485,7 @@ export interface FileRouteTypes {
     | '/executive-admin/excos'
     | '/executive-admin/legislators'
     | '/executive-admin/library'
+    | '/executive-admin/marketplace'
     | '/executive-admin/newsletters'
     | '/executive-admin/research'
     | '/executive-admin/sessions'
@@ -483,6 +506,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/leadership'
     | '/library'
+    | '/marketplace'
     | '/naphs-exec-control'
     | '/naphsiec-control'
     | '/research'
@@ -505,6 +529,7 @@ export interface FileRouteTypes {
     | '/_authenticated/executive-admin/excos'
     | '/_authenticated/executive-admin/legislators'
     | '/_authenticated/executive-admin/library'
+    | '/_authenticated/executive-admin/marketplace'
     | '/_authenticated/executive-admin/newsletters'
     | '/_authenticated/executive-admin/research'
     | '/_authenticated/executive-admin/sessions'
@@ -526,6 +551,7 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   LeadershipRoute: typeof LeadershipRoute
   LibraryRoute: typeof LibraryRoute
+  MarketplaceRoute: typeof MarketplaceRoute
   NaphsExecControlRoute: typeof NaphsExecControlRoute
   NaphsiecControlRoute: typeof NaphsiecControlRoute
   ResearchRoute: typeof ResearchRoute
@@ -537,95 +563,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/research': {
-      id: '/research'
-      path: '/research'
-      fullPath: '/research'
-      preLoaderRoute: typeof ResearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/naphsiec-control': {
-      id: '/naphsiec-control'
-      path: '/naphsiec-control'
-      fullPath: '/naphsiec-control'
-      preLoaderRoute: typeof NaphsiecControlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/naphs-exec-control': {
-      id: '/naphs-exec-control'
-      path: '/naphs-exec-control'
-      fullPath: '/naphs-exec-control'
-      preLoaderRoute: typeof NaphsExecControlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/library': {
-      id: '/library'
-      path: '/library'
-      fullPath: '/library'
-      preLoaderRoute: typeof LibraryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/leadership': {
-      id: '/leadership'
-      path: '/leadership'
-      fullPath: '/leadership'
-      preLoaderRoute: typeof LeadershipRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/events': {
-      id: '/events'
-      path: '/events'
-      fullPath: '/events'
-      preLoaderRoute: typeof EventsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/elections': {
-      id: '/elections'
-      path: '/elections'
-      fullPath: '/elections'
-      preLoaderRoute: typeof ElectionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/department': {
-      id: '/department'
-      path: '/department'
-      fullPath: '/department'
-      preLoaderRoute: typeof DepartmentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/constitution': {
-      id: '/constitution'
-      path: '/constitution'
-      fullPath: '/constitution'
-      preLoaderRoute: typeof ConstitutionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/alumni': {
-      id: '/alumni'
-      path: '/alumni'
-      fullPath: '/alumni'
-      preLoaderRoute: typeof AlumniRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -635,39 +577,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/public-results/$electionId': {
-      id: '/public-results/$electionId'
-      path: '/public-results/$electionId'
-      fullPath: '/public-results/$electionId'
-      preLoaderRoute: typeof PublicResultsElectionIdRouteImport
+    '/alumni': {
+      id: '/alumni'
+      path: '/alumni'
+      fullPath: '/alumni'
+      preLoaderRoute: typeof AlumniRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/vote': {
-      id: '/_authenticated/vote'
-      path: '/vote'
-      fullPath: '/vote'
-      preLoaderRoute: typeof AuthenticatedVoteRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/results': {
-      id: '/_authenticated/results'
-      path: '/results'
-      fullPath: '/results'
-      preLoaderRoute: typeof AuthenticatedResultsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/constitution': {
+      id: '/constitution'
+      path: '/constitution'
+      fullPath: '/constitution'
+      preLoaderRoute: typeof ConstitutionRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/executive-admin': {
-      id: '/_authenticated/executive-admin'
-      path: '/executive-admin'
-      fullPath: '/executive-admin'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminRouteImport
+    '/department': {
+      id: '/department'
+      path: '/department'
+      fullPath: '/department'
+      preLoaderRoute: typeof DepartmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/elections': {
+      id: '/elections'
+      path: '/elections'
+      fullPath: '/elections'
+      preLoaderRoute: typeof ElectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leadership': {
+      id: '/leadership'
+      path: '/leadership'
+      fullPath: '/leadership'
+      preLoaderRoute: typeof LeadershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/naphs-exec-control': {
+      id: '/naphs-exec-control'
+      path: '/naphs-exec-control'
+      fullPath: '/naphs-exec-control'
+      preLoaderRoute: typeof NaphsExecControlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/naphsiec-control': {
+      id: '/naphsiec-control'
+      path: '/naphsiec-control'
+      fullPath: '/naphsiec-control'
+      preLoaderRoute: typeof NaphsiecControlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research': {
+      id: '/research'
+      path: '/research'
+      fullPath: '/research'
+      preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard': {
@@ -677,123 +689,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+    '/_authenticated/executive-admin': {
+      id: '/_authenticated/executive-admin'
+      path: '/executive-admin'
+      fullPath: '/executive-admin'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/executive-admin/': {
-      id: '/_authenticated/executive-admin/'
-      path: '/'
-      fullPath: '/executive-admin/'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminIndexRouteImport
-      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    '/_authenticated/results': {
+      id: '/_authenticated/results'
+      path: '/results'
+      fullPath: '/results'
+      preLoaderRoute: typeof AuthenticatedResultsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/vote': {
+      id: '/_authenticated/vote'
+      path: '/vote'
+      fullPath: '/vote'
+      preLoaderRoute: typeof AuthenticatedVoteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/public-results/$electionId': {
+      id: '/public-results/$electionId'
+      path: '/public-results/$electionId'
+      fullPath: '/public-results/$electionId'
+      preLoaderRoute: typeof PublicResultsElectionIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/executive-admin/sessions': {
-      id: '/_authenticated/executive-admin/sessions'
-      path: '/sessions'
-      fullPath: '/executive-admin/sessions'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminSessionsRouteImport
-      parentRoute: typeof AuthenticatedExecutiveAdminRoute
-    }
-    '/_authenticated/executive-admin/research': {
-      id: '/_authenticated/executive-admin/research'
-      path: '/research'
-      fullPath: '/executive-admin/research'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminResearchRouteImport
-      parentRoute: typeof AuthenticatedExecutiveAdminRoute
-    }
-    '/_authenticated/executive-admin/newsletters': {
-      id: '/_authenticated/executive-admin/newsletters'
-      path: '/newsletters'
-      fullPath: '/executive-admin/newsletters'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminNewslettersRouteImport
-      parentRoute: typeof AuthenticatedExecutiveAdminRoute
-    }
-    '/_authenticated/executive-admin/library': {
-      id: '/_authenticated/executive-admin/library'
-      path: '/library'
-      fullPath: '/executive-admin/library'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminLibraryRouteImport
-      parentRoute: typeof AuthenticatedExecutiveAdminRoute
-    }
-    '/_authenticated/executive-admin/legislators': {
-      id: '/_authenticated/executive-admin/legislators'
-      path: '/legislators'
-      fullPath: '/executive-admin/legislators'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminLegislatorsRouteImport
-      parentRoute: typeof AuthenticatedExecutiveAdminRoute
-    }
-    '/_authenticated/executive-admin/excos': {
-      id: '/_authenticated/executive-admin/excos'
-      path: '/excos'
-      fullPath: '/executive-admin/excos'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminExcosRouteImport
-      parentRoute: typeof AuthenticatedExecutiveAdminRoute
-    }
-    '/_authenticated/executive-admin/events': {
-      id: '/_authenticated/executive-admin/events'
-      path: '/events'
-      fullPath: '/executive-admin/events'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminEventsRouteImport
-      parentRoute: typeof AuthenticatedExecutiveAdminRoute
-    }
-    '/_authenticated/executive-admin/alumni': {
-      id: '/_authenticated/executive-admin/alumni'
-      path: '/alumni'
-      fullPath: '/executive-admin/alumni'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminAlumniRouteImport
-      parentRoute: typeof AuthenticatedExecutiveAdminRoute
-    }
-    '/_authenticated/executive-admin/achievements': {
-      id: '/_authenticated/executive-admin/achievements'
-      path: '/achievements'
-      fullPath: '/executive-admin/achievements'
-      preLoaderRoute: typeof AuthenticatedExecutiveAdminAchievementsRouteImport
-      parentRoute: typeof AuthenticatedExecutiveAdminRoute
-    }
-    '/_authenticated/admin/voters': {
-      id: '/_authenticated/admin/voters'
-      path: '/voters'
-      fullPath: '/admin/voters'
-      preLoaderRoute: typeof AuthenticatedAdminVotersRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/registered': {
-      id: '/_authenticated/admin/registered'
-      path: '/registered'
-      fullPath: '/admin/registered'
-      preLoaderRoute: typeof AuthenticatedAdminRegisteredRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/receipts': {
-      id: '/_authenticated/admin/receipts'
-      path: '/receipts'
-      fullPath: '/admin/receipts'
-      preLoaderRoute: typeof AuthenticatedAdminReceiptsRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/elections': {
-      id: '/_authenticated/admin/elections'
-      path: '/elections'
-      fullPath: '/admin/elections'
-      preLoaderRoute: typeof AuthenticatedAdminElectionsRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/candidates': {
-      id: '/_authenticated/admin/candidates'
-      path: '/candidates'
-      fullPath: '/admin/candidates'
-      preLoaderRoute: typeof AuthenticatedAdminCandidatesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/audit': {
@@ -803,18 +731,130 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAuditRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/api/public/photo/$': {
-      id: '/api/public/photo/$'
-      path: '/api/public/photo/$'
-      fullPath: '/api/public/photo/$'
-      preLoaderRoute: typeof ApiPublicPhotoSplatRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/admin/candidates': {
+      id: '/_authenticated/admin/candidates'
+      path: '/candidates'
+      fullPath: '/admin/candidates'
+      preLoaderRoute: typeof AuthenticatedAdminCandidatesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/elections': {
+      id: '/_authenticated/admin/elections'
+      path: '/elections'
+      fullPath: '/admin/elections'
+      preLoaderRoute: typeof AuthenticatedAdminElectionsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/receipts': {
+      id: '/_authenticated/admin/receipts'
+      path: '/receipts'
+      fullPath: '/admin/receipts'
+      preLoaderRoute: typeof AuthenticatedAdminReceiptsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/registered': {
+      id: '/_authenticated/admin/registered'
+      path: '/registered'
+      fullPath: '/admin/registered'
+      preLoaderRoute: typeof AuthenticatedAdminRegisteredRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/voters': {
+      id: '/_authenticated/admin/voters'
+      path: '/voters'
+      fullPath: '/admin/voters'
+      preLoaderRoute: typeof AuthenticatedAdminVotersRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/executive-admin/': {
+      id: '/_authenticated/executive-admin/'
+      path: '/'
+      fullPath: '/executive-admin/'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/achievements': {
+      id: '/_authenticated/executive-admin/achievements'
+      path: '/achievements'
+      fullPath: '/executive-admin/achievements'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminAchievementsRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/alumni': {
+      id: '/_authenticated/executive-admin/alumni'
+      path: '/alumni'
+      fullPath: '/executive-admin/alumni'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminAlumniRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/events': {
+      id: '/_authenticated/executive-admin/events'
+      path: '/events'
+      fullPath: '/executive-admin/events'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminEventsRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/excos': {
+      id: '/_authenticated/executive-admin/excos'
+      path: '/excos'
+      fullPath: '/executive-admin/excos'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminExcosRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/legislators': {
+      id: '/_authenticated/executive-admin/legislators'
+      path: '/legislators'
+      fullPath: '/executive-admin/legislators'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminLegislatorsRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/library': {
+      id: '/_authenticated/executive-admin/library'
+      path: '/library'
+      fullPath: '/executive-admin/library'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminLibraryRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/marketplace': {
+      id: '/_authenticated/executive-admin/marketplace'
+      path: '/marketplace'
+      fullPath: '/executive-admin/marketplace'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminMarketplaceRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/newsletters': {
+      id: '/_authenticated/executive-admin/newsletters'
+      path: '/newsletters'
+      fullPath: '/executive-admin/newsletters'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminNewslettersRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/research': {
+      id: '/_authenticated/executive-admin/research'
+      path: '/research'
+      fullPath: '/executive-admin/research'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminResearchRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
+    }
+    '/_authenticated/executive-admin/sessions': {
+      id: '/_authenticated/executive-admin/sessions'
+      path: '/sessions'
+      fullPath: '/executive-admin/sessions'
+      preLoaderRoute: typeof AuthenticatedExecutiveAdminSessionsRouteImport
+      parentRoute: typeof AuthenticatedExecutiveAdminRoute
     }
     '/api/public/media/$': {
       id: '/api/public/media/$'
       path: '/api/public/media/$'
       fullPath: '/api/public/media/$'
       preLoaderRoute: typeof ApiPublicMediaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/photo/$': {
+      id: '/api/public/photo/$'
+      path: '/api/public/photo/$'
+      fullPath: '/api/public/photo/$'
+      preLoaderRoute: typeof ApiPublicPhotoSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -850,6 +890,7 @@ interface AuthenticatedExecutiveAdminRouteChildren {
   AuthenticatedExecutiveAdminExcosRoute: typeof AuthenticatedExecutiveAdminExcosRoute
   AuthenticatedExecutiveAdminLegislatorsRoute: typeof AuthenticatedExecutiveAdminLegislatorsRoute
   AuthenticatedExecutiveAdminLibraryRoute: typeof AuthenticatedExecutiveAdminLibraryRoute
+  AuthenticatedExecutiveAdminMarketplaceRoute: typeof AuthenticatedExecutiveAdminMarketplaceRoute
   AuthenticatedExecutiveAdminNewslettersRoute: typeof AuthenticatedExecutiveAdminNewslettersRoute
   AuthenticatedExecutiveAdminResearchRoute: typeof AuthenticatedExecutiveAdminResearchRoute
   AuthenticatedExecutiveAdminSessionsRoute: typeof AuthenticatedExecutiveAdminSessionsRoute
@@ -870,6 +911,8 @@ const AuthenticatedExecutiveAdminRouteChildren: AuthenticatedExecutiveAdminRoute
       AuthenticatedExecutiveAdminLegislatorsRoute,
     AuthenticatedExecutiveAdminLibraryRoute:
       AuthenticatedExecutiveAdminLibraryRoute,
+    AuthenticatedExecutiveAdminMarketplaceRoute:
+      AuthenticatedExecutiveAdminMarketplaceRoute,
     AuthenticatedExecutiveAdminNewslettersRoute:
       AuthenticatedExecutiveAdminNewslettersRoute,
     AuthenticatedExecutiveAdminResearchRoute:
@@ -917,6 +960,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   LeadershipRoute: LeadershipRoute,
   LibraryRoute: LibraryRoute,
+  MarketplaceRoute: MarketplaceRoute,
   NaphsExecControlRoute: NaphsExecControlRoute,
   NaphsiecControlRoute: NaphsiecControlRoute,
   ResearchRoute: ResearchRoute,
