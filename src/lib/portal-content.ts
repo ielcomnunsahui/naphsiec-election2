@@ -44,6 +44,7 @@ export type EventRow = {
   start_at: string | null;
   venue: string | null;
   cover_url: string | null;
+  image_urls: string[] | null;
 };
 
 export type LibraryRow = {

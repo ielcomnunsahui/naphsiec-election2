@@ -4,6 +4,7 @@ import { FileText, Link2, Loader2, Pencil, Plus, Trash2, Upload, X } from "lucid
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadPortalMedia } from "@/lib/media";
+import { driveImageUrl } from "@/lib/marketplace";
 
 export type FieldType =
   | "text"
@@ -13,6 +14,7 @@ export type FieldType =
   | "datetime"
   | "boolean"
   | "image"
+  | "images"
   | "file";
 
 export interface CrudField {
@@ -24,6 +26,8 @@ export interface CrudField {
   colSpan?: 1 | 2;
   /** Storage folder used when uploading for image/file fields. */
   folder?: string;
+  /** Legacy single-image field to read from older records and mirror on save. */
+  legacyField?: string;
 }
 
 /** Upload-or-paste-URL control with live preview, used for images and documents. */
@@ -103,10 +107,11 @@ function MediaField({
         <div className="flex items-center gap-3 rounded-lg border bg-muted/40 p-2">
           {isImage ? (
             <img
-              src={value}
+              src={driveImageUrl(value) ?? value}
               alt="Preview"
               className="h-16 w-16 rounded-md object-cover"
               loading="lazy"
+              referrerPolicy="no-referrer"
             />
           ) : (
             <FileText className="h-6 w-6 text-brand" />
@@ -128,6 +133,147 @@ function MediaField({
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
+      )}
+    </div>
+  );
+}
+
+function MultiImageField({
+  field,
+  value,
+  onChange,
+}: {
+  field: CrudField;
+  value: unknown;
+  onChange: (v: string[]) => void;
+}) {
+  const [mode, setMode] = useState<"upload" | "url">("upload");
+  const [busy, setBusy] = useState(false);
+  const [urlInput, setUrlInput] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const urls = Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+    : [];
+
+  const handleFiles = async (files: FileList | null) => {
+    const selected = Array.from(files ?? []);
+    if (selected.length === 0) return;
+    setBusy(true);
+    try {
+      const uploaded: string[] = [];
+      for (const file of selected) {
+        uploaded.push(await uploadPortalMedia(file, field.folder ?? "general"));
+      }
+      onChange([...urls, ...uploaded]);
+      toast.success(`${uploaded.length} image(s) uploaded`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Upload failed");
+    } finally {
+      setBusy(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  };
+
+  const addUrl = () => {
+    const url = urlInput.trim();
+    if (!url) return;
+    onChange([...urls, url]);
+    setUrlInput("");
+  };
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="inline-flex w-fit rounded-md border p-0.5 text-xs">
+        {(["upload", "url"] as const).map((nextMode) => (
+          <button
+            key={nextMode}
+            type="button"
+            onClick={() => setMode(nextMode)}
+            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-medium ${
+              mode === nextMode ? "bg-brand text-brand-foreground" : "text-muted-foreground"
+            }`}
+          >
+            {nextMode === "upload" ? <Upload className="h-3 w-3" /> : <Link2 className="h-3 w-3" />}
+            {nextMode === "upload" ? "Upload photos" : "Add image URL"}
+          </button>
+        ))}
+      </div>
+
+      {mode === "upload" ? (
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          disabled={busy}
+          onChange={(event) => handleFiles(event.target.files)}
+          className="rounded-md border bg-background px-3 py-2 text-sm file:mr-3 file:rounded file:border-0 file:bg-muted file:px-2 file:py-1 file:text-xs"
+        />
+      ) : (
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <input
+            type="url"
+            value={urlInput}
+            onChange={(event) => setUrlInput(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                addUrl();
+              }
+            }}
+            placeholder="Paste a Google Drive share link or image URL"
+            aria-label="Event image URL"
+            className="min-w-0 flex-1 rounded-md border bg-background px-3 py-2 outline-none focus:ring-2 focus:ring-ring"
+          />
+          <button
+            type="button"
+            onClick={addUrl}
+            disabled={!urlInput.trim()}
+            className="inline-flex items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm font-medium disabled:opacity-50"
+          >
+            <Plus className="h-4 w-4" /> Add URL
+          </button>
+        </div>
+      )}
+
+      {busy && (
+        <p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+          <Loader2 className="h-3 w-3 animate-spin" /> Uploading photos…
+        </p>
+      )}
+
+      {urls.length > 0 && (
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {urls.map((url, index) => (
+            <li key={`${url}-${index}`} className="overflow-hidden rounded-md border bg-muted/40">
+              <img
+                src={driveImageUrl(url) ?? url}
+                alt={`Event image ${index + 1}`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <div className="flex items-center gap-2 p-2">
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="min-w-0 flex-1 truncate text-xs text-brand hover:underline"
+                >
+                  Image {index + 1}
+                </a>
+                <button
+                  type="button"
+                  aria-label={`Remove image ${index + 1}`}
+                  onClick={() => onChange(urls.filter((_, itemIndex) => itemIndex !== index))}
+                  className="rounded p-1 text-muted-foreground hover:bg-muted"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );
@@ -155,7 +301,7 @@ const db = supabase as unknown as {
 
 function emptyDraft(fields: CrudField[]): Row {
   const d: Row = {};
-  for (const f of fields) d[f.name] = f.type === "boolean" ? false : "";
+  for (const f of fields) d[f.name] = f.type === "boolean" ? false : f.type === "images" ? [] : "";
   return d;
 }
 
@@ -164,6 +310,13 @@ function normalize(fields: CrudField[], draft: Row): Row {
   for (const f of fields) {
     const v = draft[f.name];
     if (f.type === "boolean") out[f.name] = !!v;
+    else if (f.type === "images") {
+      const images = Array.isArray(v)
+        ? v.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+        : [];
+      out[f.name] = images;
+      if (f.legacyField) out[f.legacyField] = images[0] ?? null;
+    }
     else if (f.type === "number") out[f.name] = v === "" || v == null ? null : Number(v);
     else out[f.name] = v === "" ? null : v;
   }
@@ -185,7 +338,7 @@ export function ContentCrud({
   fields: CrudField[];
   orderBy?: string;
   ascending?: boolean;
-  columns: { name: string; label: string; type?: "image" }[];
+  columns: { name: string; label: string; type?: "image" | "images"; legacyField?: string }[];
 }) {
   const qc = useQueryClient();
   const [draft, setDraft] = useState<Row | null>(null);
@@ -275,7 +428,7 @@ export function ContentCrud({
               <label
                 key={f.name}
                 className={`flex flex-col gap-1.5 text-sm ${
-                  f.type === "textarea" || f.type === "image" || f.type === "file" || f.colSpan === 2
+                  f.type === "textarea" || f.type === "image" || f.type === "images" || f.type === "file" || f.colSpan === 2
                     ? "sm:col-span-2"
                     : ""
                 }`}
@@ -284,7 +437,13 @@ export function ContentCrud({
                   {f.label}
                   {f.required && <span className="text-destructive"> *</span>}
                 </span>
-                {f.type === "image" || f.type === "file" ? (
+                {f.type === "images" ? (
+                  <MultiImageField
+                    field={f}
+                    value={draft[f.name]}
+                    onChange={(v) => setDraft({ ...draft, [f.name]: v })}
+                  />
+                ) : f.type === "image" || f.type === "file" ? (
                   <MediaField
                     field={f}
                     value={String(draft[f.name] ?? "")}
@@ -370,30 +529,39 @@ export function ContentCrud({
             )}
             {(rows ?? []).map((r) => (
               <tr key={String(r.id)} className="border-t align-top">
-                {columns.map((c) => (
-                  <td key={c.name} className="max-w-[22rem] px-4 py-3">
-                    {c.type === "image" ? (
-                      r[c.name] ? (
-                        <img
-                          src={r[c.name] as string}
-                          alt=""
-                          loading="lazy"
-                          className="h-10 w-10 rounded-full object-cover"
-                        />
+                {columns.map((c) => {
+                  const rawImage = c.type === "image"
+                    ? r[c.name]
+                    : c.type === "images" && Array.isArray(r[c.name])
+                      ? r[c.name][0]
+                      : null;
+                  const imageValue = typeof rawImage === "string"
+                    ? rawImage
+                    : c.legacyField && typeof r[c.legacyField] === "string"
+                      ? r[c.legacyField]
+                      : null;
+                  return (
+                    <td key={c.name} className="max-w-[22rem] px-4 py-3">
+                      {c.type === "image" || c.type === "images" ? (
+                        imageValue ? (
+                          <img
+                            src={driveImageUrl(imageValue) ?? imageValue}
+                            alt=""
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            className="h-10 w-10 rounded-full object-cover"
+                          />
+                        ) : (
+                          <span className="text-muted-foreground">—</span>
+                        )
+                      ) : typeof r[c.name] === "boolean" ? (
+                        r[c.name] ? "Yes" : "No"
                       ) : (
-                        <span className="text-muted-foreground">—</span>
-                      )
-                    ) : typeof r[c.name] === "boolean" ? (
-                      r[c.name] ? (
-                        "Yes"
-                      ) : (
-                        "No"
-                      )
-                    ) : (
-                      (r[c.name] as string) || "—"
-                    )}
-                  </td>
-                ))}
+                        (r[c.name] as string) || "—"
+                      )}
+                    </td>
+                  );
+                })}
 
                 <td className="whitespace-nowrap px-4 py-3 text-right">
                   <button
@@ -401,7 +569,12 @@ export function ContentCrud({
                     aria-label="Edit"
                     onClick={() => {
                       const next = emptyDraft(fields);
-                      for (const f of fields) next[f.name] = r[f.name] ?? next[f.name];
+                      for (const f of fields) {
+                        const existing = r[f.name] ?? next[f.name];
+                        next[f.name] = f.type === "images" && Array.isArray(existing) && existing.length === 0 && f.legacyField && typeof r[f.legacyField] === "string"
+                          ? [r[f.legacyField]]
+                          : existing;
+                      }
                       setEditingId(String(r.id));
                       setDraft(next);
                     }}

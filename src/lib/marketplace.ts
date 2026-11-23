@@ -1,8 +1,18 @@
-/** Turns a Google Drive share link into a direct image URL; other URLs pass through. */
+/** Turns common Google Drive share links into embeddable image URLs. */
 export function driveImageUrl(url: string | null | undefined): string | null {
   if (!url) return null;
-  const m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
-  return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : url;
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname !== "drive.google.com" && !parsed.hostname.endsWith(".drive.google.com")) {
+      return url;
+    }
+    const fileId = parsed.pathname.match(/\/file\/d\/([^/]+)/)?.[1] ?? parsed.searchParams.get("id");
+    return fileId
+      ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w1000`
+      : url;
+  } catch {
+    return url;
+  }
 }
 
 /** Final price after a percentage discount, rounded to 2dp. */

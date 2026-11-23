@@ -10,6 +10,12 @@ describe("marketplace", () => {
     expect(driveImageUrl("https://drive.google.com/file/d/abc_123/view?usp=sharing")).toBe(
       "https://drive.google.com/thumbnail?id=abc_123&sz=w1000",
     );
+    expect(driveImageUrl("https://drive.google.com/open?id=drive-file_456&usp=sharing")).toBe(
+      "https://drive.google.com/thumbnail?id=drive-file_456&sz=w1000",
+    );
+    expect(driveImageUrl("https://drive.google.com/uc?export=download&id=download_789")).toBe(
+      "https://drive.google.com/thumbnail?id=download_789&sz=w1000",
+    );
     expect(driveImageUrl("https://x.com/a.jpg")).toBe("https://x.com/a.jpg");
   });
 });

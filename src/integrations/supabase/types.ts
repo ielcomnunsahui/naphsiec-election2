@@ -327,6 +327,7 @@ export type Database = {
           description: string | null
           end_at: string | null
           id: string
+          image_urls: string[]
           is_published: boolean
           start_at: string | null
           title: string
@@ -340,6 +341,7 @@ export type Database = {
           description?: string | null
           end_at?: string | null
           id?: string
+          image_urls?: string[]
           is_published?: boolean
           start_at?: string | null
           title: string
@@ -353,6 +355,7 @@ export type Database = {
           description?: string | null
           end_at?: string | null
           id?: string
+          image_urls?: string[]
           is_published?: boolean
           start_at?: string | null
           title?: string
