@@ -530,15 +530,17 @@ export function ContentCrud({
             {(rows ?? []).map((r) => (
               <tr key={String(r.id)} className="border-t align-top">
                 {columns.map((c) => {
+                  const columnValue = r[c.name];
+                  const legacyValue = c.legacyField ? r[c.legacyField] : null;
                   const rawImage = c.type === "image"
-                    ? r[c.name]
-                    : c.type === "images" && Array.isArray(r[c.name])
-                      ? r[c.name][0]
+                    ? columnValue
+                    : c.type === "images" && Array.isArray(columnValue) && typeof columnValue[0] === "string"
+                      ? columnValue[0]
                       : null;
                   const imageValue = typeof rawImage === "string"
                     ? rawImage
-                    : c.legacyField && typeof r[c.legacyField] === "string"
-                      ? r[c.legacyField]
+                    : typeof legacyValue === "string"
+                      ? legacyValue
                       : null;
                   return (
                     <td key={c.name} className="max-w-[22rem] px-4 py-3">

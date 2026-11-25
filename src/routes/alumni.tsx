@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { GraduationCap, Trophy, Newspaper, ExternalLink } from "lucide-react";
 import { SiteShell, PageHero, Section, EmptyState, PersonCard, Reveal } from "@/components/site-shell";
+import { driveImageUrl } from "@/lib/marketplace";
 import {
   fetchList,
   type AlumniRow,
@@ -90,10 +91,11 @@ function AlumniPage() {
                 <div className="h-full overflow-hidden rounded-2xl border bg-card p-5 shadow-soft">
                   {h.image_url ? (
                     <img
-                      src={h.image_url}
+                      src={driveImageUrl(h.image_url) ?? h.image_url}
                       alt={h.title}
                       loading="lazy"
                       className="mb-4 h-32 w-full rounded-xl object-cover"
+                      referrerPolicy="no-referrer"
                     />
                   ) : null}
                   <Trophy className="h-5 w-5 text-gold" />

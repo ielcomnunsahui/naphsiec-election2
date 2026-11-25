@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
+import { driveImageUrl } from "@/lib/marketplace";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 
@@ -121,10 +122,11 @@ export function PersonCard({
       <div className="flex min-w-0 items-center gap-3">
         {photoUrl ? (
           <img
-            src={photoUrl}
+            src={driveImageUrl(photoUrl) ?? photoUrl}
             alt={`${name} — ${role}`}
             loading="lazy"
             className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-brand/20"
+            referrerPolicy="no-referrer"
           />
         ) : (
           <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand/10 font-display text-sm font-semibold text-brand">
