@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadPortalMedia } from "@/lib/media";
 import { driveImageUrl } from "@/lib/marketplace";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export type FieldType =
   | "text"
@@ -13,6 +14,7 @@ export type FieldType =
   | "date"
   | "datetime"
   | "boolean"
+  | "select"
   | "image"
   | "images"
   | "file";
@@ -28,6 +30,14 @@ export interface CrudField {
   folder?: string;
   /** Legacy single-image field to read from older records and mirror on save. */
   legacyField?: string;
+  options?: ReadonlyArray<{ value: string; label: string }>;
+  optionsSource?: {
+    table: string;
+    valueColumn: string;
+    labelColumn: string;
+    orderBy?: string;
+    ascending?: boolean;
+  };
 }
 
 /** Upload-or-paste-URL control with live preview, used for images and documents. */
@@ -323,6 +333,57 @@ function normalize(fields: CrudField[], draft: Row): Row {
   return out;
 }
 
+function SelectFieldControl({
+  field,
+  value,
+  onChange,
+}: {
+  field: CrudField;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const source = field.optionsSource;
+  const { data: sourcedOptions = [] } = useQuery({
+    queryKey: ["content-field-options", source?.table, source?.valueColumn, source?.labelColumn, source?.orderBy],
+    enabled: Boolean(source),
+    queryFn: async () => {
+      if (!source) return [];
+      const { data, error } = await db
+        .from(source.table)
+        .select("*")
+        .order(source.orderBy ?? source.labelColumn, { ascending: source.ascending ?? true });
+      if (error) throw new Error(error.message);
+      return (data ?? []).flatMap((row) => {
+        const optionValue = row[source.valueColumn];
+        const label = row[source.labelColumn];
+        return typeof optionValue === "string" && optionValue.length > 0
+          ? [{ value: optionValue, label: typeof label === "string" ? label : optionValue }]
+          : [];
+      });
+    },
+  });
+
+  const options = [...(field.options ?? []), ...sourcedOptions];
+  if (value && !options.some((option) => option.value === value)) {
+    options.push({ value, label: value });
+  }
+
+  return (
+    <Select value={value} onValueChange={onChange} required={field.required ?? false}>
+      <SelectTrigger aria-label={field.label}>
+        <SelectValue placeholder={`Choose ${field.label.toLowerCase()}`} />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
 export function ContentCrud({
   table,
   title,
@@ -448,6 +509,12 @@ export function ContentCrud({
                     field={f}
                     value={String(draft[f.name] ?? "")}
                     onChange={(v) => setDraft({ ...draft, [f.name]: v })}
+                  />
+                ) : f.type === "select" ? (
+                  <SelectFieldControl
+                    field={f}
+                    value={String(draft[f.name] ?? "")}
+                    onChange={(value) => setDraft({ ...draft, [f.name]: value })}
                   />
                 ) : f.type === "textarea" ? (
                   <textarea

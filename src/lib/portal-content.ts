@@ -35,6 +35,32 @@ export type ExecutiveRow = {
   bio: string | null;
   display_order: number;
 };
+export type LeadershipCategory = "executive" | "legislative" | "electoral";
+
+export const LEADERSHIP_CATEGORY_OPTIONS: { value: LeadershipCategory; label: string }[] = [
+  { value: "executive", label: "Executive Council" },
+  { value: "legislative", label: "Legislative Council" },
+  { value: "electoral", label: "Electoral Committee (NAPHSIEC)" },
+];
+
+export function normalizeLeadershipCategory(value: unknown): LeadershipCategory | null {
+  if (typeof value !== "string") return null;
+  const category = value
+    .trim()
+    .toLowerCase()
+    .replace(/\s*\([^)]*\)$/, "")
+    .replace(/[ _-]+/g, " ");
+  if (["executive", "executive council", "exco", "executives"].includes(category)) {
+    return "executive";
+  }
+  if (["legislative", "legislative council", "legislator", "legislators", "senate"].includes(category)) {
+    return "legislative";
+  }
+  if (["electoral", "electoral committee", "independent electoral committee", "naphsiec"].includes(category)) {
+    return "electoral";
+  }
+  return null;
+}
 
 export type EventRow = {
   id: string;

@@ -1,27 +1,36 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { useState } from "react";
 import {
   ArrowRight,
+  ArrowUpRight,
   Vote,
   BookOpen,
   FlaskConical,
-  Newspaper,
   Users,
-  CalendarDays,
   GraduationCap,
-  ShieldCheck,
-  Clock,
-  Trophy,
   Building2,
   Sparkles,
+  Menu,
+  X,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import logoUrl from "@/assets/naphs-logo.png";
+import homeHeroAsset from "@/assets/naphs-home-hero.jpg";
 
 const sealUrl = logoUrl;
-import { SiteShell, Section, PersonCard, Reveal } from "@/components/site-shell";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SiteFooter } from "@/components/site-footer";
+import {
+  IntroSection,
+  FeaturesSection,
+  ExecutivesPreview,
+  SessionCountdown,
+  EventsPreview,
+  NewsletterPreview,
+  OfficialLinks,
+  CTASection,
+} from "@/components/home/home-sections";
+import { Section, PersonCard, Reveal } from "@/components/site-shell";
 import {
   fetchList,
   fetchCurrentSession,
@@ -31,6 +40,7 @@ import {
   type ResearchRow,
   type AlumniRow,
   type AchievementRow,
+  type NewsletterRow,
 } from "@/lib/portal-content";
 import {
   NAPHS,
@@ -65,25 +75,137 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-type Stage = {
-  stage: "none" | "registration" | "voting" | "upcoming" | "concluded" | "results";
-  election_id: string | null;
-  election_title: string | null;
-  voting_end_at: string | null;
-  registration_end_at: string | null;
-};
+const HOME_NAV = [
+  { to: "/", label: "Home", exact: true },
+  { to: "/about", label: "About" },
+  { to: "/leadership", label: "Team" },
+  { to: "/events", label: "Events" },
+  { to: "/research", label: "Research" },
+  { to: "/library", label: "Resources" },
+] as const;
+
+function HomeHeader() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-4 z-40 mx-auto mt-4 w-[calc(100%-1.5rem)] max-w-6xl">
+      <div className="relative">
+        <div className="flex h-16 items-center justify-between gap-3 rounded-2xl border bg-card/95 px-3 shadow-soft backdrop-blur sm:px-5">
+          <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2.5" aria-label="NAPHS Al-Hikmah home">
+            <img
+              src={sealUrl}
+              alt=""
+              width={36}
+              height={36}
+              className="h-9 w-9 shrink-0 rounded-full object-contain"
+            />
+            <span className="flex min-w-0 flex-col leading-tight">
+              <span className="font-display text-sm font-bold text-foreground">NAPHS</span>
+              <span className="text-[10px] text-muted-foreground">Al-Hikmah Chapter</span>
+            </span>
+          </Link>
+
+          <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 lg:flex">
+            {HOME_NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                activeOptions={{ exact: item.to === "/" }}
+                activeProps={{ className: "bg-brand text-brand-foreground" }}
+                className="whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Link
+              to="/elections"
+              className="hidden items-center gap-1.5 rounded-full bg-brand px-3 py-2 text-xs font-semibold text-brand-foreground transition-colors hover:bg-brand/90 xl:inline-flex"
+            >
+              <Vote className="h-3.5 w-3.5" />
+              Election Portal
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/auth"
+              search={{ mode: "login" }}
+              className="hidden rounded-full px-2.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex"
+            >
+              Sign In
+            </Link>
+            <Link
+              to="/auth"
+              search={{ mode: "register" }}
+              className="hidden items-center gap-2 rounded-full bg-brand px-3.5 py-2.5 text-xs font-semibold text-brand-foreground shadow-soft transition-transform hover:-translate-y-0.5 md:inline-flex"
+            >
+              Join NAPHS <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <button
+              type="button"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={open}
+              aria-controls="home-mobile-navigation"
+              onClick={() => setOpen((current) => !current)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border text-foreground transition-colors hover:bg-muted lg:hidden"
+            >
+              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <nav
+            id="home-mobile-navigation"
+            aria-label="Mobile navigation"
+            className="absolute inset-x-0 top-full mt-2 grid gap-1 rounded-2xl border bg-card p-2 shadow-elevated lg:hidden"
+          >
+            {HOME_NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                activeOptions={{ exact: item.to === "/" }}
+                activeProps={{ className: "bg-brand text-brand-foreground" }}
+                className="rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="mt-1 grid grid-cols-2 gap-2 border-t pt-2">
+              <Link
+                to="/elections"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-3 py-2.5 text-xs font-semibold text-brand-foreground"
+              >
+                <Vote className="h-3.5 w-3.5" /> Elections
+              </Link>
+              <Link
+                to="/auth"
+                search={{ mode: "login" }}
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center rounded-xl border px-3 py-2.5 text-xs font-semibold text-foreground"
+              >
+                Sign in
+              </Link>
+              <Link
+                to="/auth"
+                search={{ mode: "register" }}
+                onClick={() => setOpen(false)}
+                className="col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-3 py-2.5 text-xs font-semibold text-brand-foreground"
+              >
+                Join NAPHS <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}
 
 function HomePage() {
-  const { data: stage, isLoading } = useQuery({
-    queryKey: ["public-stage"],
-    refetchInterval: 60_000,
-    queryFn: async () => {
-      const { data } = await supabase.rpc("public_stage");
-      const row = Array.isArray(data) ? data[0] : data;
-      return (row ?? null) as Stage | null;
-    },
-  });
-
   const { data: session } = useQuery({
     queryKey: ["current-session"],
     queryFn: fetchCurrentSession,
@@ -94,7 +216,11 @@ function HomePage() {
   });
   const { data: events } = useQuery({
     queryKey: ["home-events"],
-    queryFn: () => fetchList<EventRow>("events", "start_at", false, 3),
+    queryFn: () => fetchList<EventRow>("events", "start_at", false, 12),
+  });
+  const { data: newsletters } = useQuery({
+    queryKey: ["home-newsletters"],
+    queryFn: () => fetchList<NewsletterRow>("newsletters", "published_date", false, 4),
   });
   const { data: research } = useQuery({
     queryKey: ["home-research"],
@@ -116,113 +242,97 @@ function HomePage() {
   const sessionLabel = session ?? CURRENT_SESSION;
   const ukLeader =
     PAST_ADMINISTRATIONS.find((a) => a.session === DIGITAL_CREDIT.session) ??
-    PAST_ADMINISTRATIONS[PAST_ADMINISTRATIONS.length - 1]!;
+    PAST_ADMINISTRATIONS.at(-1);
 
   return (
-    <SiteShell>
+    <div className="flex min-h-dvh flex-col bg-background">
+      <HomeHeader />
+      <main className="flex-1">
       {/* Hero */}
-      <section className="px-3 pb-4 pt-3 sm:px-4 md:px-6 md:pb-8 md:pt-5">
-        <div className="container-page overflow-hidden rounded-3xl bg-hero-gradient text-primary-foreground shadow-elevated">
-          <div className="grid items-stretch lg:grid-cols-[0.85fr_1.15fr]">
-            {/* Visual panel */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex min-h-[240px] items-center justify-center overflow-hidden p-8 sm:min-h-[300px] lg:min-h-[560px]"
-            >
-              <div
-                className="pointer-events-none absolute inset-0 opacity-50"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle at 30% 25%, var(--color-brand) 0, transparent 58%), radial-gradient(circle at 78% 88%, var(--color-gold) 0, transparent 52%)",
-                }}
-                aria-hidden
-              />
-              <motion.img
-                src={sealUrl}
-                alt="Nigerian Association of Public Health Students, Al-Hikmah University Chapter seal"
-                width={320}
-                height={320}
-                fetchPriority="high"
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                className="relative z-10 w-40 drop-shadow-2xl sm:w-52 lg:w-72"
-              />
-            </motion.div>
-
-            {/* Copy panel */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="flex flex-col justify-center gap-5 p-6 sm:p-9 lg:p-14"
-            >
-              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[11px] font-medium text-gold sm:text-xs">
-                <ShieldCheck className="h-3.5 w-3.5" /> {sessionLabel} Session
-              </span>
-              <h1 className="font-display text-3xl font-semibold leading-[1.06] sm:text-4xl lg:text-6xl">
-                Welcome to
-                <br />
-                <span className="bg-gradient-to-r from-brand-glow to-gold bg-clip-text text-transparent">
-                  NAPHS Digital
-                </span>
-              </h1>
-              <p className="max-w-lg text-sm text-primary-foreground/80 sm:text-base lg:text-lg">
-                Nigerian Association of Public Health Students — advancing our community&rsquo;s
-                health through knowledge, service and leadership.
-              </p>
-              <p className="font-display text-sm italic text-gold">
-                &ldquo;Communi Nostra Salute Sollicita&rdquo;
-              </p>
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link
-                  to="/elections"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-foreground px-5 py-3 text-sm font-semibold text-primary transition-transform hover:scale-[1.02]"
-                >
-                  <Vote className="h-4 w-4" /> NAPHSIEC Election Portal
-                </Link>
-                <Link
-                  to="/about"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/5 px-5 py-3 text-sm font-medium transition-colors hover:bg-primary-foreground/15"
-                >
-                  About NAPHS <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-3 gap-3 border-t border-primary-foreground/15 pt-5 sm:gap-4 sm:pt-6">
-                {[
-                  { value: "100–500", label: "Levels served" },
-                  { value: String(excos?.length ?? 5), label: "Council members" },
-                  { value: String(library?.length ?? 0), label: "Library resources" },
-                ].map((s, i) => (
-                  <motion.div
-                    key={s.label}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.25 + i * 0.08 }}
-                  >
-                    <p className="font-display text-xl font-semibold text-brand-glow sm:text-2xl lg:text-3xl">
-                      {s.value}
-                    </p>
-                    <p className="mt-1 text-[10px] uppercase tracking-wider text-primary-foreground/60 sm:text-[11px]">
-                      {s.label}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-
-              <div>
-                {isLoading ? (
-                  <Skeleton className="h-20 w-full max-w-md rounded-xl" />
-                ) : (
-                  <ElectionNotice stage={stage} />
-                )}
-              </div>
-            </motion.div>
+      <section className="px-3 pb-4 pt-5 sm:px-4 md:px-6 md:pb-6">
+        <div className="relative mx-auto grid min-h-[720px] overflow-hidden rounded-[30px] bg-home-hero text-primary-foreground shadow-elevated md:min-h-[calc(100svh-104px)] md:grid-cols-[0.9fr_1.1fr]">
+          <div className="absolute inset-x-0 top-0 h-[54%] md:inset-y-0 md:right-auto md:h-auto md:w-[57%]">
+            <img
+              src={homeHeroAsset}
+              alt="Students of Al-Hikmah University gathered outdoors for a chapter photograph"
+              width={648}
+              height={706}
+              fetchPriority="high"
+              className="h-full w-full object-cover object-center md:object-top"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-home-hero-solid/35 to-home-hero-solid md:bg-gradient-to-r md:from-transparent md:via-home-hero-solid/15 md:to-home-hero-solid"
+              aria-hidden="true"
+            />
+            <span className="absolute left-5 top-5 z-10 rounded-full border border-background/70 bg-background/85 px-3.5 py-2 text-[10px] font-bold uppercase text-foreground sm:left-7 sm:top-7 sm:text-[11px]">
+              Al-Hikmah University Chapter
+            </span>
           </div>
+
+          <div
+            className="relative z-10 col-start-1 flex min-h-[720px] flex-col justify-end gap-3 px-6 pb-6 pt-[330px] sm:gap-4 sm:px-10 sm:pb-10 md:col-start-2 md:min-h-0 md:justify-center md:gap-5 md:px-8 md:py-12 lg:px-12 xl:px-16"
+          >
+            <h1 className="font-display text-4xl font-bold leading-[0.98] sm:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl">
+              Welcome to <span className="text-home-accent">NAPHS</span>
+              <span className="block text-home-accent">Digital</span>
+            </h1>
+            <p className="max-w-xl text-sm leading-relaxed text-primary-foreground/80 sm:text-base lg:text-lg">
+              Nigerian Association of Public Health Students — advancing our community&rsquo;s health
+              through <span className="font-semibold text-home-accent">knowledge, service and leadership.</span>
+            </p>
+            <p className="font-display text-sm italic text-home-accent sm:text-base">
+              &ldquo;{NAPHS.tagline}&rdquo;
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link
+                to="/auth"
+                search={{ mode: "register" }}
+                className="inline-flex min-h-11 items-center justify-between gap-4 rounded-full bg-primary-foreground px-5 py-2.5 text-sm font-semibold text-home-hero-solid transition-transform hover:-translate-y-0.5 sm:min-h-12 sm:py-3 sm:min-w-52 sm:px-6"
+              >
+                Join the Digital Era <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/auth"
+                search={{ mode: "login" }}
+                className="inline-flex min-h-11 items-center justify-center gap-3 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/15 sm:min-h-12 sm:py-3"
+              >
+                <Vote className="h-4 w-4" /> Sign In to Portal
+              </Link>
+            </div>
+
+            <div className="mt-1 grid grid-cols-3 gap-2 border-t border-primary-foreground/15 pt-3 sm:mt-2 sm:gap-5 sm:pt-5">
+              {[
+                { value: String(excos?.length ?? 0), label: "Council profiles" },
+                { value: String(research?.length ?? 0), label: "Research projects" },
+                { value: String(library?.length ?? 0), label: "Library resources" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                >
+                  <p className="font-display text-xl font-bold sm:text-2xl lg:text-3xl">{stat.value}</p>
+                  <p className="mt-1 max-w-24 text-[10px] leading-tight text-primary-foreground/65 sm:text-xs">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <Link
+            to="/events"
+            aria-label="Explore NAPHS events"
+            title="Explore NAPHS events"
+            className="absolute bottom-5 right-5 z-20 hidden h-12 w-12 place-items-center rounded-full bg-primary-foreground text-home-hero-solid shadow-soft transition-transform hover:-translate-y-0.5 md:grid"
+          >
+            <ArrowUpRight className="h-5 w-5" />
+          </Link>
         </div>
       </section>
+
+      <EventsPreview events={events} />
+
+      <IntroSection />
+      <FeaturesSection />
 
       {/* About */}
       <Section
@@ -266,30 +376,32 @@ function HomePage() {
         description={DIGITAL_CREDIT.body}
       >
         <Reveal>
-          <div className="grid gap-6 rounded-3xl border bg-card p-6 shadow-soft sm:grid-cols-[auto_1fr] sm:p-8">
-            <img
-              src={ukLeader.photo}
-              alt={`${ukLeader.name}, President, ${ukLeader.session} session`}
-              loading="lazy"
-              className="mx-auto h-32 w-32 rounded-2xl object-cover ring-4 ring-gold/30 sm:mx-0"
-            />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-                {DIGITAL_CREDIT.session} session
-              </p>
-              <h3 className="mt-2 font-display text-lg font-semibold">{DIGITAL_CREDIT.president}</h3>
-              <p className="text-sm text-muted-foreground">
-                President, NAPHS Al-Hikmah University Chapter
-              </p>
-              <p className="mt-4 text-sm text-muted-foreground">{ukLeader.summary}</p>
-              <Link
-                to="/leadership"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
-              >
-                See every administration and its legacy <ArrowRight className="h-4 w-4" />
-              </Link>
+          {ukLeader && (
+            <div className="grid gap-6 rounded-3xl border bg-card p-6 shadow-soft sm:grid-cols-[auto_1fr] sm:p-8">
+              <img
+                src={ukLeader.photo}
+                alt={`${ukLeader.name}, President, ${ukLeader.session} session`}
+                loading="lazy"
+                className="mx-auto h-32 w-32 rounded-2xl object-cover ring-4 ring-gold/30 sm:mx-0"
+              />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+                  {DIGITAL_CREDIT.session} session
+                </p>
+                <h3 className="mt-2 font-display text-lg font-semibold">{DIGITAL_CREDIT.president}</h3>
+                <p className="text-sm text-muted-foreground">
+                  President, NAPHS Al-Hikmah University Chapter
+                </p>
+                <p className="mt-4 text-sm text-muted-foreground">{ukLeader.summary}</p>
+                <Link
+                  to="/leadership"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
+                >
+                  See every administration and its legacy <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
-          </div>
+          )}
         </Reveal>
       </Section>
 
@@ -324,74 +436,10 @@ function HomePage() {
         </Link>
       </Section>
 
-      {/* Excos — from database */}
-      <Section
-        eyebrow="Leadership"
-        title="Meet the Excos"
-        description={`Executive Council for the ${sessionLabel} academic session.`}
-      >
-        {excos && excos.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {excos.map((p, i) => (
-              <Reveal key={p.id} delay={i * 0.05}>
-                <PersonCard
-                  name={p.full_name}
-                  role={p.role_title}
-                  session={p.session_label ?? undefined}
-                  photoUrl={p.photo_url}
-                />
-              </Reveal>
-            ))}
-          </div>
-        ) : (
-          <PendingNote body="Executive profiles will appear here once published by the Executive Administration." />
-        )}
-        <Link
-          to="/leadership"
-          className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
-        >
-          View all councils and past leaders <ArrowRight className="h-4 w-4" />
-        </Link>
-      </Section>
-
-      {/* Events / news — from database */}
-      <Section muted eyebrow="Events & news" title="What's happening at NAPHS">
-        {events && events.length > 0 ? (
-          <div className="grid gap-5 md:grid-cols-3">
-            {events.map((n, i) => (
-              <Reveal key={n.id} delay={i * 0.06}>
-                <article className="flex h-full flex-col rounded-2xl border bg-card p-6 shadow-soft">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <Newspaper className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">{n.category ?? "Update"}</span>
-                    {n.start_at && (
-                      <>
-                        <span aria-hidden>·</span>
-                        <time dateTime={n.start_at}>
-                          {new Date(n.start_at).toLocaleDateString("en-GB")}
-                        </time>
-                      </>
-                    )}
-                  </div>
-                  <h3 className="mt-3 font-display text-base font-semibold leading-snug">
-                    {n.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-4 text-sm text-muted-foreground">{n.description}</p>
-                  {n.venue && <p className="mt-3 text-xs text-muted-foreground">📍 {n.venue}</p>}
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        ) : (
-          <PendingNote body="Upcoming events and announcements published by the executives will show up here." />
-        )}
-        <Link
-          to="/events"
-          className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
-        >
-          See all events <ArrowRight className="h-4 w-4" />
-        </Link>
-      </Section>
+      <ExecutivesPreview excos={excos} sessionLabel={sessionLabel} />
+      <SessionCountdown />
+      
+      <NewsletterPreview newsletters={newsletters} />
 
       {/* Research — from database */}
       <Section
@@ -535,36 +583,11 @@ function HomePage() {
         )}
       </Section>
 
-      {/* Quick links */}
-      <Section eyebrow="Quick links" title="Jump straight to what you need">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { to: "/elections", label: "NAPHSIEC Election Portal", icon: Vote },
-            { to: "/about", label: "About NAPHS", icon: ShieldCheck },
-            { to: "/department", label: "Department & Staff", icon: Building2 },
-            { to: "/leadership", label: "Leadership & Councils", icon: Users },
-            { to: "/library", label: "Digital Library", icon: BookOpen },
-            { to: "/research", label: "Research Repository", icon: FlaskConical },
-            { to: "/events", label: "Events & Activities", icon: CalendarDays },
-            { to: "/alumni", label: "Alumni Network", icon: GraduationCap },
-            { to: "/dashboard", label: "Student Dashboard", icon: GraduationCap },
-          ].map((q, i) => (
-            <Reveal key={q.to + q.label} delay={i * 0.04}>
-              <Link
-                to={q.to}
-                className="group flex items-center justify-between gap-4 rounded-2xl border bg-card px-5 py-4 transition-colors hover:border-brand/40 hover:bg-accent/40"
-              >
-                <span className="flex min-w-0 items-center gap-3">
-                  <q.icon className="h-4 w-4 shrink-0 text-brand" />
-                  <span className="truncate text-sm font-medium">{q.label}</span>
-                </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-    </SiteShell>
+      <OfficialLinks />
+      <CTASection />
+      </main>
+      <SiteFooter />
+    </div>
   );
 }
 
@@ -576,51 +599,3 @@ function PendingNote({ body }: { body: string }) {
   );
 }
 
-function ElectionNotice({ stage }: { stage: Stage | null | undefined }) {
-  if (!stage || stage.stage === "none") {
-    return (
-      <div className="inline-flex flex-col items-start gap-1 rounded-xl border border-primary-foreground/20 bg-primary-foreground/5 px-4 py-3 text-sm">
-        <span className="font-medium">No active election</span>
-        <span className="text-xs text-primary-foreground/70">
-          NAPHSIEC will announce the next election here.
-        </span>
-      </div>
-    );
-  }
-
-  const copy: Record<string, { label: string; detail: string }> = {
-    registration: {
-      label: "Voter registration is open",
-      detail: stage.election_title ?? "Registration ongoing",
-    },
-    voting: {
-      label: "Voting is live now",
-      detail: stage.election_title ?? "Election ongoing",
-    },
-    upcoming: {
-      label: `Upcoming: ${stage.election_title ?? "Election"}`,
-      detail: "Watch this space for registration",
-    },
-    concluded: {
-      label: "Voting has concluded",
-      detail: "Results will be announced shortly",
-    },
-  };
-  // Published results are intentionally not surfaced in the hero notice.
-  if (stage.stage === "results") return null;
-  const c = copy[stage.stage];
-  if (!c) return null;
-
-  return (
-    <Link
-      to="/elections"
-      className="inline-flex flex-col items-start gap-1.5 rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm transition-colors hover:bg-gold/15"
-    >
-      <span className="inline-flex items-center gap-2 font-medium text-gold">
-        <Clock className="h-4 w-4" />
-        {c.label}
-      </span>
-      <span className="text-xs text-primary-foreground/75">{c.detail}</span>
-    </Link>
-  );
-}

@@ -61,7 +61,7 @@ export const HISTORY = [
     body: "Student seminar and project archive established to preserve academic output.",
   },
   {
-    year: "2025",
+    year: "2026",
     title: "NAPHSIEC digital elections",
     body: "The chapter moves to a fully electronic, auditable voting platform.",
   },
@@ -127,7 +127,7 @@ export const NON_ACADEMIC_STAFF: Person[] = [
  */
 export function academicSessionLabel(now: Date = new Date()) {
   const year = now.getFullYear();
-  const rollover = new Date(year, 9, 30); // 30 October
+  const rollover = new Date(year, 11, 31); // 30 October
   const start = now >= rollover ? year : year - 1;
   return `${start}/${start + 1}`;
 }

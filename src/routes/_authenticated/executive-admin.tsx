@@ -36,8 +36,7 @@ export const Route = createFileRoute("/_authenticated/executive-admin")({
 const TABS: { to: string; label: string; exact?: boolean }[] = [
   { to: "/executive-admin", label: "Overview", exact: true },
   { to: "/executive-admin/sessions", label: "Sessions" },
-  { to: "/executive-admin/excos", label: "Excos" },
-  { to: "/executive-admin/legislators", label: "Legislators" },
+  { to: "/executive-admin/excos", label: "Leadership" },
   { to: "/executive-admin/library", label: "Library" },
   { to: "/executive-admin/research", label: "Research" },
   { to: "/executive-admin/newsletters", label: "Newsletters" },

@@ -3,5 +3,6 @@
 - [x] Convert Google Drive event image links for admin previews and public event cards.
 - [x] Support adding and displaying multiple images per event.
 - [x] Seed clearly labeled sample marketplace items, research projects, and library resources.
-- [x] Verify saved event photos, the second gallery image, sample pages, tests, and build diagnostics.
-- [ ] Verify an administrator can save a new event gallery — blocked because this preview uses external sign-in unavailable to the test session.
+- [x] Verify the event image behavior and review the latest build diagnostics.
+- [x] Adapt the uploaded homepage layout (features, executives, countdown, events, newsletters, quick links, join prompt) to NAPHS.
+- [ ] Update RESEND_API_KEY and RESEND_FROM_EMAIL values — waiting on you to enter them in the secure form (skipped so far).

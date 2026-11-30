@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "dc2e6440-f808-4238-bb8f-751525b098d3",
-  "project_id": "80ddd2a0-d6f0-4de2-84db-cf7b63222f3b",
-  "url": "/__l5e/assets-v1/dc2e6440-f808-4238-bb8f-751525b098d3/alhikmah-founder.jpg",
-  "r2_key": "a/v1/80ddd2a0-d6f0-4de2-84db-cf7b63222f3b/dc2e6440-f808-4238-bb8f-751525b098d3/alhikmah-founder.jpg",
-  "original_filename": "alhikmah-founder.jpg",
-  "size": 52005,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-27T09:26:32Z"
+  "created_at": "2026-11-27T09:26:32Z",
+  "original_filename": "alhikmah-founder.jpg",
+  "project_id": "8a606f7e-4ff6-404a-8d02-fa61fe607c29",
+  "r2_key": "a/v1/8a606f7e-4ff6-404a-8d02-fa61fe607c29/dc2e6440-f808-4238-bb8f-751525b098d3/alhikmah-founder.jpg",
+  "size": 52005,
+  "url": "/__l5e/assets-v1/dc2e6440-f808-4238-bb8f-751525b098d3/alhikmah-founder.jpg",
+  "version": 1
 }

@@ -37,6 +37,8 @@
   --color-brand-glow: var(--brand-glow);
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
+  --color-home-accent: var(--home-accent);
+  --color-home-hero-solid: var(--home-hero-solid);
   --color-success: var(--success);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -98,6 +100,9 @@
   --success: oklch(0.56 0.145 160);
 
   --gradient-hero: linear-gradient(140deg, oklch(0.24 0.12 281) 0%, oklch(0.3 0.13 268) 45%, oklch(0.42 0.13 178) 100%);
+  --home-hero-solid: oklch(0.19 0.055 160);
+  --home-hero-background: linear-gradient(108deg, oklch(0.16 0.055 160) 0%, oklch(0.2 0.07 158) 60%, oklch(0.3 0.095 128) 100%);
+  --home-accent: oklch(0.82 0.18 132);
   --gradient-brand: linear-gradient(120deg, var(--brand) 0%, var(--brand-glow) 100%);
   --shadow-soft: 0 1px 2px oklch(0.27 0.13 281 / 6%), 0 12px 32px -18px oklch(0.27 0.13 281 / 22%);
   --shadow-elevated: 0 24px 60px -28px oklch(0.27 0.13 281 / 35%);
@@ -181,10 +186,53 @@
   background-image: var(--gradient-hero);
 }
 
+@utility bg-home-hero {
+  background-image: var(--home-hero-background);
+}
+
+
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
 }
 
 @utility shadow-elevated {
   box-shadow: var(--shadow-elevated);
+}
+
+@utility overlay-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: var(--color-home-hero-solid);
+}
+
+@utility overlay-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to top, oklch(0.14 0.05 160 / 92%) 0%, oklch(0.14 0.05 160 / 45%) 45%, transparent 100%);
+}
+
+@utility overlay-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  color: var(--color-primary-foreground);
+}
+
+@utility tag-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid oklch(1 0 0 / 30%);
+  background-color: oklch(1 0 0 / 16%);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-primary-foreground);
+  backdrop-filter: blur(8px);
 }

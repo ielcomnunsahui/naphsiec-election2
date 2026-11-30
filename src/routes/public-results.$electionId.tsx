@@ -21,10 +21,18 @@ interface PublicRow {
 export const Route = createFileRoute("/public-results/$electionId")({
   head: ({ params }) => ({
     meta: [
-      { title: `Election Results · NAPHSIEC` },
-      { name: "description", content: `Official published results for NAPHSIEC election ${params.electionId}` },
-      { property: "og:title", content: "NAPHSIEC Election Results" },
-      { property: "og:description", content: "Official published election results." },
+      { title: `Election Results · ${params.electionId} · NAPHSIEC` },
+      {
+        name: "description",
+        content: `Official published results, vote totals, and winners for NAPHSIEC election ${params.electionId}.`,
+      },
+      { property: "og:title", content: `NAPHSIEC Results · ${params.electionId}` },
+      {
+        property: "og:description",
+        content: `Published vote totals and winners for NAPHSIEC election ${params.electionId}.`,
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: PublicResults,

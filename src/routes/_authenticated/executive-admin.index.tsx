@@ -13,7 +13,7 @@ import {
   ArrowRight,
   Gavel,
 } from "lucide-react";
-import { fetchCount, fetchList } from "@/lib/portal-content";
+import { fetchCount, fetchList, normalizeLeadershipCategory } from "@/lib/portal-content";
 
 export const Route = createFileRoute("/_authenticated/executive-admin/")({
   component: ExecutiveAdminOverview,
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/executive-admin/")({
 
 const CARDS = [
   { to: "/executive-admin/sessions", table: "academic_sessions", label: "Academic sessions", icon: CalendarRange },
-  { to: "/executive-admin/excos", table: "executives", label: "Excos & legislators", icon: Users },
+  { to: "/executive-admin/excos", table: "executives", label: "Leadership records", icon: Users },
   { to: "/executive-admin/library", table: "library_items", label: "Library items", icon: BookOpen },
   { to: "/executive-admin/research", table: "research_items", label: "Research entries", icon: FlaskConical },
   { to: "/executive-admin/newsletters", table: "newsletters", label: "Newsletters", icon: Newspaper },
@@ -56,8 +56,8 @@ function ExecutiveAdminOverview() {
     queryFn: () => fetchList<Recent>("events", "start_at", false, 5),
   });
 
-  const excos = (people ?? []).filter((p) => String(p.category) !== "legislator").slice(0, 5);
-  const legislators = (people ?? []).filter((p) => String(p.category) === "legislator").slice(0, 5);
+  const excos = (people ?? []).filter((p) => normalizeLeadershipCategory(p.category) === "executive").slice(0, 5);
+  const legislators = (people ?? []).filter((p) => normalizeLeadershipCategory(p.category) === "legislative").slice(0, 5);
 
   return (
     <div className="space-y-8">
@@ -114,7 +114,7 @@ function ExecutiveAdminOverview() {
         <RecentList
           title="Recent legislators"
           icon={Gavel}
-          to="/executive-admin/legislators"
+          to="/executive-admin/excos"
           items={legislators.map((p) => ({
             id: p.id,
             primary: String(p.full_name ?? ""),

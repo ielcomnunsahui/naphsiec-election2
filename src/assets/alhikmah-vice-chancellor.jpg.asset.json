@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "195dd403-4d4d-49a5-abd5-b07e8b087dd5",
-  "project_id": "80ddd2a0-d6f0-4de2-84db-cf7b63222f3b",
-  "url": "/__l5e/assets-v1/195dd403-4d4d-49a5-abd5-b07e8b087dd5/alhikmah-vice-chancellor.jpg",
-  "r2_key": "a/v1/80ddd2a0-d6f0-4de2-84db-cf7b63222f3b/195dd403-4d4d-49a5-abd5-b07e8b087dd5/alhikmah-vice-chancellor.jpg",
-  "original_filename": "alhikmah-vice-chancellor.jpg",
-  "size": 207141,
   "content_type": "image/jpeg",
-  "created_at": "2026-11-27T09:26:38Z"
+  "created_at": "2026-11-27T09:26:38Z",
+  "original_filename": "alhikmah-vice-chancellor.jpg",
+  "project_id": "8a606f7e-4ff6-404a-8d02-fa61fe607c29",
+  "r2_key": "a/v1/8a606f7e-4ff6-404a-8d02-fa61fe607c29/195dd403-4d4d-49a5-abd5-b07e8b087dd5/alhikmah-vice-chancellor.jpg",
+  "size": 207141,
+  "url": "/__l5e/assets-v1/195dd403-4d4d-49a5-abd5-b07e8b087dd5/alhikmah-vice-chancellor.jpg",
+  "version": 1
 }

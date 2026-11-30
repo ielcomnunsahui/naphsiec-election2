@@ -1,15 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { Quote, Trophy } from "lucide-react";
-import { SiteShell, PageHero, Section, PersonCard, Reveal } from "@/components/site-shell";
+import { SiteShell, PageHero, Section, PersonCard, Reveal, EmptyState } from "@/components/site-shell";
 import {
   CURRENT_SESSION,
-  EXECUTIVE_COUNCIL,
-  LEGISLATIVE_COUNCIL,
-  ELECTORAL_COMMITTEE,
   PAST_PRESIDENTS,
   PAST_SENATE_PRESIDENTS,
   PAST_ADMINISTRATIONS,
 } from "@/data/naphs-content";
+import { fetchCurrentSession, fetchList, normalizeLeadershipCategory, type ExecutiveRow } from "@/lib/portal-content";
 
 
 export const Route = createFileRoute("/leadership")({
@@ -36,40 +35,49 @@ export const Route = createFileRoute("/leadership")({
 });
 
 function LeadershipPage() {
+  const { data: leaders = [], isLoading: leadersLoading } = useQuery({
+    queryKey: ["leadership-records"],
+    queryFn: () => fetchList<ExecutiveRow>("executives", "display_order", true, 500),
+  });
+  const { data: savedSession, isLoading: sessionLoading } = useQuery({
+    queryKey: ["current-session"],
+    queryFn: fetchCurrentSession,
+  });
+  const session = savedSession ?? (sessionLoading ? "" : CURRENT_SESSION);
+  const sessionLabel = session || "current";
+  const currentLeaders = leaders.filter((person) => person.session_label?.trim() === session);
+  const loading = leadersLoading || sessionLoading;
+
   return (
     <SiteShell>
       <PageHero
         eyebrow="Leadership"
         title="The people serving NAPHS"
-        subtitle={`Executive, legislative and electoral arms for the ${CURRENT_SESSION} academic session, with an archive of past leaders.`}
+        subtitle={`Executive, legislative and electoral arms for the ${sessionLabel} academic session, with an archive of past leaders.`}
       />
 
-      <Section title="Current Executive Council" description={`${CURRENT_SESSION} session.`}>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {EXECUTIVE_COUNCIL.map((p, i) => (
-            <PersonCard key={i} name={p.name} role={p.role} session={p.session} />
-          ))}
-        </div>
-      </Section>
+      <RosterSection
+        title="Current Executive Council"
+        session={sessionLabel}
+        loading={loading}
+        records={currentLeaders.filter((person) => normalizeLeadershipCategory(person.category) === "executive")}
+      />
 
-      <Section muted title="Current Legislative Council">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {LEGISLATIVE_COUNCIL.map((p, i) => (
-            <PersonCard key={i} name={p.name} role={p.role} session={p.session} />
-          ))}
-        </div>
-      </Section>
+      <RosterSection
+        muted
+        title="Current Legislative Council"
+        session={sessionLabel}
+        loading={loading}
+        records={currentLeaders.filter((person) => normalizeLeadershipCategory(person.category) === "legislative")}
+      />
 
-      <Section
+      <RosterSection
         title="Independent Electoral Committee (NAPHSIEC)"
         description="Members responsible for conducting credible elections."
-      >
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {ELECTORAL_COMMITTEE.map((p, i) => (
-            <PersonCard key={i} name={p.name} role={p.role} session={p.session} />
-          ))}
-        </div>
-      </Section>
+        session={sessionLabel}
+        loading={loading}
+        records={currentLeaders.filter((person) => normalizeLeadershipCategory(person.category) === "electoral")}
+      />
 
       <Section
         muted
@@ -134,5 +142,48 @@ function LeadershipPage() {
         </div>
       </Section>
     </SiteShell>
+  );
+}
+
+function RosterSection({
+  title,
+  session,
+  records,
+  loading,
+  description,
+  muted = false,
+}: {
+  title: string;
+  session: string;
+  records: ExecutiveRow[];
+  loading: boolean;
+  description?: string;
+  muted?: boolean;
+}) {
+  return (
+    <Section muted={muted} title={title} description={description ?? `${session} session.`}>
+      {loading ? (
+        <p className="text-sm text-muted-foreground" role="status">Loading leadership records…</p>
+      ) : records.length > 0 ? (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {records.map((person) => (
+            <Reveal key={person.id}>
+              <PersonCard
+                name={person.full_name}
+                role={person.role_title}
+                session={person.session_label ?? session}
+                bio={person.bio ?? undefined}
+                photoUrl={person.photo_url}
+              />
+            </Reveal>
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No records for this council"
+          body={`No ${title.toLowerCase()} members have been published for the ${session} session yet.`}
+        />
+      )}
+    </Section>
   );
 }
