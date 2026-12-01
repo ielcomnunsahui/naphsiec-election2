@@ -24,6 +24,7 @@ export type Database = {
           start_date: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date?: string | null
@@ -55,6 +56,7 @@ export type Database = {
           updated_at: string
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -89,6 +91,7 @@ export type Database = {
           position: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name: string
@@ -121,6 +124,7 @@ export type Database = {
           updated_at: string
           voting_open: boolean
         }
+        ComputedFields: never
         Insert: {
           active_election_id?: string | null
           id?: number
@@ -145,6 +149,7 @@ export type Database = {
           metadata: Json | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -177,6 +182,7 @@ export type Database = {
           running_mate_role_label: string | null
           slogan: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name: string
@@ -232,6 +238,7 @@ export type Database = {
           status: Database["public"]["Enums"]["election_status"]
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -269,6 +276,7 @@ export type Database = {
           level: string
           matric_number: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -295,6 +303,7 @@ export type Database = {
           payload: Json | null
           purpose: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code_hash: string
@@ -334,6 +343,7 @@ export type Database = {
           updated_at: string
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           cover_url?: string | null
@@ -379,6 +389,7 @@ export type Database = {
           session_label: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           category?: string
@@ -422,6 +433,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           course_code?: string | null
@@ -468,6 +480,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           condition?: string | null
@@ -518,6 +531,7 @@ export type Database = {
           reviewer_name: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -558,6 +572,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cover_url?: string | null
           created_at?: string
@@ -592,6 +607,7 @@ export type Database = {
           name: string
           num_winners: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -629,6 +645,7 @@ export type Database = {
           level: string
           matric_number: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -660,6 +677,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           abstract?: string | null
           author?: string | null
@@ -693,6 +711,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -715,6 +734,7 @@ export type Database = {
           position_id: string
           voter_id: string
         }
+        ComputedFields: never
         Insert: {
           candidate_id: string
           created_at?: string
@@ -752,7 +772,7 @@ export type Database = {
     }
     Functions: {
       admin_registered_voters: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           email: string
@@ -763,7 +783,7 @@ export type Database = {
         }[]
       }
       admin_vote_receipts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           level: string
           matric_number: string
@@ -771,7 +791,7 @@ export type Database = {
           voted_at: string
         }[]
       }
-      bootstrap_admin: { Args: never; Returns: boolean }
+      bootstrap_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       can_manage_content: { Args: { _user_id: string }; Returns: boolean }
       check_eligibility: {
         Args: { _matric: string }
@@ -805,7 +825,7 @@ export type Database = {
         }[]
       }
       public_stage: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           election_id: string
           election_title: string
@@ -820,7 +840,7 @@ export type Database = {
         }[]
       }
       turnout_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           total_eligible: number
           total_registered: number
