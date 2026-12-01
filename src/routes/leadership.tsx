@@ -330,79 +330,7 @@ function LeadershipPage() {
         </div>
       </Section>
 
-      {/* =========================================
-          PAST PRESIDENTS
-      ========================================= */}
-
-      <Section
-        eyebrow="Executive leadership archive"
-        title="Past presidents"
-        description="Honouring the leaders who have served and contributed to the growth and development of NAPHS Al-Hikmah University Chapter."
-      >
-        <div className="grid gap-5 lg:grid-cols-2">
-
-          {PAST_PRESIDENTS.map((president, i) => (
-            <Reveal
-              key={`${president.name}-${president.session}`}
-              delay={Math.min(i, 4) * 0.06}
-            >
-              <LeadershipCard
-                name={president.name}
-                role={president.role}
-                session={president.session}
-                photo={
-                  PAST_ADMINISTRATIONS.find(
-                    (administration) =>
-                      normalizeSession(
-                        administration.session
-                      ) ===
-                        normalizeSession(
-                          president.session
-                        ) &&
-                      administration.name
-                        .trim()
-                        .toLowerCase() ===
-                        president.name
-                          .trim()
-                          .toLowerCase()
-                  )?.photo
-                }
-              />
-            </Reveal>
-          ))}
-
-        </div>
-      </Section>
-
-      {/* =========================================
-          PAST SENATE PRESIDENTS
-      ========================================= */}
-
-      <Section
-        muted
-        eyebrow="Legislative leadership archive"
-        title="Past senate presidents"
-        description="Recognising the leaders who have championed student representation, legislative excellence and accountability."
-      >
-        <div className="grid gap-5 lg:grid-cols-2">
-
-          {PAST_SENATE_PRESIDENTS.map(
-            (president, i) => (
-              <Reveal
-                key={`${president.name}-${president.session}`}
-                delay={Math.min(i, 4) * 0.06}
-              >
-                <LeadershipCard
-                  name={president.name}
-                  role={president.role}
-                  session={president.session}
-                />
-              </Reveal>
-            )
-          )}
-
-        </div>
-      </Section>
+    
 
     </SiteShell>
   );
@@ -489,10 +417,10 @@ function ExecutivePortraitCard({
         {/* Position badge */}
 
         <div>
-          <span className="tag-badge max-w-full whitespace-normal">
-            {role}
-          </span>
-        </div>
+  <span className="inline-flex max-w-full rounded-lg bg-gold px-4 py-2 text-sm font-extrabold uppercase tracking-wider text-gold-foreground shadow-lg">
+    {role}
+  </span>
+</div>
 
         {/* Executive information */}
 
