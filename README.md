@@ -6,7 +6,7 @@ The official online election management platform of the **Nigerian Association
 of Public Health Students Independent Electoral Committee (NAPHSIEC)**,
 Al-Hikmah University Chapter, Ilorin.
 
-Built for real student elections: matric-based voter eligibility, one‑vote‑per‑position
+Built for student elections: matric-based voter eligibility, one‑vote‑per‑position
 ballot secrecy enforced at the database, live tallies, admin controls, one‑click
 official PDF results, and branded email OTP verification.
 
