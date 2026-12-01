@@ -329,9 +329,8 @@ function HomePage() {
         </div>
       </section>
 
-      <EventsPreview events={events} />
-
       <IntroSection />
+      <EventsPreview events={events} />
       <FeaturesSection />
 
       {/* About */}
