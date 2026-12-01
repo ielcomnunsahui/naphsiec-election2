@@ -5,4 +5,8 @@
 - [x] Seed clearly labeled sample marketplace items, research projects, and library resources.
 - [x] Verify the event image behavior and review the latest build diagnostics.
 - [x] Adapt the uploaded homepage layout (features, executives, countdown, events, newsletters, quick links, join prompt) to NAPHS.
+- [ ] Connect `/leadership` to saved executives and legislators, consolidate their admin forms, and add category/session choices.
+- [ ] Add an image lightbox with keyboard and touch-friendly navigation on `/events`.
+- [ ] Refresh `/department` and public-page visuals with verified Al-Hikmah leadership details and the requested colorful quick links.
+- [ ] Diagnose and fix `/leadership` photos failing after Vercel hosting.
 - [ ] Update RESEND_API_KEY and RESEND_FROM_EMAIL values — waiting on you to enter them in the secure form (skipped so far).
