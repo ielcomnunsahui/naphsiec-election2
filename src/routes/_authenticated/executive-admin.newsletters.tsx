@@ -15,6 +15,7 @@ export const Route = createFileRoute("/_authenticated/executive-admin/newsletter
         { name: "file_url", label: "File", type: "file" as const, folder: "newsletters" },
         { name: "cover_url", label: "Cover image", type: "image" as const, folder: "newsletters" },
         { name: "summary", label: "Summary", type: "textarea" },
+        { name: "content", label: "Full article", type: "textarea", placeholder: "Write or paste the newsletter text students can read on the site." },
       ]}
       columns={[
         { name: "title", label: "Title" },

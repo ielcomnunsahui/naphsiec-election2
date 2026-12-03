@@ -10,3 +10,6 @@
 - [ ] Refresh `/department` and public-page visuals with verified Al-Hikmah leadership details and the requested colorful quick links.
 - [ ] Diagnose and fix `/leadership` photos failing after Vercel hosting.
 - [ ] Update RESEND_API_KEY and RESEND_FROM_EMAIL values — waiting on you to enter them in the secure form (skipped so far).
+- [ ] Add public newsletter listing and readable issue pages.
+- [ ] Add student newsletter reviews and rating controls.
+- [ ] Add article text entry for executive newsletter management and link homepage/news navigation to newsletters.

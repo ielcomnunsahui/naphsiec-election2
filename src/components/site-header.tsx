@@ -13,6 +13,7 @@ const NAV: { to: string; label: string; exact?: boolean }[] = [
   { to: "/library", label: "Library" },
   { to: "/research", label: "Research" },
   { to: "/events", label: "Events" },
+  { to: "/newsletters", label: "Newsletters" },
   { to: "/alumni", label: "Alumni" },
   { to: "/marketplace", label: "Marketplace" },
   { to: "/constitution", label: "Constitution" },

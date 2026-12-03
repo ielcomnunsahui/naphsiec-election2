@@ -23,6 +23,7 @@ import { Route as LibraryRouteImport } from './routes/library'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as NaphsExecControlRouteImport } from './routes/naphs-exec-control'
 import { Route as NaphsiecControlRouteImport } from './routes/naphsiec-control'
+import { Route as NewslettersRouteImport } from './routes/newsletters'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -30,6 +31,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedExecutiveAdminRouteImport } from './routes/_authenticated/executive-admin'
 import { Route as AuthenticatedResultsRouteImport } from './routes/_authenticated/results'
 import { Route as AuthenticatedVoteRouteImport } from './routes/_authenticated/vote'
+import { Route as NewslettersNewsletterIdRouteImport } from './routes/newsletters.$newsletterId'
 import { Route as PublicResultsElectionIdRouteImport } from './routes/public-results.$electionId'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
@@ -121,6 +123,11 @@ const NaphsiecControlRoute = NaphsiecControlRouteImport.update({
   path: '/naphsiec-control',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewslettersRoute = NewslettersRouteImport.update({
+  id: '/newsletters',
+  path: '/newsletters',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
@@ -156,6 +163,11 @@ const AuthenticatedVoteRoute = AuthenticatedVoteRouteImport.update({
   id: '/vote',
   path: '/vote',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const NewslettersNewsletterIdRoute = NewslettersNewsletterIdRouteImport.update({
+  id: '/$newsletterId',
+  path: '/$newsletterId',
+  getParentRoute: () => NewslettersRoute,
 } as any)
 const PublicResultsElectionIdRoute = PublicResultsElectionIdRouteImport.update({
   id: '/public-results/$electionId',
@@ -293,6 +305,7 @@ export interface FileRoutesByFullPath {
   '/marketplace': typeof MarketplaceRoute
   '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
+  '/newsletters': typeof NewslettersRouteWithChildren
   '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -300,6 +313,7 @@ export interface FileRoutesByFullPath {
   '/executive-admin': typeof AuthenticatedExecutiveAdminRouteWithChildren
   '/results': typeof AuthenticatedResultsRoute
   '/vote': typeof AuthenticatedVoteRoute
+  '/newsletters/$newsletterId': typeof NewslettersNewsletterIdRoute
   '/public-results/$electionId': typeof PublicResultsElectionIdRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/candidates': typeof AuthenticatedAdminCandidatesRoute
@@ -336,11 +350,13 @@ export interface FileRoutesByTo {
   '/marketplace': typeof MarketplaceRoute
   '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
+  '/newsletters': typeof NewslettersRouteWithChildren
   '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/results': typeof AuthenticatedResultsRoute
   '/vote': typeof AuthenticatedVoteRoute
+  '/newsletters/$newsletterId': typeof NewslettersNewsletterIdRoute
   '/public-results/$electionId': typeof PublicResultsElectionIdRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/candidates': typeof AuthenticatedAdminCandidatesRoute
@@ -379,6 +395,7 @@ export interface FileRoutesById {
   '/marketplace': typeof MarketplaceRoute
   '/naphs-exec-control': typeof NaphsExecControlRoute
   '/naphsiec-control': typeof NaphsiecControlRoute
+  '/newsletters': typeof NewslettersRouteWithChildren
   '/research': typeof ResearchRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -386,6 +403,7 @@ export interface FileRoutesById {
   '/_authenticated/executive-admin': typeof AuthenticatedExecutiveAdminRouteWithChildren
   '/_authenticated/results': typeof AuthenticatedResultsRoute
   '/_authenticated/vote': typeof AuthenticatedVoteRoute
+  '/newsletters/$newsletterId': typeof NewslettersNewsletterIdRoute
   '/public-results/$electionId': typeof PublicResultsElectionIdRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/_authenticated/admin/candidates': typeof AuthenticatedAdminCandidatesRoute
@@ -424,6 +442,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/naphs-exec-control'
     | '/naphsiec-control'
+    | '/newsletters'
     | '/research'
     | '/reset-password'
     | '/admin'
@@ -431,6 +450,7 @@ export interface FileRouteTypes {
     | '/executive-admin'
     | '/results'
     | '/vote'
+    | '/newsletters/$newsletterId'
     | '/public-results/$electionId'
     | '/admin/audit'
     | '/admin/candidates'
@@ -467,11 +487,13 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/naphs-exec-control'
     | '/naphsiec-control'
+    | '/newsletters'
     | '/research'
     | '/reset-password'
     | '/dashboard'
     | '/results'
     | '/vote'
+    | '/newsletters/$newsletterId'
     | '/public-results/$electionId'
     | '/admin/audit'
     | '/admin/candidates'
@@ -509,6 +531,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/naphs-exec-control'
     | '/naphsiec-control'
+    | '/newsletters'
     | '/research'
     | '/reset-password'
     | '/_authenticated/admin'
@@ -516,6 +539,7 @@ export interface FileRouteTypes {
     | '/_authenticated/executive-admin'
     | '/_authenticated/results'
     | '/_authenticated/vote'
+    | '/newsletters/$newsletterId'
     | '/public-results/$electionId'
     | '/_authenticated/admin/audit'
     | '/_authenticated/admin/candidates'
@@ -554,6 +578,7 @@ export interface RootRouteChildren {
   MarketplaceRoute: typeof MarketplaceRoute
   NaphsExecControlRoute: typeof NaphsExecControlRoute
   NaphsiecControlRoute: typeof NaphsiecControlRoute
+  NewslettersRoute: typeof NewslettersRouteWithChildren
   ResearchRoute: typeof ResearchRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   PublicResultsElectionIdRoute: typeof PublicResultsElectionIdRoute
@@ -661,6 +686,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NaphsiecControlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletters': {
+      id: '/newsletters'
+      path: '/newsletters'
+      fullPath: '/newsletters'
+      preLoaderRoute: typeof NewslettersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/research': {
       id: '/research'
       path: '/research'
@@ -709,6 +741,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/vote'
       preLoaderRoute: typeof AuthenticatedVoteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/newsletters/$newsletterId': {
+      id: '/newsletters/$newsletterId'
+      path: '/$newsletterId'
+      fullPath: '/newsletters/$newsletterId'
+      preLoaderRoute: typeof NewslettersNewsletterIdRouteImport
+      parentRoute: typeof NewslettersRoute
     }
     '/public-results/$electionId': {
       id: '/public-results/$electionId'
@@ -948,6 +987,18 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface NewslettersRouteChildren {
+  NewslettersNewsletterIdRoute: typeof NewslettersNewsletterIdRoute
+}
+
+const NewslettersRouteChildren: NewslettersRouteChildren = {
+  NewslettersNewsletterIdRoute: NewslettersNewsletterIdRoute,
+}
+
+const NewslettersRouteWithChildren = NewslettersRoute._addFileChildren(
+  NewslettersRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -963,6 +1014,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketplaceRoute: MarketplaceRoute,
   NaphsExecControlRoute: NaphsExecControlRoute,
   NaphsiecControlRoute: NaphsiecControlRoute,
+  NewslettersRoute: NewslettersRouteWithChildren,
   ResearchRoute: ResearchRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   PublicResultsElectionIdRoute: PublicResultsElectionIdRoute,

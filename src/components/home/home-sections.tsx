@@ -274,7 +274,7 @@ export function NewsletterPreview({ newsletters }: { newsletters: Newsletter[] |
         <div className="grid gap-5 lg:grid-cols-2">
           {featured && (
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <a href={featured.file_url ?? "/alumni"} target={featured.file_url ? "_blank" : undefined} rel="noreferrer" className="overlay-card group h-full min-h-[400px]">
+              <Link to="/newsletters/$newsletterId" params={{ newsletterId: featured.id }} className="overlay-card group h-full min-h-[400px]">
                 {cover(featured) ? (
                   <img src={cover(featured)!} alt={featured.title} loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 ) : (
@@ -293,28 +293,30 @@ export function NewsletterPreview({ newsletters }: { newsletters: Newsletter[] |
                   </div>
                 </div>
                 <HoverArrow />
-              </a>
+              </Link>
             </motion.div>
           )}
           <div className="grid content-start gap-4">
             {rest.slice(0, 3).map((n, i) => (
-              <motion.a key={n.id} href={n.file_url ?? "/alumni"} target={n.file_url ? "_blank" : undefined} rel="noreferrer"
+              <motion.div key={n.id}
                 initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="group flex gap-4 rounded-2xl border bg-card p-4 transition-all hover:border-brand/30 hover:shadow-soft">
-                <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-brand/10">
-                  {cover(n) ? <img src={cover(n)!} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                    : <div className="grid h-full w-full place-items-center"><Newspaper className="h-8 w-8 text-brand" /></div>}
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col justify-center">
-                  {n.edition && <span className="mb-2 w-fit rounded-full border px-2.5 py-0.5 text-xs">{n.edition}</span>}
-                  <h4 className="line-clamp-2 font-semibold tracking-tight transition-colors group-hover:text-brand">{n.title}</h4>
-                  {date(n.published_date) && <p className="mt-1 text-xs text-muted-foreground">{date(n.published_date)}</p>}
-                </div>
-              </motion.a>
+                className="group rounded-2xl border bg-card transition-all hover:border-brand/30 hover:shadow-soft">
+                <Link to="/newsletters/$newsletterId" params={{ newsletterId: n.id }} className="flex gap-4 p-4">
+                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-brand/10">
+                    {cover(n) ? <img src={cover(n)!} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                      : <div className="grid h-full w-full place-items-center"><Newspaper className="h-8 w-8 text-brand" /></div>}
+                  </div>
+                  <div className="flex min-w-0 flex-1 flex-col justify-center">
+                    {n.edition && <span className="mb-2 w-fit rounded-full border px-2.5 py-0.5 text-xs">{n.edition}</span>}
+                    <h4 className="line-clamp-2 font-semibold tracking-tight transition-colors group-hover:text-brand">{n.title}</h4>
+                    {date(n.published_date) && <p className="mt-1 text-xs text-muted-foreground">{date(n.published_date)}</p>}
+                  </div>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
-        <div className="mt-10 text-center"><OutlineLink to="/alumni">See All Newsletters</OutlineLink></div>
+        <div className="mt-10 text-center"><OutlineLink to="/newsletters">See All Newsletters</OutlineLink></div>
       </div>
     </section>
   );

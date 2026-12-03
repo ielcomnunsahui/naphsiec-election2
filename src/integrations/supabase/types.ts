@@ -560,8 +560,51 @@ export type Database = {
           },
         ]
       }
+      newsletter_reviews: {
+        Row: {
+          comment: string | null
+          created_at: string
+          id: string
+          newsletter_id: string
+          rating: number
+          reviewer_name: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          newsletter_id: string
+          rating?: number
+          reviewer_name?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          newsletter_id?: string
+          rating?: number
+          reviewer_name?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "newsletter_reviews_newsletter_id_fkey"
+            columns: ["newsletter_id"]
+            isOneToOne: false
+            referencedRelation: "newsletters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       newsletters: {
         Row: {
+          content: string | null
           cover_url: string | null
           created_at: string
           edition: string | null
@@ -574,6 +617,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          content?: string | null
           cover_url?: string | null
           created_at?: string
           edition?: string | null
@@ -585,6 +629,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          content?: string | null
           cover_url?: string | null
           created_at?: string
           edition?: string | null
